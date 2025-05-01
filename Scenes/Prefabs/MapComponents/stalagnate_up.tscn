@@ -1,0 +1,13 @@
+[gd_scene load_steps=5 format=3 uid="uid://pxiuei8jxko4"]
+
+[ext_resource type="Texture2D" uid="uid://dpklkkpjb2axc" path="res://Sprites/map/stalagnateUp_1.png" id="1_t0tn5"]
+[ext_resource type="Script" uid="uid://ba75eatbcf3rw" path="res://Code/Node/SpriteRandomizer.cs" id="2_w64ag"]
+[ext_resource type="Texture2D" uid="uid://c610my71av3jx" path="res://Sprites/map/stalagnateUp_2.png" id="3_pp17x"]
+[ext_resource type="Texture2D" uid="uid://rnjmwfi7fl8b" path="res://Sprites/map/stalagnateUp_3.png" id="4_vkicu"]
+
+[node name="StalagnateUp" type="Sprite2D"]
+z_index = 2
+texture = ExtResource("1_t0tn5")
+offset = Vector2(0, 56)
+script = ExtResource("2_w64ag")
+texturePool = Array[Texture2D]([ExtResource("1_t0tn5"), ExtResource("3_pp17x"), ExtResource("4_vkicu")])

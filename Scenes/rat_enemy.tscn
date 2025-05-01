@@ -1,0 +1,431 @@
+[gd_scene load_steps=31 format=3 uid="uid://dt1c5kxuffi2a"]
+
+[ext_resource type="Script" uid="uid://d2qats56llo4o" path="res://Code/Enemy/SimpleEnemy.cs" id="1_wa3rd"]
+[ext_resource type="Texture2D" uid="uid://d2hiwwbckn8pd" path="res://Sprites/RatGary/ratoGary.png" id="3_8rltc"]
+[ext_resource type="Script" uid="uid://bxhphlo1q0oqo" path="res://Code/Node/ParticleController.cs" id="4_8qfcj"]
+[ext_resource type="Texture2D" uid="uid://cp6kiax1binff" path="res://Sprites/RatGary/rato_parts.png" id="5_o0ljb"]
+[ext_resource type="Texture2D" uid="uid://btcd3ewm6egjs" path="res://Sprites/particles/particles1.png" id="6_vc0na"]
+[ext_resource type="Texture2D" uid="uid://bojblbkrh41j8" path="res://Sprites/particles/particles2.png" id="7_kylgr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c58ct"]
+size = Vector2(30, 11)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_snpbb"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_r3p6v"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.824242, 0.978022), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.34018, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_i1ut3"]
+curve = SubResource("Curve_r3p6v")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ntlxe"]
+particle_flag_disable_z = true
+angle_min = -90.0
+angle_max = 90.0
+direction = Vector3(0, -1, 0)
+spread = 75.0
+initial_velocity_min = 75.0
+initial_velocity_max = 125.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, 150, 0)
+alpha_curve = SubResource("CurveTexture_i1ut3")
+anim_offset_min = 0.3
+anim_offset_max = 0.3
+collision_mode = 1
+collision_friction = 0.5
+collision_bounce = 0.47
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ty120"]
+particle_flag_disable_z = true
+angle_min = -90.0
+angle_max = 90.0
+direction = Vector3(0, -1, 0)
+spread = 75.0
+initial_velocity_min = 75.0
+initial_velocity_max = 125.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, 150, 0)
+alpha_curve = SubResource("CurveTexture_i1ut3")
+collision_mode = 1
+collision_friction = 0.5
+collision_bounce = 0.47
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f466k"]
+particle_flag_disable_z = true
+angle_min = -90.0
+angle_max = 90.0
+direction = Vector3(0, -1, 0)
+spread = 75.0
+initial_velocity_min = 75.0
+initial_velocity_max = 125.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, 98, 0)
+alpha_curve = SubResource("CurveTexture_i1ut3")
+anim_offset_min = 0.6
+anim_offset_max = 0.6
+collision_mode = 1
+collision_friction = 0.5
+collision_bounce = 0.47
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5l6yl"]
+particle_flag_disable_z = true
+angle_min = -90.0
+angle_max = 90.0
+direction = Vector3(0, -1, 0)
+spread = 75.0
+initial_velocity_min = 75.0
+initial_velocity_max = 125.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+gravity = Vector3(0, 98, 0)
+alpha_curve = SubResource("CurveTexture_i1ut3")
+anim_offset_min = 1.0
+anim_offset_max = 1.0
+collision_mode = 1
+collision_friction = 0.5
+collision_bounce = 0.47
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2skdi"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_07sps"]
+_data = [Vector2(0, 0.406593), 0.0, 0.0, 0, 0, Vector2(0.339394, 0.582417), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4jb4r"]
+curve = SubResource("Curve_07sps")
+
+[sub_resource type="Gradient" id="Gradient_ytqgx"]
+offsets = PackedFloat32Array(0, 0.70073)
+colors = PackedColorArray(0.446983, 0.0664378, 0.082063, 1, 0.666819, 0.191974, 0.10161, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sgnht"]
+gradient = SubResource("Gradient_ytqgx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hsvj8"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 12.0
+angle_min = 1.07288e-05
+angle_max = 1.07288e-05
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 4.0
+color_initial_ramp = SubResource("GradientTexture1D_sgnht")
+alpha_curve = SubResource("CurveTexture_4jb4r")
+anim_offset_max = 1.0
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_p784f"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_im2u1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.684848, 0), 0.604396, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_gwqsk"]
+curve = SubResource("Curve_im2u1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_onqf5"]
+particle_flag_disable_z = true
+angle_min = -4.99999
+angle_max = 5.00001
+direction = Vector3(0, -1, 0)
+spread = 15.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+angular_velocity_min = -150.0
+angular_velocity_max = 150.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.8
+color_initial_ramp = SubResource("GradientTexture1D_sgnht")
+alpha_curve = SubResource("CurveTexture_gwqsk")
+anim_offset_max = 1.0
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+
+[sub_resource type="Animation" id="Animation_w8b0p"]
+resource_name = "Attack"
+length = 0.5
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.24),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.785398, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.24),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -3), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.14),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"DealDamage"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_8s5mb"]
+resource_name = "Idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_gaxim"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_rni5w"]
+resource_name = "Walk"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.466667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.266667, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.366667, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.139626, -0.139626, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_800m4"]
+_data = {
+&"Attack": SubResource("Animation_w8b0p"),
+&"Idle": SubResource("Animation_8s5mb"),
+&"RESET": SubResource("Animation_gaxim"),
+&"Walk": SubResource("Animation_rni5w")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixjcs"]
+size = Vector2(49, 26)
+
+[node name="ratEnemy" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_wa3rd")
+maxHealth = 20
+Speed = 250.0
+AttackDistance = 32.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_c58ct")
+
+[node name="ParticleController" type="Node2D" parent="."]
+z_index = 10
+position = Vector2(4, -2)
+script = ExtResource("4_8qfcj")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="ParticleController"]
+material = SubResource("CanvasItemMaterial_snpbb")
+emitting = false
+amount = 1
+texture = ExtResource("5_o0ljb")
+lifetime = 15.0
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 0.25
+process_material = SubResource("ParticleProcessMaterial_ntlxe")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="ParticleController"]
+material = SubResource("CanvasItemMaterial_snpbb")
+emitting = false
+amount = 1
+texture = ExtResource("5_o0ljb")
+lifetime = 15.0
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 0.25
+process_material = SubResource("ParticleProcessMaterial_ty120")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="ParticleController"]
+material = SubResource("CanvasItemMaterial_snpbb")
+emitting = false
+amount = 1
+texture = ExtResource("5_o0ljb")
+lifetime = 15.0
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 0.25
+process_material = SubResource("ParticleProcessMaterial_f466k")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="ParticleController"]
+material = SubResource("CanvasItemMaterial_snpbb")
+emitting = false
+amount = 1
+texture = ExtResource("5_o0ljb")
+lifetime = 15.0
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 0.25
+process_material = SubResource("ParticleProcessMaterial_5l6yl")
+
+[node name="bloodMist" type="GPUParticles2D" parent="ParticleController"]
+material = SubResource("CanvasItemMaterial_2skdi")
+position = Vector2(0, -4)
+emitting = false
+amount = 5
+texture = ExtResource("6_vc0na")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_hsvj8")
+
+[node name="SubEmiter" type="GPUParticles2D" parent="ParticleController"]
+material = SubResource("CanvasItemMaterial_p784f")
+position = Vector2(-4, -2)
+emitting = false
+amount = 100
+sub_emitter = NodePath(".")
+texture = ExtResource("7_kylgr")
+lifetime = 4.0
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 0.5
+process_material = SubResource("ParticleProcessMaterial_onqf5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CollisionShape2D")
+libraries = {
+&"": SubResource("AnimationLibrary_800m4")
+}
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(0.5, -13)
+shape = SubResource("RectangleShape2D_ixjcs")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("3_8rltc")
+offset = Vector2(0, -4.5)
+hframes = 4

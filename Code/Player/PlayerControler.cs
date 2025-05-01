@@ -1,0 +1,352 @@
+using Godot;
+using System;
+using System.Collections;
+using System.Reflection.Metadata;
+
+
+public partial class PlayerControler : CharacterBody2D, IDamageable
+{
+	[Export]
+	public float Speed = 300.0f;
+	[Export]
+	public float JumpVelocity = 400.0f;
+	[Export]
+	public int MaxHealth;
+	[Export]
+	public float distanceToGrapple;
+	public int currentHealth;
+	public bool InSpecialMove;
+
+
+	public bool Active = true;
+	public bool isAlive = true;
+	private Node2D _leftHand;
+	private Node2D _rightHand;
+
+
+	public Vector2 mouseVector;
+	public Vector2 animationDirection;
+	public Vector2 inputDirection;
+
+	public float gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle();
+	public AnimationTree animCon;
+	public AnimationNodeStateMachinePlayback animState;
+
+
+	private StepUp _stepUp;
+	private InputSystem _inputSystem;
+	public InventorySystem _invSystem;
+	public Node _world;
+
+	private Rope2D activeRope;
+
+	public Vector2 mousePos;
+
+	public bool use;
+
+
+	public override void _Ready()
+	{
+		_stepUp = new StepUp(0.1f);
+		InSpecialMove = false;
+		_leftHand = (Node2D)FindChild("HandLeft");
+		_rightHand = (Node2D)FindChild("HandRight");
+		animCon = (AnimationTree)FindChild("AnimationTree");
+		animState = (AnimationNodeStateMachinePlayback)animCon.Get("parameters/playback");
+		animCon.Active = true;
+		animState.Travel("Idle");
+		currentHealth = MaxHealth;
+		_inputSystem = new InputSystem();
+		_invSystem = new InventorySystem(_rightHand, _leftHand, this);
+
+
+		_world = GetParent().GetTree().Root.GetChild(0);
+
+
+	}
+	public override void _PhysicsProcess(double delta)
+	{
+		if (!Active || InSpecialMove) return;
+
+		Vector2 velocity = Velocity;
+
+		// Is On Rope
+		if (activeRope != null)
+		{
+
+			int closestIndex = activeRope.GetClosestNode(Position).index;
+			if (velocity != Vector2.Zero)
+			{
+				GD.Print(velocity.Normalized());
+				activeRope.AddExternalForce(closestIndex, velocity.Normalized(), 5000);
+				velocity = Vector2.Zero;
+			}
+			if (_inputSystem.Jump())
+			{
+				velocity.Y = JumpVelocity * inputDirection.Y;
+				activeRope = null;
+				use = false;
+				Reparent(_world);
+			}
+			else if (inputDirection.Y == -1 && activeRope.GetRopeNode(closestIndex - 1) != null)
+			{
+				Position = Position.MoveToward(activeRope.GetRopeNode(closestIndex - 1).Position, 2);
+
+			}
+			else if (inputDirection.Y == 1 && activeRope.GetRopeNode(closestIndex + 1) != null)
+			{
+				Position = Position.MoveToward(activeRope.GetRopeNode(closestIndex + 1).Position, 2);
+			}
+			else
+			{
+				Position = activeRope.GetRopeNode(closestIndex).Position;
+			}
+
+
+		}
+		else
+		{
+			// Add the gravity and // Handle Jump
+			if (!IsOnFloor())
+			{
+				velocity.Y += gravity * (float)delta;
+			}
+			else
+			{
+
+				velocity.Y = JumpVelocity * inputDirection.Y;
+
+				if (inputDirection.X != 0) tryStepUp((int)inputDirection.X);
+
+			}
+
+			if (inputDirection != Vector2.Zero)
+			{
+				velocity.X = inputDirection.X * Speed;
+
+			}
+			else
+			{
+				velocity.X = Mathf.MoveToward(Velocity.X, 0, 25f);
+			}
+
+		}
+
+		Velocity = velocity;
+		MoveAndSlide();
+	}
+
+	public override void _Process(double delta)
+	{
+		if (isAlive)
+		{
+
+			if (currentHealth <= 0)
+			{
+				Death();
+				return;
+			}
+
+			rotationByMouse();
+			Animations();
+
+			inputDirection = _inputSystem.InputDirectionMovement();
+			_invSystem.SetSlotActive(_inputSystem.InventorySystem());
+			_invSystem.UseWeapon(_inputSystem.MouseInput());
+			_invSystem.ReloadInQueue();
+			if (_inputSystem.Reload()) _invSystem.Reload();
+
+
+
+			//Quick Fix
+			if (_inputSystem.ThrowRope())
+			{
+				_invSystem.UseRope();
+
+			}
+
+			if (activeRope == null)
+			{
+				use = _inputSystem.Use();
+			}
+			else
+			{
+				if (_inputSystem.Use())
+				{
+					activeRope = null;
+					use = false;
+					Reparent(_world);
+
+				}
+				//if(_inputSystem.Jump())
+				//{
+				//	activeRope = null;
+				//	use = false;
+				//	Reparent(_world);
+				//	
+				//}
+			}
+
+
+
+
+			//Special Moves like stepup
+			Vector2 specialMovementVector;
+			specialMovementVector = _stepUp.UpdatePosition((float)delta);
+			if (specialMovementVector != new Vector2(-1, -1))
+			{
+				GlobalPosition = specialMovementVector;
+			}
+			else
+			{
+				InSpecialMove = false;
+			}
+
+		}
+	}
+
+
+    public void SetExternalAcceleration(float power, Vector2 direction)
+    {
+            //Todo
+    }
+
+
+	public void GetHit(Vector2 _Position, float _Rotation, int _damage)
+	{
+		currentHealth -= _damage;
+		GD.Print(currentHealth);
+	}
+
+	public void TakeWeapon(Gun gun)
+	{
+		_invSystem.SetWeapon(gun);
+	}
+
+	public void TakeRope(Rope2D rope)
+	{
+		_invSystem.AddRope(rope);
+	}
+
+	public bool SetActiveRope(Rope2D newRope)
+	{
+		if (activeRope != null) return false;
+		activeRope = newRope;
+		Reparent(activeRope);
+		Vector2 pos = activeRope.GetClosestNode(Position).Position;
+		Position = pos;
+		return true;
+	}
+
+	private void Death()
+	{
+		isAlive = false;
+		Velocity = Vector2.Zero;
+	}
+	private void tryStepUp(int _orien)
+	{
+
+
+		Vector2 startRayPos1 = new Vector2(GlobalPosition.X, GlobalPosition.Y - 8);
+		Vector2 endRayPos1 = new Vector2(GlobalPosition.X + (10 * _orien), GlobalPosition.Y - 8);
+
+		Vector2 startRayPos2 = new Vector2(GlobalPosition.X, GlobalPosition.Y - 24);
+		Vector2 endRayPos2 = new Vector2(GlobalPosition.X + (10 * _orien), GlobalPosition.Y - 32);
+
+		PhysicsDirectSpaceState2D world = GetWorld2D().DirectSpaceState;
+		var upRaycast = PhysicsRayQueryParameters2D.Create(startRayPos1, endRayPos1);
+		var midRaycast = PhysicsRayQueryParameters2D.Create(startRayPos2, endRayPos2);
+
+		upRaycast.CollisionMask = 1;
+		midRaycast.CollisionMask = 1;
+		var resUp = world.IntersectRay(upRaycast);
+
+		var resMid = world.IntersectRay(midRaycast);
+
+
+		if (resUp.Count > 0 && resMid.Count == 0)
+		{
+
+			InSpecialMove = true;
+			_stepUp.SetSpecialMove(GlobalPosition, _orien);
+		}
+
+	}
+
+	private void rotationByMouse()
+	{
+		//TODO Magic Number
+		float radius = 50;
+		mousePos = GetGlobalMousePosition();
+		if (GlobalPosition.DistanceTo(mousePos) >= radius)
+		{
+			mouseVector = GlobalPosition + GlobalPosition.DirectionTo(mousePos).Normalized() * radius;
+		}
+		else
+		{
+			mouseVector = mousePos;
+		}
+		animationDirection = GlobalPosition.DirectionTo(mousePos);
+
+
+
+		//hands rotation by active inventory slot
+		float _rightRot;
+		float _rotLeft;
+
+		float _rightRotFinal = _rightHand.GlobalPosition.DirectionTo(mousePos).Angle();
+		float _leftRotFinal = _leftHand.GlobalPosition.DirectionTo(mousePos).Angle();
+		float rotationSpeed = 0.025f;
+
+		if (_invSystem.rightInvSlot.IsActive())
+		{
+			_rightRot = Mathf.RotateToward(_rightHand.GlobalRotation, _rightRotFinal, rotationSpeed);
+		}
+		else _rightRot = Mathf.RotateToward(_rightHand.GlobalRotation, Mathf.DegToRad(90), rotationSpeed);
+		if (_invSystem.leftInvSlot.IsActive())
+		{
+			_rotLeft = Mathf.RotateToward(_leftHand.GlobalRotation, _leftRotFinal, rotationSpeed);
+		}
+		else _rotLeft = Mathf.RotateToward(_leftHand.GlobalRotation, Mathf.DegToRad(90), rotationSpeed);
+		if (_invSystem.doubleHandInvSlot.IsActive())
+		{
+			_rotLeft = Mathf.RotateToward(_leftHand.GlobalRotation, _leftRotFinal, rotationSpeed);
+			_rightRot = Mathf.RotateToward(_rightHand.GlobalRotation, _rightRotFinal, rotationSpeed);
+
+		}
+		else if (!_invSystem.doubleHandInvSlot.IsActive() && !_invSystem.leftInvSlot.IsActive() && !_invSystem.rightInvSlot.IsActive())
+		{
+			_rightRot = Mathf.RotateToward(_rightHand.GlobalRotation, Mathf.DegToRad(90), rotationSpeed);
+			_rotLeft = Mathf.RotateToward(_leftHand.GlobalRotation, Mathf.DegToRad(90), rotationSpeed);
+		}
+
+		_rightHand.GlobalRotation = _rightRot;
+		_leftHand.GlobalRotation = _rotLeft;
+
+
+
+	}
+	private void Animations()
+	{
+		animCon.Set("parameters/Idle/blend_position", animationDirection.X);
+		animCon.Set("parameters/Walk/blend_position", animationDirection.X);
+
+		if (inputDirection != Vector2.Zero)
+		{
+			animState.Travel("Walk");
+
+		}
+		else
+		{
+			animState.Travel("Idle");
+
+		}
+
+	}
+
+
+
+
+}
+
+

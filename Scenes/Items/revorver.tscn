@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://ty5scm5hhnue"]
+
+[ext_resource type="Script" uid="uid://dc3bq4w5k683n" path="res://Code/Weapons/GasserRevolver.cs" id="1_2ol63"]
+[ext_resource type="Texture2D" uid="uid://bvdk2vkjxn3hg" path="res://Sprites/revorver.png" id="2_mlnof"]
+[ext_resource type="AudioStream" uid="uid://drfa2byhuhfp4" path="res://sounds/revolverShot.wav" id="3_xdbir"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caxc4"]
+size = Vector2(29, 13)
+
+[sub_resource type="Animation" id="Animation_bb6qd"]
+resource_name = "Reload"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_payyp"]
+_data = {
+&"Reload": SubResource("Animation_bb6qd")
+}
+
+[node name="revolverGun" type="RigidBody2D"]
+position = Vector2(1, 0)
+collision_layer = 16
+script = ExtResource("1_2ol63")
+name = "Revolver"
+damage = 20
+FireRate = 0.8
+ReloadTime = 1.0
+ammo = 8
+ammoType = 1
+offset = Vector2(16, 0)
+
+[node name="gunSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_mlnof")
+offset = Vector2(-12.5, -4)
+
+[node name="firePoint" type="Node2D" parent="gunSprite"]
+position = Vector2(-22, -9)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="gunSprite"]
+stream = ExtResource("3_xdbir")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-11.5, -3.5)
+shape = SubResource("RectangleShape2D_caxc4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_payyp")
+}

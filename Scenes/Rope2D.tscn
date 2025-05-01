@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bug7mitojox4b"]
+
+[ext_resource type="Script" uid="uid://bveseeclaav1e" path="res://Code/Node/Rope2D.cs" id="1_0ja56"]
+
+[node name="Rope2D" type="Node2D"]
+script = ExtResource("1_0ja56")
+lenght = 10
+segmentLenght = 25.0
+dampening = 0.98

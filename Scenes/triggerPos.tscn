@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://duvrf6q400h2b"]
+
+[ext_resource type="Script" uid="uid://sip2jgolo3o1" path="res://Code/GameManager/TriggerPosition.cs" id="1_wklbn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5g4mw"]
+size = Vector2(0, 0)
+
+[node name="StartPos" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_wklbn")
+
+[node name="CollShape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5g4mw")
