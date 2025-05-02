@@ -12,10 +12,10 @@ public class InputSystem
     }
 
 
-    public Vector2 InputDirectionMovement()
+    public Vector2I InputDirectionMovement()
     {
 
-        Vector2 inputDir = new Vector2(0, 0);
+        Vector2I inputDir = new Vector2I(0, 0);
 
         if (Input.IsActionPressed ("move_up") || Input.IsActionPressed("jump"))
         {

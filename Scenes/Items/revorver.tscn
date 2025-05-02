@@ -16,7 +16,6 @@ _data = {
 }
 
 [node name="revolverGun" type="RigidBody2D"]
-position = Vector2(1, 0)
 collision_layer = 16
 script = ExtResource("1_2ol63")
 name = "Revolver"
@@ -44,5 +43,5 @@ shape = SubResource("RectangleShape2D_caxc4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_payyp")
+&"": SubResource("AnimationLibrary_payyp")
 }

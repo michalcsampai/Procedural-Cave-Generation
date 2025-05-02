@@ -121,8 +121,16 @@ public partial class Rope2D : Node2D
 	}
 	public void AddExternalForce(int index, Vector2 _target, float power)
 	{
-
-		nodes[index].SetExternalAcceleration(_target, power);
+		if(index == 0) return;
+		
+		int nodeCount = 4;
+		for(int i = -nodeCount; i < nodeCount+1; i++)
+		{
+			GD.Print(index + i, " power ", MathF.Pow(MathF.E,-MathF.Abs(i)));
+			if(index+i > 0 && index+i < lenght) nodes[index].SetExternalAcceleration(_target, power *  MathF.Pow(MathF.E,MathF.Abs(i*1/2)));
+		}
+		
+		
 	}
 
 	public void InstantiateNodes(Vector2 _target, float power)
@@ -173,7 +181,7 @@ public partial class Rope2D : Node2D
 		else if (nodes[activeNodes - 1].Position.DistanceTo(Vector2.Zero) >= segmentLenght && activeNodes != lenght)
 		{
 			nodes[activeNodes] = new RopeNode(Vector2.Zero, nodes[activeNodes - 1], segmentLenght, this,activeNodes);
-			nodes[activeNodes].SetExternalAcceleration(target, externalPower/activeNodes);//*(1-activeNodes/10));
+			nodes[activeNodes].SetExternalAcceleration(target, externalPower/activeNodes);
 			activeNodes++;
 		}
 

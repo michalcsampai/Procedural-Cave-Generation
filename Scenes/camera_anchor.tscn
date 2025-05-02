@@ -2,13 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bo22pl4deqlge" path="res://Code/GameManager/CameraScript.cs" id="1_vdn5m"]
 
-[node name="CameraAnchor" type="Node2D" node_paths=PackedStringArray("target")]
-position = Vector2(425, -293)
+[node name="CameraAnchor" type="Node2D"]
 script = ExtResource("1_vdn5m")
 cameraSpeed = 5.0
 GameZoom = 1.2
 SpectatorZoom = 0.2
 spectatorMovementSpeed = 1000.0
-target = NodePath("")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+process_callback = 0

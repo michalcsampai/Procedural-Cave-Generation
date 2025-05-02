@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c4n7v8x48pwbk" path="res://Sprites/ernesto/ernesto_RightHand.png" id="8_1iwvo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yd3jl"]
-size = Vector2(18, 63)
+size = Vector2(15, 62)
 
 [sub_resource type="Animation" id="Animation_gg75a"]
 resource_name = "IdleLeft"
