@@ -76,6 +76,7 @@ public partial class GameManager : Node2D
 
 		//generate map
 		tileMap.GenerateMap(this);
+		
 
 		//to real lenght
 		enemySpawnLenght = enemySpawnLenght * 16;
