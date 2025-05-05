@@ -15,6 +15,41 @@ public struct SpawnPoint
 		used = false;
 	}
 }
+public struct MapInfo
+{
+    public int height;
+    public int width;
+    public int seed;
+    public float thresholdMin;
+    public float thresholdMax;
+    public float frequency;
+    public int CaveRadius;
+    public int smoothingThreshold;
+    public int smoothingIterations;
+
+    public MapInfo(
+        int height,
+        int width,
+        int seed,
+        float thresholdMin,
+        float thresholdMax,
+        float frequency,
+        int caveRadius,
+        int smoothingThreshold,
+        int smoothingIterations)
+    {
+        this.height = height;
+        this.width = width;
+        this.seed = seed;
+        this.thresholdMin = thresholdMin;
+        this.thresholdMax = thresholdMax;
+        this.frequency = frequency;
+        this.CaveRadius = caveRadius;
+        this.smoothingThreshold = smoothingThreshold;
+        this.smoothingIterations = smoothingIterations;
+    }
+}
+
 
 public partial class TileMap : Node2D
 {
@@ -171,108 +206,17 @@ public partial class TileMap : Node2D
 
 	private void LoadChunk(Vector2I _chunk)
 	{
-		int sX = _chunk.X - chunkSize.X / 2;
-		int sY = _chunk.Y - chunkSize.Y / 2;
 
-		int mX = _chunk.X + chunkSize.X / 2;
-		int mY = _chunk.Y + chunkSize.Y / 2;
-
-		for (int x = sX; x < mX; x++)
-		{
-
-			for (int y = sY; y < mY; y++)
-			{
-				switch (_map[x, y])
-				{
-					case 0:
-						coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 2));
-						break;
-					case 1:
-						coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 1));
-						break;
-					case 2:
-						coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 0));
-						break;
-
-					default:
-						coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 2));
-						break;
-				}
-
-				switch (_map[x, y])
-				{
-					case 5:
-						decorLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 0));
-						break;
-					case 6:
-						decorLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 1));
-						break;
-					case 7:
-						decorLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(1, 0));
-						break;
-					case 8:
-						decorLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(1, 1));
-						break;
-					default:
-						break;
-				}
-			}
-		}
 	}
 	private void UnloadChunk(Vector2I _chunk)
 	{
-		int sX = _chunk.X - chunkSize.X / 2;
-		int sY = _chunk.Y - chunkSize.Y / 2;
 
-		int mX = _chunk.X + chunkSize.X / 2;
-		int mY = _chunk.Y + chunkSize.Y / 2;
-
-		for (int x = sX; x < mX; x++)
-		{
-
-			for (int y = sY; y < mY; y++)
-			{
-				coreLayer.EraseCell(new Vector2I(x, y));
-				decorLayer.EraseCell(new Vector2I(x, y));
-
-			}
-		}
 	}
 
 
 	private void isInLoadedChunk(Vector2I _pos)
 	{
 
-	}
-
-
-
-	//Generation
-
-	public int[,] GetNeighbouringTiles(int x, int y)
-	{
-		int[,] nb = new int[3, 3];
-		int bX = 0;
-		int bY = 0;
-		for (int nX = x - 1; nX <= x + 1; nX++, bX++)
-		{
-			bY = 0;
-			for (int nY = y - 1; nY <= y + 1; nY++, bY++)
-			{
-
-				if (isInBounds(nX, nY))
-				{
-					if (nX == x && nY == y) continue;   //If center Tile
-					nb[bX, bY] = _map[nX, nY];
-				}
-				else
-					nb[bX, bY] = 1;
-
-			}
-		}
-
-
-		return nb;
 	}
 
 	public bool isInBounds(int x, int y)

@@ -8,22 +8,6 @@ using System.Collections.Generic;
 
 public partial class MapGenerator
 {
-
-	private int height;
-	private int width;
-
-	private Vector2I chunkSize;
-	private float thresholdMin = 0; //0
-
-	private float thresholdMax = 0.72f; //0.4
-
-	private float frequency = 0.007f;
-
-	private int CaveRadius = 600;
-	private int smoothingThreshold;
-
-	private int smoothingIterations;
-
 	private int[,] _map;
 
 
@@ -33,6 +17,7 @@ public partial class MapGenerator
 	public MapGenerator()
 	{
 
+
 	}
 
 
@@ -40,12 +25,11 @@ public partial class MapGenerator
 
 
 
-	public int[,] GenerateMap(ulong seed)
+	public int[,] GenerateMap(MapInfo mapInfo)
 	{
 		//ready
 
 		rgb.Seed = seed;
-		Vector2I numberChunks = new Vector2I(width / chunkSize.X, height / chunkSize.Y);
 
 		_map = new int[width, height];
 
@@ -82,8 +66,8 @@ public partial class MapGenerator
 				//Create  gradients in 3 point on y axis
 				float[] threshold = new float[3];
 				//threshold[0] = CalculateRadialGradient(new Vector2(x, y), new Vector2(width / 9 * 2, height / 2), CaveRadius);
-				threshold[1] = CalculateRadialGradient(new Vector2(x, y), new Vector2(width / 9 * 4.5f, height / 2), CaveRadius);
-				threshold[2] = CalculateRadialGradient(new Vector2(x, y), new Vector2(width / 9 * 7, height / 2), CaveRadius);
+				threshold[1] = CalculateRadialGradient(new Vector2(x, y), new Vector2(width / 9 * 4.5f, height / 2), caveRadius);
+				threshold[2] = CalculateRadialGradient(new Vector2(x, y), new Vector2(width / 9 * 7, height / 2), caveRadius);
 
 
 				// if noise is greater then all of thressholds, make wall

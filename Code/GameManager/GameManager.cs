@@ -55,6 +55,8 @@ public partial class GameManager : Node2D
 		endPos = FindChild("EndPos") as TriggerPosition;
 		uiManager = FindChild("UI") as UI_Manager;
 
+		MapGenerator generator = new MapGenerator();
+		
 		Array<Node> rope = new Array<Node>();
 
 		for (int i = 0; i < 4; i++)
@@ -75,7 +77,7 @@ public partial class GameManager : Node2D
 		uiManager.Inicialize(this);
 
 		//generate map
-		tileMap.GenerateMap(this);
+		
 		
 
 		//to real lenght
