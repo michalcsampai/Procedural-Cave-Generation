@@ -23,7 +23,7 @@ public struct MapInfo
     public float thresholdMin;
     public float thresholdMax;
     public float frequency;
-    public int CaveRadius;
+    public int caveRadius;
     public int smoothingThreshold;
     public int smoothingIterations;
 
@@ -44,7 +44,7 @@ public struct MapInfo
         this.thresholdMin = thresholdMin;
         this.thresholdMax = thresholdMax;
         this.frequency = frequency;
-        this.CaveRadius = caveRadius;
+        this.caveRadius = caveRadius;
         this.smoothingThreshold = smoothingThreshold;
         this.smoothingIterations = smoothingIterations;
     }

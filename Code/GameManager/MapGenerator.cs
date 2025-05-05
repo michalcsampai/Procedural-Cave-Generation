@@ -8,6 +8,8 @@ using System.Collections.Generic;
 
 public partial class MapGenerator
 {
+	private int width;
+	private int height;
 	private int[,] _map;
 
 
@@ -28,35 +30,29 @@ public partial class MapGenerator
 	public int[,] GenerateMap(MapInfo mapInfo)
 	{
 		//ready
+		width = mapInfo.width;
+		height = mapInfo.height;
 
-		rgb.Seed = seed;
+		
+		rgb.Seed = (ulong)mapInfo.seed;
 
-		_map = new int[width, height];
+		_map = new int[mapInfo.width, mapInfo.height];
 
-		//ChunkGeneration
-		for (int x = 0; x < width / chunkSize.X; x++)
-		{
-			for (int y = 0; y < height / chunkSize.Y; y++)
-			{
-				UnLoadedChunks.Add(new Vector2I((int)(width / numberChunks.X * (0.5f + x)), (int)(height / numberChunks.Y * (y + 0.5f))));
-			}
-		}
-
-		fastNoiseLite.Seed = seed;
+		fastNoiseLite.Seed = mapInfo.seed;
 
 		fastNoiseLite.NoiseType = FastNoiseLite.NoiseTypeEnum.Simplex;
-		fastNoiseLite.Frequency = frequency;
+		fastNoiseLite.Frequency = mapInfo.frequency;
 
 
-		GD.Print("Generating world with paramenters: " + "min Threshold: " + thresholdMax + " ,max thresold: " + thresholdMax + "width: " + width);
+		GD.Print("Generating world with paramenters: " + "min Threshold: " + mapInfo.thresholdMax + " ,max thresold: " + mapInfo.thresholdMax);
 		//First Iteration: Genrate 3 gradient Radiuses of noise
-		for (int x = 0; x < width; x++)
+		for (int x = 0; x < mapInfo.width; x++)
 		{
 
-			for (int y = 0; y < height; y++)
+			for (int y = 0; y < mapInfo.height; y++)
 			{
 				float absNoise = fastNoiseLite.GetNoise2D(x, y);
-				float testNoise = RidgedMultifractalNoise(absNoise, 80, 1.1f, 0.65f, 1);
+				float testNoise = RidgedMultifractalNoise(absNoise, 80, 1.1f, 0.65f, 1,mapInfo.frequency);
 
 				testNoise = 1 - testNoise;
 
@@ -66,8 +62,10 @@ public partial class MapGenerator
 				//Create  gradients in 3 point on y axis
 				float[] threshold = new float[3];
 				//threshold[0] = CalculateRadialGradient(new Vector2(x, y), new Vector2(width / 9 * 2, height / 2), CaveRadius);
-				threshold[1] = CalculateRadialGradient(new Vector2(x, y), new Vector2(width / 9 * 4.5f, height / 2), caveRadius);
-				threshold[2] = CalculateRadialGradient(new Vector2(x, y), new Vector2(width / 9 * 7, height / 2), caveRadius);
+				threshold[1] = CalculateRadialGradient(new Vector2(x, y), new Vector2(mapInfo.width / 9 * 4.5f, mapInfo.height / 2), 
+				mapInfo.caveRadius,mapInfo.thresholdMax,mapInfo.thresholdMax);
+				threshold[2] = CalculateRadialGradient(new Vector2(x, y), new Vector2(mapInfo.width / 9 * 7,    mapInfo.height / 2), 
+				mapInfo.caveRadius,mapInfo.thresholdMax,mapInfo.thresholdMax);
 
 
 				// if noise is greater then all of thressholds, make wall
@@ -82,21 +80,21 @@ public partial class MapGenerator
 
 		//Smooting of the map
 		GD.Print("Smoothing Started...");
-		for (int i = 0; i < smoothingIterations; i++)
+		for (int i = 0; i < mapInfo.smoothingIterations; i++)
 		{
-			Smoothing();
+			Smoothing(mapInfo);
 		}
-		GD.Print("Smoothing ended after " + smoothingIterations + " iterations.");
+		GD.Print("Smoothing ended after " + mapInfo.smoothingIterations + " iterations.");
 
 
 
 		//Second Iteration: Get biggest Cave Region and clean up the rest of them
 		List<Vector2I> mainCave = GetBiggestRegion();
 
-		for (int x = 0; x < width; x++)
+		for (int x = 0; x < mapInfo.width; x++)
 		{
 
-			for (int y = 0; y < height; y++)
+			for (int y = 0; y < mapInfo.height; y++)
 			{
 				_map[x, y] = 1;
 			}
@@ -112,17 +110,15 @@ public partial class MapGenerator
 
 
 
-		//Fourth Iteration: Mid tunnel creation (End Game)
-		GenerateTunel(new Vector2I(width / 4 * 1, height / 2), 1);
 
 
 
 
 
 		//Setting border tiles
-		for (int x = 0; x < width; x++)
+		for (int x = 0; x < mapInfo.width; x++)
 		{
-			for (int y = 0; y < height; y++)
+			for (int y = 0; y < mapInfo.height; y++)
 			{
 				if (_map[x, y] == 1) // innerCave
 				{
@@ -141,34 +137,6 @@ public partial class MapGenerator
 
 		
 		return _map;
-		{
-			float total = 0f;
-			float amplitude = 1f;
-			float maxValue = 0f;  // Normalizes result to a range of [0, 1]
-			float frequencyScale = frequency;
-
-			// Loop through the octaves
-			for (int i = 0; i < octaves; i++)
-			{
-				// Generate the simplex noise at
-				noise = Math.Abs(noise);          // Take absolute value
-				noise = offset - noise;           // Invert the noise (higher values become ridges)
-				noise *= noise;                   // Square to sharpen the ridges
-
-				// Add the ridged noise to the total
-				total += noise * amplitude;
-
-				// Update maximum possible value (for normalization later)
-				maxValue += amplitude;
-
-				// Update amplitude and frequency for the next octave
-				amplitude *= gain;          // Reduce amplitude for higher octaves
-				frequencyScale *= lacunarity; // Increase frequency for higher octaves
-			}
-
-			// Normalize to range [0, 1]
-			return total / maxValue;
-		}
 	}
 
 
@@ -265,15 +233,15 @@ public partial class MapGenerator
 
 		return nb;
 	}
-	private void Smoothing()
+	private void Smoothing(MapInfo mapInfo)
 	{
-		int[,] tempMap = new int[width, height];
-		for (int x = 0; x < width; x++)
+		int[,] tempMap = new int[mapInfo.width, mapInfo.height];
+		for (int x = 0; x < mapInfo.width; x++)
 		{
 
-			for (int y = 0; y < height; y++)
+			for (int y = 0; y < mapInfo.height; y++)
 			{
-				if (GetNeighbouringTilesCount(x, y) > smoothingThreshold)
+				if (GetNeighbouringTilesCount(x, y) > mapInfo.smoothingThreshold)
 				{
 					tempMap[x, y] = 1;
 
@@ -310,7 +278,7 @@ public partial class MapGenerator
 
 
 
-	private float CalculateRadialGradient(Vector2 point, Vector2 center, float radius)
+	private float CalculateRadialGradient(Vector2 point, Vector2 center, float radius, float thresholdMin, float thresholdMax)
 	{
 		// Calculate the distance between the point and the center
 		float distance = point.DistanceTo(center);
@@ -329,7 +297,7 @@ public partial class MapGenerator
 		return cubic;
 	}
 
-	public float RidgedMultifractalNoise(float noise, int octaves, float lacunarity, float gain, float offset)
+	public float RidgedMultifractalNoise(float noise, int octaves, float lacunarity, float gain, float offset, float frequency)
 	{
 		float total = 0f;
 		float amplitude = 1f;
