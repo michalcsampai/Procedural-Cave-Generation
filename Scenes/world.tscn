@@ -1,56 +1,12 @@
-[gd_scene load_steps=18 format=3 uid="uid://dl21fh4idrimq"]
+[gd_scene load_steps=10 format=3 uid="uid://dl21fh4idrimq"]
 
 [ext_resource type="Script" uid="uid://n4017wmj1v1i" path="res://Code/GameManager/GameManager.cs" id="1_5pt4g"]
-[ext_resource type="Texture2D" uid="uid://cqx83w7aofi77" path="res://tileMapTest16.png" id="2_6nhhd"]
-[ext_resource type="Script" uid="uid://3k4qm808ffmu" path="res://Code/GameManager/TileMap.cs" id="2_jmtrw"]
-[ext_resource type="Texture2D" uid="uid://b5t5nx5385r8k" path="res://rocks16.png" id="3_ybl15"]
+[ext_resource type="Script" path="res://Code/GameManager/TileMap.cs" id="2_jmtrw"]
 [ext_resource type="PackedScene" uid="uid://d4f1l2xwsadhh" path="res://Scenes/player.tscn" id="4_1epya"]
 [ext_resource type="PackedScene" uid="uid://d1wy7dhmwkmax" path="res://Scenes/camera_anchor.tscn" id="4_45a43"]
 [ext_resource type="PackedScene" uid="uid://duvrf6q400h2b" path="res://Scenes/triggerPos.tscn" id="7_jc436"]
 [ext_resource type="PackedScene" uid="uid://ty5scm5hhnue" path="res://Scenes/Items/revorver.tscn" id="10_0fj1v"]
 [ext_resource type="Script" uid="uid://cb5ak6kuvv7ci" path="res://Code/GameManager/UI_Manager.cs" id="11_ugb0m"]
-
-[sub_resource type="TileMapPattern" id="TileMapPattern_321dl"]
-tile_data = PackedInt32Array(0, 0, 1, 65536, 0, 0, 131072, 0, 2, 196608, 0, 2, 262144, 0, 2, 327680, 0, 2, 393216, 0, 2, 458752, 0, 2, 1, 0, 0, 65537, 0, 2, 131073, 0, 2, 196609, 0, 2, 262145, 0, 2, 327681, 0, 2, 393217, 0, 2, 458753, 0, 0, 2, 0, 0, 65538, 0, 2, 131074, 0, 2, 196610, 0, 2, 262146, 0, 2, 327682, 0, 2, 393218, 0, 2, 458754, 0, 0, 3, 0, 0, 65539, 0, 2, 131075, 0, 2, 196611, 0, 2, 262147, 0, 2, 327683, 0, 2, 393219, 0, 2, 458755, 0, 0, 4, 0, 0, 65540, 0, 2, 131076, 0, 2, 196612, 0, 2, 262148, 0, 2, 327684, 0, 2, 393220, 0, 2, 458756, 0, 0, 5, 0, 0, 65541, 0, 2, 131077, 0, 2, 196613, 0, 2, 262149, 0, 2, 327685, 0, 2, 393221, 0, 2, 458757, 0, 0, 6, 0, 0, 65542, 0, 2, 131078, 0, 2, 196614, 0, 2, 262150, 0, 2, 327686, 0, 2, 393222, 0, 2, 458758, 0, 0, 7, 0, 0, 65543, 0, 2, 131079, 0, 2, 196615, 0, 2, 262151, 0, 2, 327687, 0, 2, 393223, 0, 2, 458759, 0, 0, 8, 0, 0, 65544, 0, 2, 131080, 0, 2, 196616, 0, 2, 262152, 0, 2, 327688, 0, 2, 393224, 0, 2, 458760, 0, 0, 9, 0, 0, 65545, 0, 2, 131081, 0, 2, 196617, 0, 2, 262153, 0, 2, 327689, 0, 2, 393225, 0, 2, 458761, 0, 0, 10, 0, 0, 65546, 0, 2, 131082, 0, 2, 196618, 0, 2, 262154, 0, 2, 327690, 0, 2, 393226, 0, 2, 458762, 0, 0, 11, 0, 1, 65547, 0, 0, 131083, 0, 0, 196619, 0, 0, 262155, 0, 0, 327691, 0, 0, 393227, 0, 0, 458763, 0, 1)
-
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7hmty"]
-polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vud5a"]
-texture = ExtResource("2_6nhhd")
-0:0/0 = 0
-0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_7hmty")
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:1/0 = 0
-0:1/0/modulate = Color(0.61339, 0.61339, 0.61339, 1)
-0:2/0 = 0
-1:0/0 = 0
-1:1/0 = 0
-1:2/0 = 0
-2:0/0 = 0
-2:1/0 = 0
-2:2/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_leyav"]
-occlusion_layer_0/light_mask = 1
-occlusion_layer_0/sdf_collision = true
-physics_layer_0/collision_layer = 1
-physics_layer_0/collision_mask = 0
-sources/0 = SubResource("TileSetAtlasSource_vud5a")
-pattern_0 = SubResource("TileMapPattern_321dl")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aux0u"]
-texture = ExtResource("3_ybl15")
-0:0/0 = 0
-1:0/0 = 0
-1:1/0 = 0
-0:1/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_k87ol"]
-occlusion_layer_0/light_mask = 1
-occlusion_layer_0/sdf_collision = true
-sources/0 = SubResource("TileSetAtlasSource_aux0u")
-pattern_0 = SubResource("TileMapPattern_321dl")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htw8j"]
 bg_color = Color(0.6, 0.6, 0.6, 0.4)
@@ -72,16 +28,6 @@ seed = 625
 thresholdMin = 0.1
 playerStart = Vector2i(950, 80)
 chunkSize = Vector2i(32, 32)
-
-[node name="CoreLayer" type="TileMapLayer" parent="TileMap"]
-z_index = -2
-use_parent_material = true
-tile_set = SubResource("TileSet_leyav")
-
-[node name="DecorLayer" type="TileMapLayer" parent="TileMap"]
-z_index = -1
-use_parent_material = true
-tile_set = SubResource("TileSet_k87ol")
 
 [node name="CameraAnchor" parent="." node_paths=PackedStringArray("target") instance=ExtResource("4_45a43")]
 SpectatorZoom = 0.1

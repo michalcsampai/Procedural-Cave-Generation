@@ -54,8 +54,6 @@ public partial class GameManager : Node2D
 		startPos = FindChild("StartPos") as TriggerPosition;
 		endPos = FindChild("EndPos") as TriggerPosition;
 		uiManager = FindChild("UI") as UI_Manager;
-
-		MapGenerator generator = new MapGenerator();
 		
 		Array<Node> rope = new Array<Node>();
 
@@ -83,7 +81,7 @@ public partial class GameManager : Node2D
 		//to real lenght
 		enemySpawnLenght = enemySpawnLenght * 16;
 
-		player.GlobalPosition = tileMap.GetRealPos(new Vector2I(tileMap.playerStart.X, tileMap.playerStart.Y+4));
+		//player.GlobalPosition = tileMap.GetRealPos(new Vector2I(tileMap.playerStart.X, tileMap.playerStart.Y+4));
 		
 		
 		
@@ -122,7 +120,7 @@ public partial class GameManager : Node2D
 	{
 		if (status != GameStatus.Spectator)
 		{
-			CheckEnemies();
+			//CheckEnemies();
 
 
 			closestRope = ropeManager.CheckProximity(player.GlobalPosition, player.distanceToGrapple);
@@ -143,7 +141,7 @@ public partial class GameManager : Node2D
 			if (!startPos.IsPlayerIn())
 			{
 				//EnemySpawner();
-				SpawnFixedEnemies();
+				//SpawnFixedEnemies();
 
 
 			}
@@ -158,7 +156,7 @@ public partial class GameManager : Node2D
 		if (orien == 0) return;
 		if (enemyList.Count < maxEnemies)
 		{
-			Vector2 nPos = tileMap.FindValidPos(new Vector2(player.GlobalPosition.X + enemySpawnLenght, player.GlobalPosition.Y));
+			Vector2 nPos = Vector2.Zero;// tileMap.FindValidPos(new Vector2(player.GlobalPosition.X + enemySpawnLenght, player.GlobalPosition.Y));
 			if (nPos != new Vector2(-1, -1))
 			{
 				GD.Print("Spawner: Spawning Enemy!");
