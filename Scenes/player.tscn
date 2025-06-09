@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://d4f1l2xwsadhh"]
+[gd_scene load_steps=24 format=3 uid="uid://d4f1l2xwsadhh"]
 
 [ext_resource type="Script" uid="uid://c00nr3fq7oy1v" path="res://Code/Player/PlayerControler.cs" id="1_nhan0"]
 [ext_resource type="Texture2D" uid="uid://bb8yug2oco18c" path="res://Sprites/ernesto/ernesto_body.png" id="3_tfkcq"]
@@ -458,6 +458,9 @@ states/Start/position = Vector2(219, 100)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_lw1kr")
 states/Walk/position = Vector2(575, 95)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8erm5"]
+radius = 33.5261
+
 [node name="Player" type="CharacterBody2D"]
 z_index = 6
 collision_layer = 2
@@ -524,3 +527,10 @@ z_index = -4
 position = Vector2(5, -10)
 texture = ExtResource("5_pyd7u")
 offset = Vector2(9, 0)
+
+[node name="ItemArea" type="Area2D" parent="."]
+position = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ItemArea"]
+shape = SubResource("CircleShape2D_8erm5")
+debug_color = Color(0.98155, 0, 0.370078, 0.42)

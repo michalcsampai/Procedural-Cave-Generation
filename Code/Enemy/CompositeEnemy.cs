@@ -17,6 +17,13 @@ public partial class CompositeEnemy : Enemy
     private Node2D _mainBody;
 
 
+    public override void _Ready()
+    {
+        base._Ready();
+
+        Inicialization();
+    }
+
     public override void _Process(double delta)
     {
         base._Process(delta);

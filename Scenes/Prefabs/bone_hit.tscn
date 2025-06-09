@@ -46,14 +46,14 @@ collision_bounce = 0.23
 offsets = PackedFloat32Array(0, 0.386861, 0.686131, 1)
 colors = PackedColorArray(0.807843, 0.764706, 0.666667, 0.588235, 0.807843, 0.764706, 0.666667, 0.392157, 0.694118, 0.65098, 0.556863, 0.294118, 0.803922, 0.760784, 0.662745, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_5qw20"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nw4k8"]
 gradient = SubResource("Gradient_u76n7")
 
 [sub_resource type="Curve" id="Curve_rfuic"]
 _data = [Vector2(0, 0.43956), 0.0, 0.0, 0, 0, Vector2(0.466667, 0.835165), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_3vmd1"]
+[sub_resource type="CurveTexture" id="CurveTexture_0gg14"]
 curve = SubResource("Curve_rfuic")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_phexf"]
@@ -62,8 +62,8 @@ spread = 65.0
 initial_velocity_max = 100.0
 gravity = Vector3(0, 0, 0)
 scale_max = 2.0
-scale_curve = SubResource("CurveTexture_3vmd1")
-color_ramp = SubResource("GradientTexture1D_5qw20")
+scale_curve = SubResource("CurveTexture_0gg14")
+color_ramp = SubResource("GradientTexture1D_nw4k8")
 anim_offset_max = 1.0
 turbulence_noise_strength = 10.0
 turbulence_influence_max = 0.2

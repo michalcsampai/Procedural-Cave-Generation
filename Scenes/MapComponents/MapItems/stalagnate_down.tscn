@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://pxiuei8jxko4"]
+
+[ext_resource type="Texture2D" uid="uid://j1kwdm2ao88j" path="res://Sprites/map/stalagDown_1.png" id="1_thtn1"]
+
+[node name="StalagnateDown" type="Sprite2D"]
+z_index = 2
+texture = ExtResource("1_thtn1")
+offset = Vector2(16, -32)

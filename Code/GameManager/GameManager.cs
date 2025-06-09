@@ -23,21 +23,15 @@ public partial class GameManager : Node2D
 
 	[Export]
 	public int enemySpawnLenght;
-	[Export]
-	public Gun gun;
-	[Export]
-	public Gun gun2;
 	public PlayerControler player;
 	public CameraScript camera;
 	public TileMap tileMap;
-	public PackedScene ratEnemyPrefab = GD.Load<PackedScene>("res://Scenes/rat_enemy.tscn");
-	public PackedScene skeletonEnemyPrefab = GD.Load<PackedScene>("res://Scenes/enemy_2.tscn");
+	public PackedScene ratEnemyPrefab;
+	public PackedScene skeletonEnemyPrefab;
 
 	public PackedScene ropePrefab = GD.Load<PackedScene>("res://Scenes/Rope2D.tscn");
 	public RandomNumberGenerator rng;
 	private List<Enemy> enemyList;
-	private List<SpawnPoint> spList;
-
 	private TriggerPosition startPos;
 	private TriggerPosition endPos;
 
@@ -65,23 +59,31 @@ public partial class GameManager : Node2D
 			player.TakeRope(demoRope as Rope2D);
 		}
 
+		Gun gun = ItemManager.GetItemByName("ruby").Instantiate() as Gun;
+		AddChild(gun);
 		player.TakeWeapon(gun);
-		player.TakeWeapon(gun2);
 
-		
-		//GD.Print(rope.Count);
+		//gun = ItemManager.GetItemByName("ruby").Instantiate() as Gun;
+		//AddChild(gun);
+		//player.TakeWeapon(gun);
+
+
+
+
 		ropeManager = new RopeManager(rope);
 
 		uiManager.Inicialize(this);
 
 		//generate map
+		Vector2 playerStartPos = tileMap.GenerateMap();
+		tileMap.GenerateChunks();
 		
-		
+
 
 		//to real lenght
 		enemySpawnLenght = enemySpawnLenght * 16;
 
-		//player.GlobalPosition = tileMap.GetRealPos(new Vector2I(tileMap.playerStart.X, tileMap.playerStart.Y+4));
+		player.GlobalPosition = playerStartPos;
 		
 		
 		
@@ -94,12 +96,10 @@ public partial class GameManager : Node2D
 
 		camera.status = status;
 		enemyList = new List<Enemy>();
-		spList = new List<SpawnPoint>();
 		switch (status)
 		{
 			case GameStatus.OnePlayer:
 				player.Active = true;
-				camera.TeleportCamera(player.GlobalPosition);
 				break;
 			case GameStatus.Spectator:
 				player.Active = false;
@@ -108,7 +108,7 @@ public partial class GameManager : Node2D
 			default:
 				break;
 		}
-
+		camera.TeleportCamera(player.GlobalPosition);
 		GD.Print(status);
 
 
@@ -118,11 +118,11 @@ public partial class GameManager : Node2D
 
 	public override void _Process(double delta)
 	{
+		
 		if (status != GameStatus.Spectator)
 		{
-			//CheckEnemies();
 
-
+			tileMap.ChunkSystem(player.GlobalPosition);
 			closestRope = ropeManager.CheckProximity(player.GlobalPosition, player.distanceToGrapple);
 			if(closestRope != null)
 			{
@@ -141,7 +141,6 @@ public partial class GameManager : Node2D
 			if (!startPos.IsPlayerIn())
 			{
 				//EnemySpawner();
-				//SpawnFixedEnemies();
 
 
 			}
@@ -165,56 +164,14 @@ public partial class GameManager : Node2D
 				Enemy _enemy = (Enemy)instace;
 				AddChild(_enemy);
 				_enemy.Position = nPos;
-				_enemy.SetActive(player);
+				_enemy.SetActive(true);
 				enemyList.Add(_enemy);
 			}
 		}
 	}
 
 
-	private void SpawnFixedEnemies()
-	{
-		for (int i = 0; i < tileMap.SpawnPoints.Count; i++)
-		{
-			SpawnPoint _sp = tileMap.SpawnPoints[i];
-			if (_sp.active == false && _sp.Position.DistanceTo(player.GlobalPosition) < enemySpawnLenght
-									&& _sp.Position.DistanceTo(player.GlobalPosition) > enemySpawnLenght - 4
-									&& enemyList.Count < maxEnemies)
-			{
-				var instace = skeletonEnemyPrefab.Instantiate();
 
-				GD.Print("Spawner: Spawning Enemy!");
-				Enemy _enemy = (Enemy)instace;
-				AddChild(_enemy);
-				_enemy.Position = _sp.Position;
-				_enemy.SetActive(null);
-
-				_sp.active = true;
-				tileMap.SpawnPoints[i] = _sp;
-				enemyList.Add(_enemy);
-			}
-		}
-	}
-
-
-	private void CheckEnemies()
-	{
-		List<Enemy> enemiesToRemove = new List<Enemy>();
-		foreach (Enemy _enemy in enemyList)
-		{
-			if (!_enemy.isAlive || _enemy.GlobalPosition.DistanceTo(player.GlobalPosition) > tileMap.chunkSize.Y * 32)
-			{
-				enemiesToRemove.Add(_enemy);
-			}
-		}
-		foreach (Enemy e in enemiesToRemove)
-		{
-			GD.Print("Enemy " + e + " is removed.");
-
-			enemyList.Remove(e);
-			e.Delete();
-		}
-	}
 
 
 
@@ -230,11 +187,6 @@ public partial class GameManager : Node2D
 	}
 	public override void _Draw()
 	{
-		foreach (SpawnPoint sp in tileMap.SpawnPoints)
-		{
-
-			DrawRect(new Rect2(sp.Position, new Vector2(14, 14)), Colors.Red, true);
-		}
 	}
 
 

@@ -2,7 +2,7 @@ using Godot;
 using System;
 
 
-public partial class Gun : RigidBody2D
+public partial class Gun : RigidBody2D , IItem
 {
 	[Export]
 	public string name;
@@ -151,7 +151,10 @@ public partial class Gun : RigidBody2D
 	}
 
 
-
+	public void GiveEnergy(float power, Vector2 direction)
+	{
+        ApplyImpulse(direction * power);
+	}
 
 
 	private void UpdateRateOfFire(float delta)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bccxjftpcjn1l"
-path="res://.godot/imported/c96.png-c75e3a6ab8db38b7355c57da01cd5124.ctex"
+uid="uid://wv3x8q6yf5ls"
+path="res://.godot/imported/pistolAmmo.png-02d6dba71978593f03121f4e8163878b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Items/c96.png"
-dest_files=["res://.godot/imported/c96.png-c75e3a6ab8db38b7355c57da01cd5124.ctex"]
+source_file="res://Sprites/Items/pistolAmmo.png"
+dest_files=["res://.godot/imported/pistolAmmo.png-02d6dba71978593f03121f4e8163878b.ctex"]
 
 [params]
 

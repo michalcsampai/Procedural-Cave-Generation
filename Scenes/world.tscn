@@ -1,11 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://dl21fh4idrimq"]
+[gd_scene load_steps=9 format=3 uid="uid://dl21fh4idrimq"]
 
 [ext_resource type="Script" uid="uid://n4017wmj1v1i" path="res://Code/GameManager/GameManager.cs" id="1_5pt4g"]
-[ext_resource type="Script" path="res://Code/GameManager/TileMap.cs" id="2_jmtrw"]
+[ext_resource type="Script" uid="uid://2jk15yd82b1x" path="res://Code/GameManager/Map/TileMap.cs" id="2_jmtrw"]
 [ext_resource type="PackedScene" uid="uid://d4f1l2xwsadhh" path="res://Scenes/player.tscn" id="4_1epya"]
 [ext_resource type="PackedScene" uid="uid://d1wy7dhmwkmax" path="res://Scenes/camera_anchor.tscn" id="4_45a43"]
 [ext_resource type="PackedScene" uid="uid://duvrf6q400h2b" path="res://Scenes/triggerPos.tscn" id="7_jc436"]
-[ext_resource type="PackedScene" uid="uid://ty5scm5hhnue" path="res://Scenes/Items/revorver.tscn" id="10_0fj1v"]
 [ext_resource type="Script" uid="uid://cb5ak6kuvv7ci" path="res://Code/GameManager/UI_Manager.cs" id="11_ugb0m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htw8j"]
@@ -14,23 +13,19 @@ bg_color = Color(0.6, 0.6, 0.6, 0.4)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwsbd"]
 bg_color = Color(0.814409, 0, 0.0447669, 1)
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("gun", "gun2")]
+[node name="Node2D" type="Node2D"]
 script = ExtResource("1_5pt4g")
 maxEnemies = 5
 enemySpawnLenght = 64
-gun = NodePath("revolverGun")
-gun2 = NodePath("revolverGun2")
 
 [node name="TileMap" type="Node2D" parent="."]
 z_index = -2
 script = ExtResource("2_jmtrw")
-seed = 625
+seed = 1488
 thresholdMin = 0.1
-playerStart = Vector2i(950, 80)
-chunkSize = Vector2i(32, 32)
+chunkSize = Vector2i(64, 64)
 
 [node name="CameraAnchor" parent="." node_paths=PackedStringArray("target") instance=ExtResource("4_45a43")]
-SpectatorZoom = 0.1
 target = NodePath("../Player")
 
 [node name="Player" parent="." instance=ExtResource("4_1epya")]
@@ -97,7 +92,3 @@ size_flags_vertical = 8
 text = "Use"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="revolverGun" parent="." instance=ExtResource("10_0fj1v")]
-
-[node name="revolverGun2" parent="." instance=ExtResource("10_0fj1v")]

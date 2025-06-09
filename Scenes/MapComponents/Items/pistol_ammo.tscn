@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://k8aqnla3fd6x"]
+
+[ext_resource type="Texture2D" uid="uid://wv3x8q6yf5ls" path="res://Sprites/Items/pistolAmmo.png" id="1_ejajy"]
+[ext_resource type="Script" uid="uid://6730uivfrpc2" path="res://Code/ItemsScripts/Ammo/BulletItem.cs" id="1_hx7nu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hx7nu"]
+bounce = 0.3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hx7nu"]
+size = Vector2(6, 10)
+
+[node name="pistolAmmo" type="RigidBody2D"]
+collision_layer = 16
+physics_material_override = SubResource("PhysicsMaterial_hx7nu")
+inertia = 1.0
+script = ExtResource("1_hx7nu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ejajy")
+offset = Vector2(1, -4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_hx7nu")

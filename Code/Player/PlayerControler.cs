@@ -162,7 +162,16 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 				_invSystem.UseRope();
 
 			}
-
+			if (_inputSystem.ThrowWeapon())
+			{
+				Gun gun = _invSystem.ThrowWeapon();
+				if (gun != null)
+				{
+					_world.AddChild(gun);
+					gun.GiveEnergy(500, new Vector2(-1, 0.2f));
+				}
+			}
+			
 			if (activeRope == null)
 			{
 				use = _inputSystem.Use();
@@ -177,11 +186,11 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 				}
 				if (_inputSystem.Jump())
 				{
-				Velocity = new Vector2(Speed* inputDirection.X,JumpVelocity * inputDirection.Y);
-				activeRope = null;
-				use = false;
-				GD.Print("Jump");
-				Reparent(_world);
+					Velocity = new Vector2(Speed * inputDirection.X, JumpVelocity * inputDirection.Y);
+					activeRope = null;
+					use = false;
+					GD.Print("Jump");
+					Reparent(_world);
 				}
 			}
 

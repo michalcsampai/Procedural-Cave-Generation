@@ -390,11 +390,11 @@ radius = 400.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gcdne"]
 size = Vector2(67, 26)
 
-[node name="Enemy2" type="CharacterBody2D"]
+[node name="skeleton" type="CharacterBody2D"]
 z_index = 6
 collision_layer = 256
 script = ExtResource("1_ryj27")
-Speed = 140.0
+Speed = 125.0
 AttackDistance = 50.0
 
 [node name="AnimationAnchor" type="Node2D" parent="."]

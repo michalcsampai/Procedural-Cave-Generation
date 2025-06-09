@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://ty5scm5hhnue"]
 
-[ext_resource type="Script" uid="uid://dc3bq4w5k683n" path="res://Code/Weapons/GasserRevolver.cs" id="1_2ol63"]
-[ext_resource type="Texture2D" uid="uid://bvdk2vkjxn3hg" path="res://Sprites/revorver.png" id="2_mlnof"]
+[ext_resource type="Script" uid="uid://dc3bq4w5k683n" path="res://Code/ItemsScripts/Weapons/Pistols/GasserRevolver.cs" id="1_aalme"]
+[ext_resource type="Texture2D" uid="uid://bvdk2vkjxn3hg" path="res://Sprites/Items/weapons/revorver.png" id="2_mlnof"]
 [ext_resource type="AudioStream" uid="uid://drfa2byhuhfp4" path="res://sounds/revolverShot.wav" id="3_xdbir"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_caxc4"]
@@ -17,8 +17,8 @@ _data = {
 
 [node name="revolverGun" type="RigidBody2D"]
 collision_layer = 16
-script = ExtResource("1_2ol63")
-name = "Revolver"
+script = ExtResource("1_aalme")
+name = "Gasser Revolver"
 damage = 20
 FireRate = 0.8
 ReloadTime = 1.0

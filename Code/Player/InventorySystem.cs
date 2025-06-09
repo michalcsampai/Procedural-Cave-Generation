@@ -54,6 +54,14 @@ public class InventorySlot
 
     }
 
+    public void UnSetSlot()
+    {
+
+        SetActivity(false);
+        item.GetParent().RemoveChild(item);
+        item = null;
+    }
+
     public void UseItem()
     {
         item.Shoot();
@@ -195,6 +203,30 @@ public class InventorySystem
 
 
 
+    }
+
+    public Gun ThrowWeapon()
+    {
+        if (doubleHandInvSlot.IsActive())
+        {
+            Gun gunToRemove = doubleHandInvSlot.GetItemData();
+            doubleHandInvSlot.UnSetSlot();
+            return gunToRemove;
+        }
+        if (rightInvSlot.IsActive())
+        {
+            Gun gunToRemove = rightInvSlot.GetItemData();
+            rightInvSlot.UnSetSlot();
+            return gunToRemove;
+        }
+
+        if (leftInvSlot.IsActive())
+        {
+            Gun gunToRemove = leftInvSlot.GetItemData();
+            leftInvSlot.UnSetSlot();
+            return gunToRemove;
+        }
+        return null;
     }
 
     public void UseWeapon(int i)

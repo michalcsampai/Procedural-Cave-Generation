@@ -86,9 +86,15 @@ public class InputSystem
         return false;
     }
 
+
+    public bool ThrowWeapon()
+    {
+        if(Input.IsActionJustPressed("throw_weapon")) return true;
+        return false;
+    }
     public bool Use()
     {
-        if(Input.IsActionJustPressed("use")) return true;
+        if (Input.IsActionJustPressed("use")) return true;
         return false;
     }
 

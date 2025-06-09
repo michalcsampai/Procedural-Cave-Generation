@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3 uid="uid://vpeev445lp3e"]
+
+[ext_resource type="Script" uid="uid://b0vqo02qn7pq8" path="res://Code/ItemsScripts/Weapons/Pistols/Pistol.cs" id="1_6vygu"]
+[ext_resource type="Texture2D" uid="uid://d1gbual4kc4mg" path="res://Sprites/Items/weapons/ruby.png" id="2_6vygu"]
+[ext_resource type="AudioStream" uid="uid://drfa2byhuhfp4" path="res://sounds/revolverShot.wav" id="3_hp3om"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caxc4"]
+size = Vector2(21, 13)
+
+[sub_resource type="Animation" id="Animation_6033i"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_ocwy0"]
+resource_name = "Reload"
+length = 2.5
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2a420"]
+_data = {
+&"RESET": SubResource("Animation_6033i"),
+&"Reload": SubResource("Animation_ocwy0")
+}
+
+[node name="rubyPistol" type="RigidBody2D"]
+collision_layer = 16
+script = ExtResource("1_6vygu")
+name = "Ruby Pistol"
+damage = 5
+FireRate = 0.1
+ReloadTime = 1.0
+ammo = 9
+ammoType = 1
+offset = Vector2(17, 2.5)
+
+[node name="gunSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_6vygu")
+offset = Vector2(-13, -3)
+
+[node name="firePoint" type="Node2D" parent="gunSprite"]
+position = Vector2(-14, -7)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="gunSprite"]
+stream = ExtResource("3_hp3om")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-7.5, -2.5)
+shape = SubResource("RectangleShape2D_caxc4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2a420")
+}

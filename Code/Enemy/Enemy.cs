@@ -9,7 +9,7 @@ using System.Runtime.CompilerServices;
 public interface IDamageable
 {
     public abstract void GetHit(Vector2 _Position, float _Rotation, int _damage);
-    public abstract void SetExternalAcceleration(float power,Vector2 direction);
+    public abstract void SetExternalAcceleration(float power, Vector2 direction);
 }
 public partial class Enemy : CharacterBody2D
 {
@@ -32,7 +32,7 @@ public partial class Enemy : CharacterBody2D
     public Node2D target;
     public Vector2I inputDirection;
     public Vector2 directionToTarget;
-    
+
     public Vector2 externalAcceleration;
     private StepUp _stepUp;
     private bool InSpecialMove;
@@ -43,7 +43,6 @@ public partial class Enemy : CharacterBody2D
     public override void _Ready()
     {
         rng = new RandomNumberGenerator();
-        Speed += rng.RandfRange(-150, 150);
         isActive = false;
         isAlive = true;
         _stepUp = new StepUp(0.1f);
@@ -73,7 +72,7 @@ public partial class Enemy : CharacterBody2D
         }
 
         externalAcceleration = externalAcceleration.Lerp(Vector2.Zero, 0.2f);
-        velocity = velocity +externalAcceleration;
+        velocity = velocity + externalAcceleration;
         Velocity = velocity;
         MoveAndSlide();
     }
@@ -106,11 +105,10 @@ public partial class Enemy : CharacterBody2D
         Animate("STOP");
 
     }
-    public void SetActive(Node2D _target)
+    public void SetActive(bool active)
     {
-        isActive = true;
-        target = _target;
-        Inicialization();
+        isActive = active;
+        Visible = active;
     }
 
     public void Delete()
@@ -122,8 +120,11 @@ public partial class Enemy : CharacterBody2D
     {
         foreach (Node2D _n in enemyIn.GetOverlappingBodies())
         {
-            PlayerControler pl = (PlayerControler)_n;
-            if (pl != null) target = _n;
+            if (_n is PlayerControler)
+            {
+                PlayerControler pl = (PlayerControler)_n;
+                if (pl != null) target = _n;
+            }
         }
 
     }
