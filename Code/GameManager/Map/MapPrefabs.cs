@@ -102,8 +102,8 @@ public static class MapPrefabs
     },
     new MapObject[]
     {
-            new MapObject(new Vector2I(1, 3), 0,"pot"),
-            new MapObject(new Vector2I(3, 3), 0,"pot")
+            new MapObject(new Vector2I(1, 3), 0,"box_1"),
+            //new MapObject(new Vector2I(3, 3), 0,"pot")
     },
 0
 );

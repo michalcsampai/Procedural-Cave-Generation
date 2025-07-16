@@ -24,7 +24,7 @@ FireRate = 0.8
 ReloadTime = 1.0
 ammo = 8
 ammoType = 1
-offset = Vector2(16, 0)
+offset = Vector2(18, 3)
 
 [node name="gunSprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_mlnof")

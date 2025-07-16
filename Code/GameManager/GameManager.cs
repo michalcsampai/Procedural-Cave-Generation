@@ -48,6 +48,11 @@ public partial class GameManager : Node2D
 		startPos = FindChild("StartPos") as TriggerPosition;
 		endPos = FindChild("EndPos") as TriggerPosition;
 		uiManager = FindChild("UI") as UI_Manager;
+
+		//[Signals]
+		SignalBus.Instance.GunIn += uiManager.ShowTakeLabel;
+		SignalBus.Instance.GunOut += uiManager.HideTakeLabel;
+
 		
 		Array<Node> rope = new Array<Node>();
 
@@ -59,13 +64,10 @@ public partial class GameManager : Node2D
 			player.TakeRope(demoRope as Rope2D);
 		}
 
+		//Gun gun = ItemManager.GetItemByName("gasserRevolver").Instantiate() as Gun;
 		Gun gun = ItemManager.GetItemByName("ruby").Instantiate() as Gun;
 		AddChild(gun);
 		player.TakeWeapon(gun);
-
-		//gun = ItemManager.GetItemByName("ruby").Instantiate() as Gun;
-		//AddChild(gun);
-		//player.TakeWeapon(gun);
 
 
 
@@ -123,10 +125,11 @@ public partial class GameManager : Node2D
 		{
 
 			tileMap.ChunkSystem(player.GlobalPosition);
+			tileMap.RevealArea(player.GlobalPosition, player.revealDistance);
 			closestRope = ropeManager.CheckProximity(player.GlobalPosition, player.distanceToGrapple);
 			if(closestRope != null)
 			{
-				uiManager.showUseLabel = true;
+				uiManager.ShowUseLabel(true);
 				if(player.use)
 				{
 					player.SetActiveRope(closestRope);
@@ -135,7 +138,7 @@ public partial class GameManager : Node2D
 			}
 			else
 			{
-				uiManager.showUseLabel = false;
+				uiManager.ShowUseLabel(false);
 			}
 
 			if (!startPos.IsPlayerIn())

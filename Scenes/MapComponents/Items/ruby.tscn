@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://vpeev445lp3e"]
+[gd_scene load_steps=9 format=3 uid="uid://vpeev445lp3e"]
 
 [ext_resource type="Script" uid="uid://b0vqo02qn7pq8" path="res://Code/ItemsScripts/Weapons/Pistols/Pistol.cs" id="1_6vygu"]
 [ext_resource type="Texture2D" uid="uid://d1gbual4kc4mg" path="res://Sprites/Items/weapons/ruby.png" id="2_6vygu"]
@@ -20,11 +20,14 @@ _data = {
 &"Reload": SubResource("Animation_ocwy0")
 }
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6vygu"]
+size = Vector2(25, 25)
+
 [node name="rubyPistol" type="RigidBody2D"]
 collision_layer = 16
 script = ExtResource("1_6vygu")
 name = "Ruby Pistol"
-damage = 5
+damage = 8
 FireRate = 0.1
 ReloadTime = 1.0
 ammo = 9
@@ -49,3 +52,7 @@ shape = SubResource("RectangleShape2D_caxc4")
 libraries = {
 &"": SubResource("AnimationLibrary_2a420")
 }
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+texture = SubResource("PlaceholderTexture2D_6vygu")

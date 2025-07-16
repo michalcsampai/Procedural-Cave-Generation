@@ -46,11 +46,15 @@ public class InventorySlot
     public void SetSlot(Gun _newItem)
     {
         item = _newItem;
+        item.RotationDegrees = 180;
+		item.Scale = new Vector2(1,-1);
         SetActivity(true);
         item.GetParent().RemoveChild(item);
         hand.AddChild(item);
         item.Position = item.offset;
+        item.Freeze = true;
         item.ZIndex = -1;
+        item.active = true;
 
     }
 
@@ -59,7 +63,12 @@ public class InventorySlot
 
         SetActivity(false);
         item.GetParent().RemoveChild(item);
+        item.ZIndex = 0;
+        item.Visible = true;
+        item.Freeze = false;
+        item.active = false;
         item = null;
+        
     }
 
     public void UseItem()
@@ -89,9 +98,6 @@ public class InventorySystem
     public InventorySlot leftInvSlot;
     public InventorySlot doubleHandInvSlot;
 
-    private Sprite2D rightHand;
-    private Sprite2D leftHand;
-
     private Queue<Gun> gunsToReload;
     private PlayerControler player;
 
@@ -111,12 +117,11 @@ public class InventorySystem
         doubleHandInvSlot = new InventorySlot(hand1);
         gunsToReload = new Queue<Gun>();
 
+
         ropeInventory = new List<Rope2D>();
         maxRopes = 5;
         player = _player;
-        pistolAmmo = 150;
-        //rightHand = hand1 as Sprite2D;
-        //leftHand = hand2 as Sprite2D;
+        pistolAmmo = 18;
     }
 
     public Gun GetItemData(int index)
@@ -136,12 +141,11 @@ public class InventorySystem
         return null;
     }
 
-    public int GetAmmoCount(int index)
+    public int GetAmmoCount(int indexType)
     {
-
-        if (index == 1) return pistolAmmo;
-        if (index == 2) return rifleAmmo;
-        if (index == 3) return shotgunAmmo;
+        if (indexType == 1) return pistolAmmo;
+        if (indexType == 2) return rifleAmmo;
+        if (indexType == 3) return shotgunAmmo;
         return 0;
     }
 
@@ -152,6 +156,12 @@ public class InventorySystem
         if (index == 2) rifleAmmo = value;
         if (index == 3) shotgunAmmo =value;
          busy = false;
+    }
+    public void AddAmmoCount(int index, int value)
+    {
+        if (index == 1) pistolAmmo += value;
+        if (index == 2) rifleAmmo += value;
+        if (index == 3) shotgunAmmo += value;
     }
 
     public void SetSlotActive(int input)
@@ -178,7 +188,7 @@ public class InventorySystem
 
     public void SetWeapon(Gun newGun)
     {
-        if (newGun.isDoubleHanded)
+        if (newGun.isDoubleHanded && !doubleHandInvSlot.IsActive())
         {
             doubleHandInvSlot.SetSlot(newGun);
             newGun.ModifyInv += SetAmmoCount;
@@ -200,9 +210,6 @@ public class InventorySystem
             return;
         }
 
-
-
-
     }
 
     public Gun ThrowWeapon()
@@ -211,12 +218,14 @@ public class InventorySystem
         {
             Gun gunToRemove = doubleHandInvSlot.GetItemData();
             doubleHandInvSlot.UnSetSlot();
+            gunToRemove.ModifyInv -= SetAmmoCount;
             return gunToRemove;
         }
         if (rightInvSlot.IsActive())
         {
             Gun gunToRemove = rightInvSlot.GetItemData();
             rightInvSlot.UnSetSlot();
+            gunToRemove.ModifyInv -= SetAmmoCount;
             return gunToRemove;
         }
 
@@ -224,6 +233,7 @@ public class InventorySystem
         {
             Gun gunToRemove = leftInvSlot.GetItemData();
             leftInvSlot.UnSetSlot();
+            gunToRemove.ModifyInv -= SetAmmoCount;
             return gunToRemove;
         }
         return null;
@@ -254,7 +264,6 @@ public class InventorySystem
             }
         }
     }
-
 
     public void ReloadInQueue()
     {

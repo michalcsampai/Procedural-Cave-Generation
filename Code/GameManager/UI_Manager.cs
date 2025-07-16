@@ -3,15 +3,15 @@ using System;
 
 public partial class UI_Manager : CanvasLayer
 {
-	private  GameManager gameManager;
+	private GameManager gameManager;
 	private ProgressBar healthBar;
 
 	private RichTextLabel AmmoSlot1;
-	private RichTextLabel AmmoSlot2;	
+	private RichTextLabel AmmoSlot2;
 	private RichTextLabel AmmoSlot3;
-	private Label UseLabel;		
-
-	public bool showUseLabel;
+	private Label UseLabel;
+	private Label TakeLabel;
+	private Label fpsLabel;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -21,8 +21,9 @@ public partial class UI_Manager : CanvasLayer
 		AmmoSlot3 = FindChild("AmmoCountSlot3") as RichTextLabel;
 
 		UseLabel = FindChild("UseLabel") as Label;
-		ShowUseLabel();
-		
+		TakeLabel = FindChild("TakeWeaponLabel") as Label;
+		fpsLabel = FindChild("FPSLabel") as Label;
+
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -30,8 +31,8 @@ public partial class UI_Manager : CanvasLayer
 	{
 		healthBar.MaxValue = gameManager.GetPlayerData().MaxHealth;
 		healthBar.Value = gameManager.GetPlayerData().currentHealth;
+		fpsLabel.Text = Engine.GetFramesPerSecond().ToString();
 		SetAmmoText();
-		ShowUseLabel();
 	}
 
 
@@ -42,11 +43,11 @@ public partial class UI_Manager : CanvasLayer
 
 	public void SetAmmoText()
 	{
-		if(gameManager.GetPlayerData()._invSystem.rightInvSlot.IsActive())
+		if (gameManager.GetPlayerData()._invSystem.rightInvSlot.IsActive())
 		{
 			AmmoSlot1.Visible = true;
-			AmmoSlot1.Text = gameManager.GetPlayerData()._invSystem.GetItemData(1)._currAmmo.ToString() + "/" + 
-								gameManager.GetPlayerData()._invSystem.GetAmmoCount( gameManager.GetPlayerData()._invSystem.GetItemData(1).ammoType);
+			AmmoSlot1.Text = gameManager.GetPlayerData()._invSystem.GetItemData(1)._currAmmo.ToString() + "/" +
+								gameManager.GetPlayerData()._invSystem.GetAmmoCount(gameManager.GetPlayerData()._invSystem.GetItemData(1).ammoType);
 		}
 		else
 		{
@@ -54,22 +55,22 @@ public partial class UI_Manager : CanvasLayer
 		}
 
 
-		if(gameManager.GetPlayerData()._invSystem.leftInvSlot.IsActive())
+		if (gameManager.GetPlayerData()._invSystem.leftInvSlot.IsActive())
 		{
 			AmmoSlot2.Visible = true;
-			AmmoSlot2.Text = gameManager.GetPlayerData()._invSystem.GetItemData(2)._currAmmo.ToString() + "/" + 
-								gameManager.GetPlayerData()._invSystem.GetAmmoCount( gameManager.GetPlayerData()._invSystem.GetItemData(2).ammoType);
+			AmmoSlot2.Text = gameManager.GetPlayerData()._invSystem.GetItemData(2)._currAmmo.ToString() + "/" +
+								gameManager.GetPlayerData()._invSystem.GetAmmoCount(gameManager.GetPlayerData()._invSystem.GetItemData(2).ammoType);
 		}
 		else
 		{
 			AmmoSlot2.Visible = false;
 		}
 
-		if(gameManager.GetPlayerData()._invSystem.doubleHandInvSlot.IsActive())
+		if (gameManager.GetPlayerData()._invSystem.doubleHandInvSlot.IsActive())
 		{
 			AmmoSlot3.Visible = true;
-			AmmoSlot3.Text = gameManager.GetPlayerData()._invSystem.GetItemData(3)._currAmmo.ToString() + "/" + 
-								gameManager.GetPlayerData()._invSystem.GetAmmoCount( gameManager.GetPlayerData()._invSystem.GetItemData(3).ammoType);
+			AmmoSlot3.Text = gameManager.GetPlayerData()._invSystem.GetItemData(3)._currAmmo.ToString() + "/" +
+								gameManager.GetPlayerData()._invSystem.GetAmmoCount(gameManager.GetPlayerData()._invSystem.GetItemData(3).ammoType);
 		}
 		else
 		{
@@ -79,9 +80,18 @@ public partial class UI_Manager : CanvasLayer
 	}
 
 
-	public void ShowUseLabel()
+	public void ShowUseLabel(bool active)
 	{
-		UseLabel.Visible = showUseLabel;
+		UseLabel.Visible = active;
+	}
+	public void ShowTakeLabel(string text,string action)
+	{
+		TakeLabel.Visible = true;
+		TakeLabel.Text = action + " " + text;
+	}
+	public void HideTakeLabel()
+	{
+		TakeLabel.Visible = false;
 	}
 
 

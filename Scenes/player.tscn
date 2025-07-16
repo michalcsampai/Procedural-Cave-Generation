@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://d4f1l2xwsadhh"]
+[gd_scene load_steps=25 format=3 uid="uid://d4f1l2xwsadhh"]
 
 [ext_resource type="Script" uid="uid://c00nr3fq7oy1v" path="res://Code/Player/PlayerControler.cs" id="1_nhan0"]
 [ext_resource type="Texture2D" uid="uid://bb8yug2oco18c" path="res://Sprites/ernesto/ernesto_body.png" id="3_tfkcq"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://x3oyqy8q5teb" path="res://Sprites/ernesto/ernesto_RightLeg.png" id="6_qxlt2"]
 [ext_resource type="Texture2D" uid="uid://myfrkbdaw2oo" path="res://Sprites/ernesto/hat.png" id="7_c745j"]
 [ext_resource type="Texture2D" uid="uid://c4n7v8x48pwbk" path="res://Sprites/ernesto/ernesto_RightHand.png" id="8_1iwvo"]
+[ext_resource type="Script" uid="uid://bwtpdca2o5edg" path="res://Code/Player/ItemArea.cs" id="9_f1ek2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yd3jl"]
 size = Vector2(15, 62)
@@ -309,10 +310,10 @@ tracks/7/path = NodePath("Body:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [-0.174533]
+"values": [-0.174533, 0.0]
 }
 
 [sub_resource type="Animation" id="Animation_tnk7c"]
@@ -409,10 +410,10 @@ tracks/7/path = NodePath("Body:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.174533]
+"values": [0.174533, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tiw5x"]
@@ -462,12 +463,12 @@ states/Walk/position = Vector2(575, 95)
 radius = 33.5261
 
 [node name="Player" type="CharacterBody2D"]
-z_index = 6
 collision_layer = 2
 slide_on_ceiling = false
 script = ExtResource("1_nhan0")
 MaxHealth = 100
 distanceToGrapple = 40.0
+revealDistance = 64
 metadata/_edit_vertical_guides_ = [-98.0]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -529,7 +530,13 @@ texture = ExtResource("5_pyd7u")
 offset = Vector2(9, 0)
 
 [node name="ItemArea" type="Area2D" parent="."]
+visible = false
 position = Vector2(0, -20)
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("9_f1ek2")
+pickupDistance = 12.0
+pickupSpeed = 40.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ItemArea"]
 shape = SubResource("CircleShape2D_8erm5")

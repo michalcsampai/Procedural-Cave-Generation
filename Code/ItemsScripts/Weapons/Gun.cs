@@ -28,6 +28,7 @@ public partial class Gun : RigidBody2D , IItem
     public delegate void ModifyInvEventHandler(int type,int remaingAmmo);
 
 
+	public bool active;
 	public int _currAmmo;
 
 	public Node2D firePointPosition;
@@ -46,13 +47,16 @@ public partial class Gun : RigidBody2D , IItem
 	private int _ammoCount;
 	public bool isReloading;
 
+    public bool autoPickable { get => false;}
+
 
 	public override void _Ready()
 	{
 		_fireTimer = 0;
 		readyToFire = true;
-		Freeze = true;
-		audio =   FindChild("AudioStreamPlayer2D") as AudioStreamPlayer2D;
+		Freeze = false;
+		active = false;
+		audio = FindChild("AudioStreamPlayer2D") as AudioStreamPlayer2D;
 		firePointPosition = FindChild("firePoint") as Node2D;
 		_animPlayer = FindChild("AnimationPlayer") as AnimationPlayer;
 		world = GetParent().GetTree().Root.GetChild(0);
@@ -65,7 +69,10 @@ public partial class Gun : RigidBody2D , IItem
 		UpdateRateOfFire((float)delta);
 
 	}
-
+	public override void _PhysicsProcess(double delta)
+    {
+		//GD.Print(Position);
+    }
 	
 	public void StartReload(int ammoCount) 
 	{

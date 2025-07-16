@@ -5,59 +5,70 @@ using System.Collections.Generic;
 public partial class MapChunk : Node2D
 {
 
-
+    public bool active;
     private int height;
     private int width;
 
-    private Vector2I posWorld;
-
+    private Vector2I indexWorld;
 
     private int tileSize;
     private TileMapLayer coreLayer;
+    private TileMapLayer backgroundLayer;
     private TileMapLayer decorLayer;
 
+    private Sprite2D fogOfWar;
     private List<Node2D> chunkObjects;
     private List<Enemy> chunkEnemies;
 
-    public void CreateChunk(int _height, int _width, int _tileSize, Vector2I _pos, TileType[,] _map, List<MapObject> objects)
+    private RandomNumberGenerator rng = new RandomNumberGenerator();
+
+
+
+    public override void _Process(double delta)
+    {
+
+    }
+
+    public void CreateChunk(int _height, int _width, int _tileSize, Vector2I _pos, TileTypeClass[,] _map, List<MapObject> objects, int seed)
     {
         coreLayer = FindChild("CoreLayer") as TileMapLayer;
         decorLayer = FindChild("DecorLayer") as TileMapLayer;
-
+        backgroundLayer = FindChild("BackgroundLayer") as TileMapLayer;
+        fogOfWar = FindChild("SpriteFog2D") as Sprite2D;
         width = _width;
         height = _height;
         tileSize = _tileSize;
-        posWorld = _pos;
+        indexWorld = _pos;
+        rng.Seed = (ulong)seed;
 
 
         chunkObjects = new List<Node2D>();
         chunkEnemies = new List<Enemy>();
 
-
-
+        CreateFogTextures();
 
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
             {
-                switch (_map[x, y])
+                if (_map[x, y].type == TileType.WallCollision)
                 {
-
-                    case TileType.Empty:
-                        coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 2));
-                        break;
-                    case TileType.WallNoCollision:
-                        coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 1));
-                        break;
-                    case TileType.WallCollision:
-                        coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 0));
-                        break;
-                    default:
-                        coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 2));
-                        break;
+                    int random = rng.RandiRange(0, 3);
+                    if (random == 3) coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 3) + _map[x, y].vecDirection);
+                    else if (random == 2) coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 3) + _map[x, y].vecDirection);
+                    else coreLayer.SetCell(new Vector2I(x, y), 0, _map[x, y].vecDirection);
+                    
+                    backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 1));
                 }
+                else if (_map[x, y].type == TileType.WallNoCollision)
+                    coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 0));
+                else if (_map[x, y].type == TileType.Empty)
+                    backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 1));
             }
         }
+
+
+
 
 
         foreach (MapObject obj in objects)
@@ -75,24 +86,35 @@ public partial class MapChunk : Node2D
 
             if (item is Enemy) chunkEnemies.Add(item as Enemy);
             else chunkObjects.Add(item);
-        
+
         }
     }
 
 
+
+
+    public bool InBounds(Vector2I node)
+    {
+        return node.X >= 0 && node.Y >= 0 && node.X < width && node.Y < height;
+    }
     public Vector2 GetRealCenter()
     {
-        return new Vector2(width, height) * tileSize * posWorld + new Vector2(width, height) / 2 * tileSize;
+        return new Vector2(width, height) * tileSize * indexWorld + new Vector2(width, height) / 2 * tileSize;
     }
 
+
+    public Vector2I GetFirstRealTile()
+    {
+        return new Vector2I(width, height) * indexWorld;
+    }
     public Vector2I GetPosWorld()
     {
-        return posWorld;
+        return indexWorld;
     }
 
     public bool isInChunk(Vector2 pos)
     {
-        Vector2 chunkStart = posWorld * tileSize * new Vector2(width, height);
+        Vector2 chunkStart = indexWorld * tileSize * new Vector2(width, height);
         Vector2 chunkEnd = chunkStart + new Vector2(width, height) * tileSize;
 
         return pos.X > chunkStart.X && pos.X < chunkEnd.X && pos.Y > chunkStart.Y && pos.Y < chunkEnd.Y;
@@ -112,11 +134,53 @@ public partial class MapChunk : Node2D
         coreLayer.Enabled = active;
 
         decorLayer.Enabled = active;
+        fogOfWar.Visible = active;
+        backgroundLayer.Enabled = active;
     }
 
 
     public void Print()
     {
-        GD.Print("Chunk id:" + posWorld.X + " " + posWorld.Y + " : " + "status: " + coreLayer.Visible);
+        GD.Print("Chunk id:" + indexWorld.X + " " + indexWorld.Y + " : " + "status: " + coreLayer.Visible);
     }
+
+
+    private void CreateFogTextures()
+    {
+        Image blackImage = Image.CreateEmpty(tileSize * width * 3, tileSize * height * 3, false, Image.Format.Rgba8);
+
+        blackImage.Fill(Colors.Black);
+        ImageTexture fogMask = ImageTexture.CreateFromImage(blackImage);
+        fogOfWar.Texture = fogMask;
+    }
+
+
+
+    public void DisableFog()
+    {
+        fogOfWar.Visible = false;
+    }
+    public void ImageSampler(float[,] seenTiles)
+    {
+        //GD.Print("here");
+        fogOfWar.Visible = true;
+        //fogOfWar.Visible = false;
+
+        Image image = Image.CreateEmpty(width * 3, height * 3, false, Image.Format.R8);
+
+        for (int x = 0; x < width * 3; x++)
+        {
+            for (int y = 0; y < height * 3; y++)
+            {
+                float transparency = Mathf.Clamp(seenTiles[x, y], 0f, 1f);
+                image.SetPixel(x, y, new Color(transparency, 0, 0));
+            }
+        }
+
+        //image.GenerateMipmaps(); // Optional but good for scaling
+        ImageTexture fogMask = ImageTexture.CreateFromImage(image);
+        ((ShaderMaterial)fogOfWar.Material).SetShaderParameter("fog_mask", fogMask);
+    }
+
+
 }

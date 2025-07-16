@@ -85,8 +85,6 @@ public class InputSystem
         if(Input.IsActionJustPressed("throw_rope")) return true;
         return false;
     }
-
-
     public bool ThrowWeapon()
     {
         if(Input.IsActionJustPressed("throw_weapon")) return true;
@@ -98,10 +96,13 @@ public class InputSystem
         return false;
     }
 
-
+    public bool TakeWeapon()
+    {
+        return Input.IsActionJustPressed("take_weapon");
+    }
     public bool Jump()
     {
-        if(Input.IsActionPressed("jump")) return true;
+        if (Input.IsActionPressed("jump")) return true;
         return false;
     }
 }

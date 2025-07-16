@@ -14,6 +14,8 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	public int MaxHealth;
 	[Export]
 	public float distanceToGrapple;
+	[Export]
+	public int revealDistance;
 	public int currentHealth;
 	public bool InSpecialMove;
 
@@ -36,11 +38,12 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	private StepUp _stepUp;
 	private InputSystem _inputSystem;
 	public InventorySystem _invSystem;
+
+	private ItemArea itemArea;
 	public Node _world;
 
 	private Rope2D activeRope;
 	private RandomNumberGenerator _rng;
-
 	public Vector2 mousePos;
 	public bool use;
 
@@ -58,7 +61,10 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 		currentHealth = MaxHealth;
 		_inputSystem = new InputSystem();
 		_invSystem = new InventorySystem(_rightHand, _leftHand, this);
+		itemArea = FindChild("ItemArea") as ItemArea;
 		_rng = new RandomNumberGenerator();
+
+		itemArea.AddAmmo += _invSystem.AddAmmoCount;
 
 
 		_world = GetParent().GetTree().Root.GetChild(0);
@@ -78,7 +84,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			int closestIndex = activeRope.GetClosestNode(Position).index;
 			if (velocity != Vector2.Zero)
 			{
-				
+
 				activeRope.AddExternalForce(closestIndex, velocity.Normalized(), 2500);
 				velocity = Vector2.Zero;
 				Position = activeRope.GetRopeNode(closestIndex).Position;
@@ -86,10 +92,10 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			else if (inputDirection.Y != 0 && activeRope.GetRopeNode(closestIndex + inputDirection.Y) != null)
 			{
 				//Position = Position.MoveToward(activeRope.GetRopeNode(closestIndex + inputDirection.Y).Position, 2);
-				Vector2 newPos = new Vector2( activeRope.GetRopeNode(closestIndex).Position.X,
+				Vector2 newPos = new Vector2(activeRope.GetRopeNode(closestIndex).Position.X,
 											Position.MoveToward(activeRope.GetRopeNode(closestIndex + inputDirection.Y).Position, 2).Y);
 				Position = newPos;
-				Vector2 randVec = new Vector2(_rng.RandiRange(-1,1),0);
+				Vector2 randVec = new Vector2(_rng.RandiRange(-1, 1), 0);
 				activeRope.AddExternalForce(closestIndex, randVec, 500);
 
 			}
@@ -102,7 +108,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			{
 				Position = activeRope.GetRopeNode(closestIndex).Position;
 			}
-			
+
 
 		}
 		else
@@ -138,7 +144,6 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	{
 		if (isAlive)
 		{
-
 			if (currentHealth <= 0)
 			{
 				Death();
@@ -156,6 +161,9 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 
 
+
+
+
 			//Quick Fix
 			if (_inputSystem.ThrowRope())
 			{
@@ -168,10 +176,12 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 				if (gun != null)
 				{
 					_world.AddChild(gun);
-					gun.GiveEnergy(500, new Vector2(-1, 0.2f));
+					gun.GlobalPosition = GlobalPosition + new Vector2(0, -32);
+
+					gun.GiveEnergy(500, animationDirection);
 				}
 			}
-			
+
 			if (activeRope == null)
 			{
 				use = _inputSystem.Use();
@@ -196,6 +206,16 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 
 
+			if (_inputSystem.TakeWeapon() && itemArea.closestUsable != null)
+			{
+				itemArea.closestUsable.Open();
+			}
+			else if (_inputSystem.TakeWeapon() && itemArea.closestGun != null)
+			{
+				TakeWeapon(itemArea.closestGun);
+			}
+
+
 
 			//Special Moves like stepup
 			Vector2 specialMovementVector;
@@ -208,11 +228,8 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			{
 				InSpecialMove = false;
 			}
-
 		}
 	}
-
-
 	public void SetExternalAcceleration(float power, Vector2 direction)
 	{
 		//Todo
@@ -227,8 +244,6 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 	public void TakeWeapon(Gun gun)
 	{
-		gun.RotationDegrees = 180;
-		gun.Scale = new Vector2(1,-1);
 		_invSystem.SetWeapon(gun);
 	}
 

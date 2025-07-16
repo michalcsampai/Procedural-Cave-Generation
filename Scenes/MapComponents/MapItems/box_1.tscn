@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2fb7n504ik0w"]
+
+[ext_resource type="Script" uid="uid://bn7lss7v323ai" path="res://Code/ItemsScripts/Containers/ContainerBox.cs" id="1_b363l"]
+[ext_resource type="Texture2D" uid="uid://cr6p8atuwa1wk" path="res://Sprites/Items/box1.png" id="1_pxptr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxptr"]
+size = Vector2(30, 17)
+
+[node name="box1" type="StaticBody2D"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_b363l")
+containerContents = PackedStringArray("mauserPistol", "gasserRevolver", "ruby")
+contentValue = 5
+size = Vector2i(16, -18)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_pxptr")
+offset = Vector2(16, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(16, -8.5)
+shape = SubResource("RectangleShape2D_pxptr")

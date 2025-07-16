@@ -41,10 +41,14 @@ public partial class TileMap : Node2D
 	[Export]
 	public int startTunelLenght = 50;
 
+
 	private FastNoiseLite fastNoiseLite = new FastNoiseLite();
 	private RandomNumberGenerator rgb = new RandomNumberGenerator();
 
 	private TileType[,] _map;
+	private float[,] _seenTiles;
+
+	public TileTypeClass[,] TileInfoMap;
 	private MapChunk[,] chunkBuffer;
 
 	private List<MapObject> mapObjectList;
@@ -63,6 +67,7 @@ public partial class TileMap : Node2D
 	{
 		rgb.Seed = (ulong)seed;
 		_map = new TileType[width, height];
+		TileInfoMap = new TileTypeClass[width, height];
 
 		fastNoiseLite.Seed = seed;
 
@@ -142,6 +147,8 @@ public partial class TileMap : Node2D
 		{
 			for (int y = 0; y < height; y++)
 			{
+				TileInfoMap[x, y] = new TileTypeClass();
+				TileInfoMap[x, y].type = _map[x, y];
 				if (x > caveMaxX) caveMaxX = x;
 				if (x < caveMinX) caveMinX = x;
 
@@ -151,13 +158,15 @@ public partial class TileMap : Node2D
 		}
 
 		//Setting the objects
-				mapObjectList = new List<MapObject>();
+		mapObjectList = new List<MapObject>();
 		FitPrefabs(caveMaxX, caveMinX, caveMaxY, caveMinY);
 		GD.Print("Placed: ", mapObjectList.Count(), " objects.");
 
+
+
+
+
 		//Fourth Iteration: Make Player Start Position
-
-
 		int maxX = 0;
 		int minY = height;
 		Vector2I startPos = Vector2I.Zero;
@@ -188,23 +197,36 @@ public partial class TileMap : Node2D
 
 
 
-		//Setting border tiles
+		//Creating class
 		for (int x = 0; x < width; x++)
 		{
 			for (int y = 0; y < height; y++)
 			{
+				Vector2I dir = TileDirection.None;
 				if (_map[x, y] == TileType.WallNoCollision) // innerCave
 				{
 					int[,] nb = GetNeighbouringTiles(x, y);
-					//if (nb[0, 1] == 0 || nb[1, 0] == 0 || nb[2, 1] == 0 || nb[1, 2] == 0)
-					if (nb[0, 1] == 0 || nb[1, 0] == 0 || nb[2, 1] == 0 || nb[1, 2] == 0)
+
+					if (nb[0, 1] == 0 || nb[1, 0] == 0 || nb[2, 1] == 0 || nb[1, 2] == 0 || nb[0, 2] == 0
+					|| nb[0, 0] == 0 || nb[0, 1] == 0 || nb[2, 0] == 0 || nb[2, 2] == 0)
 					{
 						_map[x, y] = TileType.WallCollision;
+
+						if (nb[0, 1] == 0 && nb[1, 0] == 0) dir = TileDirection.UpLeft;
+						else if (nb[0, 1] == 0 && nb[1, 2] == 0) dir = TileDirection.UpRight;
+						else if (nb[2, 1] == 0 && nb[1, 0] == 0) dir = TileDirection.DownLeft;
+						else if (nb[2, 1] == 0 && nb[1, 2] == 0) dir = TileDirection.DownRight;
+						else if (nb[0, 1] == 0) dir = TileDirection.Left;
+						else if (nb[2, 1] == 0) dir = TileDirection.Right;
+						else if (nb[1, 0] == 0) dir = TileDirection.Up;
+						else if (nb[1, 2] == 0) dir = TileDirection.Down;
 					}
+
 				}
+				TileInfoMap[x, y].vecDirection = dir;
+				TileInfoMap[x, y].type = _map[x, y];
 			}
 		}
-
 
 		return playerStartPosition * tileSize;
 	}
@@ -215,6 +237,7 @@ public partial class TileMap : Node2D
 	{
 		activeChunk = null;
 		chunkBuffer = new MapChunk[width / chunkSize.X, height / chunkSize.Y];
+		_seenTiles = new float[width, height];
 
 
 		for (int iX = 0, x = 0; x < width; x += chunkSize.X, iX++)
@@ -227,12 +250,12 @@ public partial class TileMap : Node2D
 				MapChunk _chunk = (MapChunk)instace;
 				AddChild(_chunk);
 				_chunk.Position = new Vector2(x, y) * tileSize;
-				TileType[,] mapChunk = GetSubSetMap(x, y, chunkSize.X, chunkSize.Y);
+				TileTypeClass[,] mapChunk = GetSubSetMap(x, y, chunkSize.X, chunkSize.Y);
 
 				chunkBuffer[iX, iY] = _chunk;
 
 
-				_chunk.CreateChunk(chunkSize.X, chunkSize.Y, tileSize, new Vector2I(iX, iY), mapChunk, mapObjectList);
+				_chunk.CreateChunk(chunkSize.X, chunkSize.Y, tileSize, new Vector2I(iX, iY), mapChunk, mapObjectList, seed);
 
 
 			}
@@ -262,6 +285,7 @@ public partial class TileMap : Node2D
 
 		//Check only chunks close to player 
 		Vector2I activePos = activeChunk.GetPosWorld();
+		//if not
 		if (!activeChunk.isInChunk(playerPos))
 		{
 
@@ -285,6 +309,7 @@ public partial class TileMap : Node2D
 		}
 
 		activePos = activeChunk.GetPosWorld();
+		bool showFogFlag = false;
 		for (int x = activePos.X - 1; x <= activePos.X + 1; x++)
 		{
 			for (int y = activePos.Y - 1; y <= activePos.Y + 1; y++)
@@ -293,9 +318,62 @@ public partial class TileMap : Node2D
 				if (!isValidChunk(x, y)) continue;
 
 				chunkBuffer[x, y].SetActive(true);
+				if (x == activePos.X - 1 && showFogFlag == false)
+				{
 
+					chunkBuffer[x, y].ImageSampler(GetSubSetMapSeen(chunkBuffer[x, y].GetFirstRealTile().X,
+															chunkBuffer[x, y].GetFirstRealTile().Y, chunkSize.X * 3, chunkSize.Y * 3));
+					showFogFlag = true;
+				}
+				else chunkBuffer[x, y].DisableFog();
 			}
 		}
+	}
+
+
+	public void RevealArea(Vector2 centerPos, int maxDistance)
+	{
+		//dx * dx + dy * dy <= radius * radius
+		Vector2I start = (Vector2I)(centerPos / new Vector2(tileSize, tileSize));
+		bool[,] visited = new bool[width, height];
+		Queue<(Vector2I pos, int dist)> queue = new();
+		queue.Enqueue((start, 0));
+		visited[start.X, start.Y] = true;
+
+		while (queue.Count > 0)
+		{
+			var (current, dist) = queue.Dequeue();
+
+			if (dist > maxDistance)
+				continue;
+
+			if (isInBounds(current.X, current.Y))
+				_seenTiles[current.X, current.Y] = 1.0f;
+
+			// Four-way movement (up, down, left, right)
+			foreach (var dir in new Vector2I[] {
+			new(1, 0), new(-1, 0), new(0, 1), new(0, -1)
+		})
+			{
+				Vector2I next = current + dir;
+				if (!isInBounds(next.X, next.Y)) continue;
+				if (visited[next.X, next.Y]) continue;
+
+				// Only expand into non-blocked tiles
+				if (_map[next.X, next.Y] != TileType.WallNoCollision)
+				{
+					queue.Enqueue((next, dist + 1));
+					visited[next.X, next.Y] = true;
+				}
+				else if (_map[next.X, next.Y] == TileType.WallNoCollision)
+				{
+					_seenTiles[next.X, next.Y] = 1.0f;
+
+
+				}
+			}
+		}
+
 	}
 
 	//Generation
@@ -371,7 +449,7 @@ public partial class TileMap : Node2D
 
 
 	//TODO try to fit it
-	public void FitPrefabs(int maxX,int minX,int maxY,int minY)
+	public void FitPrefabs(int maxX, int minX, int maxY, int minY)
 	{
 		bool[,] tileTaken = new bool[width, height];
 		for (int x = minX; x < maxX; x++)
@@ -382,7 +460,7 @@ public partial class TileMap : Node2D
 				foreach (MapPrefab prefab in MapPrefabs.allPrefabs)
 				{
 					if (!CanPlaceHere(prefab.prefabTiles, tileTaken, x, y)) continue;
-					TileType[,] submap = GetSubSetMap(x, y, prefab.width, prefab.height);
+					TileTypeClass[,] submap = GetSubSetMap(x, y, prefab.width, prefab.height);
 
 					if (submap != null && MapGenerator.PrefabFit(prefab.prefabTiles, submap) > prefab.neededCorealtion)
 					{
@@ -512,19 +590,53 @@ public partial class TileMap : Node2D
 
 	}
 
+	//private void AddDecals()
 
-	public TileType[,] GetSubSetMap(int startX, int startY, int width, int height)
+
+	public TileTypeClass[,] GetSubSetMap(int startX, int startY, int width, int height)
 	{
-		TileType[,] subSet = new TileType[width, height];
+		TileTypeClass[,] subSet = new TileTypeClass[width, height];
+
 		for (int i = 0; i < width; i++)
 		{
 			for (int j = 0; j < height; j++)
 			{
-				if (!isInBounds(i, j)) return null;
-				subSet[i, j] = _map[startX + i, startY + j];
+				int mapX = startX + i;
+				int mapY = startY + j;
+
+				if (!isInBounds(mapX, mapY)) return null;
+
+				subSet[i, j] = TileInfoMap[mapX, mapY];
+
+
 			}
 		}
 
 		return subSet;
 	}
+
+
+
+	public float[,] GetSubSetMapSeen(int startX, int startY, int width, int height)
+	{
+		float[,] subSet = new float[width, height];
+		for (int i = 0; i < width; i++)
+		{
+			for (int j = 0; j < height; j++)
+			{
+				if (!isInBounds(startX + i, startY + j))
+				{
+					subSet[i, j] = 1.0f;
+				}
+				else subSet[i, j] = _seenTiles[startX + i, startY + j];
+			}
+		}
+
+		return subSet;
+	}
+
+
+
+
 }
+

@@ -17,6 +17,8 @@ public partial class Rope2D : Node2D
 	public float dampening;
 	[Export]
 	public Vector2 orientation;
+	[Export]
+	public bool showDebug;
 	public float externalPower;
 	public bool active;
 	public bool isAnchored;
@@ -51,7 +53,7 @@ public partial class Rope2D : Node2D
 			//Draw Line
 			if (i != 0) DrawLine(nodes[i].Position, nodes[i - 1].Position, Colors.Red, 10.0f);
 		}
-		DrawRect(new Rect2(Vector2.Zero, new Vector2(10, 10)), Colors.Green, true);
+		if(showDebug)DrawRect(new Rect2(Vector2.Zero, new Vector2(10, 10)), Colors.Green, true);
 	}
 
 

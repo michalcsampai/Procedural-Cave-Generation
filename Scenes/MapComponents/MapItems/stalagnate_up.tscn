@@ -8,6 +8,6 @@
 [node name="StalagnateUp" type="Sprite2D"]
 z_index = 2
 texture = ExtResource("3_pp17x")
-offset = Vector2(16, 32)
+offset = Vector2(16, 28)
 script = ExtResource("2_w64ag")
 texturePool = Array[Texture2D]([ExtResource("1_t0tn5"), ExtResource("3_pp17x"), ExtResource("4_vkicu")])
