@@ -12,6 +12,9 @@ public partial class SignalBus : Node2D
     [Signal]
     public delegate void GunOutEventHandler();
 
+    [Signal]
+    public delegate void InduceStressEventHandler(float stress);
+
 
     public override void _Ready()
     {

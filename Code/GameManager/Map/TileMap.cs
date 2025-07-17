@@ -75,7 +75,7 @@ public partial class TileMap : Node2D
 		fastNoiseLite.Frequency = frequency;
 
 
-		GD.Print("Generating world with paramenters: " + "min Threshold: " + thresholdMax + " ,max thresold: " + thresholdMax + "width: " + width);
+		GD.Print("Generating world with paramenters: "+"seed: " + seed + "min Threshold: " + thresholdMax + " ,max thresold: " + thresholdMax + "width: " + width);
 		//First Iteration: Generate 3 gradient Radiuses of noise
 		for (int x = 0; x < width; x++)
 		{

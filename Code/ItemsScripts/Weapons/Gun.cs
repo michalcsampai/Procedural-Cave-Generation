@@ -10,6 +10,8 @@ public partial class Gun : RigidBody2D , IItem
 	public int damage;
 	[Export]
 	public float FireRate;
+	[Export]
+	public float power;
 
 	[Export]
 	public float ReloadTime;
@@ -26,6 +28,9 @@ public partial class Gun : RigidBody2D , IItem
 
 	[Signal]
     public delegate void ModifyInvEventHandler(int type,int remaingAmmo);
+
+	[Signal]
+	public delegate void ShootEventEventHandler(float power, Vector2 dir); 
 
 
 	public bool active;
@@ -126,7 +131,7 @@ public partial class Gun : RigidBody2D , IItem
 	{
 		//if not ready to fire return
 		if (!readyToFire) return;
-		if(isReloading) return;
+		if (isReloading) return;
 		//if no bullets found
 		if (_empty)
 		{
@@ -155,6 +160,8 @@ public partial class Gun : RigidBody2D , IItem
 		readyToFire = false;
 		ball.Inicialization(damage);
 		gunShotParticles.EmitAndDestroy();
+		EmitSignal(SignalName.ShootEvent, power * 100, GlobalPosition);
+		SignalBus.Instance.EmitSignal(SignalBus.SignalName.InduceStress, power);
 	}
 
 

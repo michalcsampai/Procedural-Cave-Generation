@@ -40,6 +40,9 @@ public partial class Bullet : CharacterBody2D
                 {
                     IDamageable part = (IDamageable)obj;
                     part.GetHit(collision.GetPosition(), GlobalRotation, damage);
+
+                    //TODO
+                    part.SetExternalAcceleration(500,collision.GetPosition());
                 }
 
 

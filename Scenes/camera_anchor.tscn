@@ -8,6 +8,7 @@ cameraSpeed = 5.0
 GameZoom = 1.2
 SpectatorZoom = 0.2
 spectatorMovementSpeed = 1000.0
+stressOut = 4.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 process_callback = 0

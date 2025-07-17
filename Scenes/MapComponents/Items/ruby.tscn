@@ -29,6 +29,7 @@ script = ExtResource("1_6vygu")
 name = "Ruby Pistol"
 damage = 8
 FireRate = 0.1
+power = 3.0
 ReloadTime = 1.0
 ammo = 9
 ammoType = 1

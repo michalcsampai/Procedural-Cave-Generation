@@ -38,14 +38,15 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	private StepUp _stepUp;
 	private InputSystem _inputSystem;
 	public InventorySystem _invSystem;
-
-	private ItemArea itemArea;
 	public Node _world;
 
+	private ItemArea itemArea;
+
+	public bool use;
+	public Vector2 mousePos;
+	private Vector2 externalVelocity;
 	private Rope2D activeRope;
 	private RandomNumberGenerator _rng;
-	public Vector2 mousePos;
-	public bool use;
 
 
 	public override void _Ready()
@@ -77,6 +78,8 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 		Vector2 velocity = Velocity;
 
+		//Set Up external velocity
+		externalVelocity = externalVelocity.Lerp(Vector2.Zero, 0.5f);
 		// Is On Rope
 		if (activeRope != null)
 		{
@@ -84,7 +87,6 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			int closestIndex = activeRope.GetClosestNode(Position).index;
 			if (velocity != Vector2.Zero)
 			{
-
 				activeRope.AddExternalForce(closestIndex, velocity.Normalized(), 2500);
 				velocity = Vector2.Zero;
 				Position = activeRope.GetRopeNode(closestIndex).Position;
@@ -111,12 +113,13 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 
 		}
-		else
+		else    //is not
 		{
 			// Add the gravity and // Handle Jump
 			if (IsOnFloor())
 			{
 				velocity.Y = JumpVelocity * inputDirection.Y;
+				velocity.Y += externalVelocity.Y;
 				if (inputDirection.X != 0) tryStepUp(inputDirection.X);
 			}
 			else
@@ -127,11 +130,13 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			if (inputDirection != Vector2.Zero)
 			{
 				velocity.X = inputDirection.X * Speed;
+				velocity.X += externalVelocity.X;
 
 			}
 			else
 			{
 				velocity.X = Mathf.MoveToward(Velocity.X, 0, 25f);
+				velocity.X += externalVelocity.X;
 			}
 
 		}
@@ -179,6 +184,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 					gun.GlobalPosition = GlobalPosition + new Vector2(0, -32);
 
 					gun.GiveEnergy(500, animationDirection);
+					gun.ShootEvent -= SetExternalAcceleration;
 				}
 			}
 
@@ -230,9 +236,11 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			}
 		}
 	}
-	public void SetExternalAcceleration(float power, Vector2 direction)
+
+	
+	public void SetExternalAcceleration(float power, Vector2 position)
 	{
-		//Todo
+		externalVelocity = position.DirectionTo(GlobalPosition) * power;
 	}
 
 
@@ -245,6 +253,8 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	public void TakeWeapon(Gun gun)
 	{
 		_invSystem.SetWeapon(gun);
+		gun.ShootEvent += SetExternalAcceleration;
+
 	}
 
 	public void TakeRope(Rope2D rope)

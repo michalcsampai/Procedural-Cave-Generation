@@ -24,6 +24,8 @@ public partial class CameraScript : Node2D
     public float spectatorMovementSpeed;
 
     [Export]
+    public float stressOut;
+    [Export]
     public Node2D target;
     public GameStatus status;
 
@@ -33,11 +35,16 @@ public partial class CameraScript : Node2D
 
     private Vector2 desiredPosition;
 
+    private RandomNumberGenerator rng;
+
+    private float stress;
+
 
 
     public override void _Ready()
     {
         cameraNode = (Camera2D)this.GetChild(0);
+        rng = new RandomNumberGenerator();
 
 
 
@@ -53,6 +60,7 @@ public partial class CameraScript : Node2D
 
     void State(double time)
     {
+        stress = Mathf.Lerp(stress, 0, stressOut*(float)time);
         switch (status)
         {
             case GameStatus.OnePlayer:
@@ -74,7 +82,7 @@ public partial class CameraScript : Node2D
         cameraNode.Zoom = new Vector2(size, size);
         desiredPosition = position + baseOffset;
 
-        Vector2 sp = Position.Lerp(desiredPosition, cameraSpeed * (float)time);
+        Vector2 sp = Position.Lerp(desiredPosition, cameraSpeed * (float)time)+Stress();
 
         Position = sp;
     }
@@ -108,9 +116,21 @@ public partial class CameraScript : Node2D
     }
 
     public void TeleportCamera(Vector2 _position)
+
     {
         GlobalPosition = _position;
         cameraNode.GlobalPosition = _position;
+    }
+
+
+    public void InduceStress(float power)
+    {
+        stress = power;
+    }
+
+    private Vector2 Stress()
+    {
+        return new Vector2(rng.RandfRange(-stress, stress), rng.RandfRange(-stress, stress));
     }
 }
 

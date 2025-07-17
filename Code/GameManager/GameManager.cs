@@ -23,6 +23,8 @@ public partial class GameManager : Node2D
 
 	[Export]
 	public int enemySpawnLenght;
+	[Export]
+	public bool useRandomSeed;
 	public PlayerControler player;
 	public CameraScript camera;
 	public TileMap tileMap;
@@ -52,6 +54,7 @@ public partial class GameManager : Node2D
 		//[Signals]
 		SignalBus.Instance.GunIn += uiManager.ShowTakeLabel;
 		SignalBus.Instance.GunOut += uiManager.HideTakeLabel;
+		SignalBus.Instance.InduceStress += camera.InduceStress;
 
 		
 		Array<Node> rope = new Array<Node>();
@@ -77,6 +80,7 @@ public partial class GameManager : Node2D
 		uiManager.Inicialize(this);
 
 		//generate map
+		if (useRandomSeed) tileMap.seed = rng.RandiRange(1, 10000);
 		Vector2 playerStartPos = tileMap.GenerateMap();
 		tileMap.GenerateChunks();
 		

@@ -15,7 +15,7 @@ void fragment() {
 	if(COLOR.g == 1.0)
 	{
 		if(texture(noise, worldUV*noiseCorrect).a > 0.46f)
-			COLOR.rgb = texture(texture_1, worldUV*texture_1Correct).rgb -vec3(0.05);
+			COLOR.rgb = texture(texture_1, worldUV*texture_1Correct).rgb;
 		else
 			COLOR.rgb = texture(texture_1, worldUV*texture_1Correct).rgb;
 	}

@@ -2,7 +2,6 @@ using Godot;
 using System.Collections;
 using System.Collections.Generic;
 using FSM;
-using System.Runtime.CompilerServices;
 
 
 public partial class CompositeEnemy : Enemy
@@ -35,7 +34,10 @@ public partial class CompositeEnemy : Enemy
 
         }
     }
-
+    public void SetExternalAcceleration(float power, Vector2 direction)
+    {
+        externalAcceleration = direction.DirectionTo(GlobalPosition) * power;
+    }
     public override void Animate(string _animation)
     {
         if (_animation == "STOP")
@@ -59,29 +61,28 @@ public partial class CompositeEnemy : Enemy
     {
 
         bodyParts = new List<bodyPart>();
+
         _mainBody = FindChild("AnimationAnchor") as Node2D;
         _attackArea = FindChild("AttackArea") as Area2D;
         foreach (Node b in FindChildren("*Body"))
         {
             AI = new MeleeAI(this);
             bodyParts.Add(b as bodyPart);
+
+            (b as bodyPart).SetExternalAcc += SetExternalAcceleration;
         }
     }
     public void CheckBodyParts()
     {
-
         //Check Bodyparts
         foreach (bodyPart _bodyPart in bodyParts)
         {
-
             if (_bodyPart.lastDirectionHit == Vector2.Zero)
             {
-                externalAcceleration = _bodyPart.lastDirectionHit*3000;
                 _bodyPart.lastDirectionHit = Vector2.Zero;
             }
             if (_bodyPart.isCore && _bodyPart.currentHealth <= 0)
             {
-
                 Death();
             }
         }
@@ -92,7 +93,11 @@ public partial class CompositeEnemy : Enemy
         foreach (Node2D body in _attackArea.GetOverlappingBodies())
         {
             IDamageable damageTarget = (IDamageable)body;
-            if (damageTarget != null) damageTarget.GetHit(Vector2.Zero, 0, AttackDamage);
+            if (damageTarget != null)
+            {
+                damageTarget.GetHit(Vector2.Zero, 0, AttackDamage);
+                damageTarget.SetExternalAcceleration(AttackPower, GlobalPosition);
+            }
         }
     }
 

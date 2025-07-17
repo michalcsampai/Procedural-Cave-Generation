@@ -20,10 +20,13 @@ public partial class Enemy : CharacterBody2D
     public float Speed = 300.0f;
 
     [Export]
-    public float AttackDistance = 16;
+    public float AttackDistance = 10;
 
     [Export]
     public int AttackDamage = 10;
+
+    [Export]
+    public int AttackPower = 150;
 
     public bool isAlive;
     public bool isActive;
@@ -72,7 +75,7 @@ public partial class Enemy : CharacterBody2D
         }
 
         externalAcceleration = externalAcceleration.Lerp(Vector2.Zero, 0.2f);
-        velocity = velocity + externalAcceleration;
+        velocity += externalAcceleration;
         Velocity = velocity;
         MoveAndSlide();
     }

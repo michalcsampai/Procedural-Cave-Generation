@@ -21,6 +21,7 @@ script = ExtResource("1_aalme")
 name = "Gasser Revolver"
 damage = 20
 FireRate = 0.8
+power = 6.0
 ReloadTime = 1.0
 ammo = 8
 ammoType = 1
@@ -37,7 +38,6 @@ position = Vector2(-22, -9)
 stream = ExtResource("3_xdbir")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
 position = Vector2(-11.5, -3.5)
 shape = SubResource("RectangleShape2D_caxc4")
 

@@ -468,7 +468,7 @@ slide_on_ceiling = false
 script = ExtResource("1_nhan0")
 MaxHealth = 100
 distanceToGrapple = 40.0
-revealDistance = 64
+revealDistance = 32
 metadata/_edit_vertical_guides_ = [-98.0]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

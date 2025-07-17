@@ -11,6 +11,8 @@ public partial class bodyPart : RigidBody2D, IDamageable
 
 	[Export]
 	public bool isCore;
+	[Signal]
+	public delegate void SetExternalAccEventHandler(float power, Vector2 position);
 	public int currentHealth;
 	private bool isAttached;
 
@@ -35,11 +37,7 @@ public partial class bodyPart : RigidBody2D, IDamageable
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-
 		ShowDamage();
-
-
-
 	}
 
 	public void ShowDamage()
@@ -76,7 +74,7 @@ public partial class bodyPart : RigidBody2D, IDamageable
 	}
 	public void SetExternalAcceleration(float power, Vector2 direction)
 	{
-		//Todo
+		EmitSignal(SignalName.SetExternalAcc, power, direction);
 	}
 
 	public void Destroy()

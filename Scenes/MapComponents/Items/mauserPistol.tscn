@@ -26,6 +26,7 @@ script = ExtResource("1_asdxq")
 name = "C96"
 damage = 12
 FireRate = 0.4
+power = 5.0
 ReloadTime = 2.5
 ammo = 10
 ammoType = 1
