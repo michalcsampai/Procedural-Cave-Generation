@@ -1,5 +1,4 @@
 using Godot;
-using Godot.Collections;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -75,7 +74,7 @@ public partial class TileMap : Node2D
 		fastNoiseLite.Frequency = frequency;
 
 
-		GD.Print("Generating world with paramenters: "+"seed: " + seed + "min Threshold: " + thresholdMax + " ,max thresold: " + thresholdMax + "width: " + width);
+		GD.Print("Generating world with paramenters: " + "seed: " + seed + "min Threshold: " + thresholdMax + " ,max thresold: " + thresholdMax + "width: " + width);
 		//First Iteration: Generate 3 gradient Radiuses of noise
 		for (int x = 0; x < width; x++)
 		{
@@ -117,7 +116,101 @@ public partial class TileMap : Node2D
 
 
 
-		//Second Iteration: Get biggest Cave Region and clean up the rest of them
+		
+
+
+
+		//Second Iteration, find min max for prefabs, and start for djikstra mapping
+
+		int caveMaxX = 0;
+		int caveMinX = width;
+		int caveMaxY = 0;
+		int caveMinY = height;
+
+
+		for (int x = 0; x < width; x++)
+		{
+			for (int y = 0; y < height; y++)
+			{
+				TileInfoMap[x, y] = new TileTypeClass();
+				TileInfoMap[x, y].type = _map[x, y];
+				if (TileInfoMap[x, y].type != 0) continue;
+
+				if (x > caveMaxX) caveMaxX = x;
+				if (x < caveMinX) caveMinX = x;
+
+				if (y > caveMaxY) caveMaxY = y;
+				if (y < caveMinY) caveMinY = y;
+			}
+		}
+
+
+		/*
+		*	Third Iteration: Make Player Start Position
+		* 	End and boss fight position
+		*	use djikstra path to make sure they are avigable
+		*/
+		int maxX = 0;
+		int minY = height;
+		Vector2I startPos = Vector2I.Zero;
+		Vector2I endPos = Vector2I.Zero;
+		Vector2I bossPos = Vector2I.Zero;
+
+		//start: most hight-right;
+		for (int x = (int)(width * 0.75f); x < width; x++)
+		{
+			for (int y = 0; y < (int)(height * 0.5); y++)
+			{
+				if (_map[x, y] == 0 && x > maxX && y < minY)
+				{
+					startPos = new Vector2I(x, y);
+					maxX = x;
+					minY = y;
+
+				}
+			}
+		}
+
+		maxX = 0;
+		minY = height;
+		for (int x = 0; x < (int)(width * 0.50f); x++)
+		{
+			for (int y = (int)(height * 0.5); y < height; y++)
+			{
+				if (_map[x, y] == 0 && x > maxX && y < minY)
+				{
+					endPos = new Vector2I(x, y);
+					maxX = x;
+					minY = y;
+
+				}
+			}
+		}
+
+		bossPos = new Vector2I((int)(0.8f * width), (int)(0.8f * height));
+
+
+
+
+
+		List<Vector2I> pathA = DijkstraPath(startPos, endPos);
+		List<Vector2I> pathB = DijkstraPath(endPos, bossPos);
+		List<Vector2I> path = pathA.Concat(pathB).Skip(1).ToList();
+		//TileInfoMap[startPos.X, startPos.Y].djikstraValue = 2;
+
+		foreach (Vector2I p in path)
+		{
+			//TileInfoMap[p.X, p.Y].djikstraValue = 2;
+
+			for (int x = -2; x <2; x++)
+			{
+				for (int y = -2; y < 2; y++)
+				{
+					_map[p.X + x, p.Y + y] = 0;
+				}
+			}
+		}
+		//Fourth Iteration: Get biggest Cave Region and clean up the rest of them
 		List<Vector2I> mainCave = GetBiggestRegion();
 
 		for (int x = 0; x < width; x++)
@@ -135,69 +228,29 @@ public partial class TileMap : Node2D
 
 
 
-		//Third Iteration, find min max for  
+		//TileInfoMap[bossPos.X, bossPos.Y].djikstraValue = 1;
+		//Set Tunel
+		for (int x = startPos.X; x < startPos.X + startTunelLenght; x++)
+			for (int y = startPos.Y; y < startPos.Y + 6; y++)
+				_map[x, y] = 0;
 
-		int caveMaxX = 0;
-		int caveMinX = width;
-		int caveMaxY = 0;
-		int caveMinY = height;
+		for (int x = endPos.X - startTunelLenght; x < endPos.X; x++)
+			for (int y = endPos.Y; y < endPos.Y + 6; y++)
+				_map[x, y] = 0;		
 
 
-		for (int x = 0; x < width; x++)
-		{
-			for (int y = 0; y < height; y++)
-			{
-				TileInfoMap[x, y] = new TileTypeClass();
-				TileInfoMap[x, y].type = _map[x, y];
-				if (x > caveMaxX) caveMaxX = x;
-				if (x < caveMinX) caveMinX = x;
+		Vector2 playerStartPosition = new Vector2(startPos.X + startTunelLenght - 5, startPos.Y + 3);
 
-				if (y > caveMaxY) caveMaxY = y;
-				if (y < caveMinY) caveMinY = y;
-			}
-		}
 
 		//Setting the objects
+
+
 		mapObjectList = new List<MapObject>();
 		FitPrefabs(caveMaxX, caveMinX, caveMaxY, caveMinY);
 		GD.Print("Placed: ", mapObjectList.Count(), " objects.");
 
 
-
-
-
-		//Fourth Iteration: Make Player Start Position
-		int maxX = 0;
-		int minY = height;
-		Vector2I startPos = Vector2I.Zero;
-
-		for (int x = (int)(width * 0.80f); x < width; x++)
-		{
-			for (int y = 0; y < (int)(height * 0.5); y++)
-			{
-				if (_map[x, y] == 0 && x > maxX && y < minY)
-				{
-					startPos = new Vector2I(x, y);
-					maxX = x;
-					minY = y;
-
-				}
-			}
-		}
-
-		for (int x = startPos.X; x < startPos.X + startTunelLenght; x++)
-		{
-			for (int y = startPos.Y; y < startPos.Y + 5; y++)
-			{
-				_map[x, y] = 0;
-			}
-		}
-		Vector2 playerStartPosition = new Vector2(startPos.X + startTunelLenght - 5, startPos.Y + 5);
-
-
-
-
-		//Creating class
+		//Creating classes
 		for (int x = 0; x < width; x++)
 		{
 			for (int y = 0; y < height; y++)
@@ -229,6 +282,7 @@ public partial class TileMap : Node2D
 		}
 
 		return playerStartPosition * tileSize;
+		//return Vector2.Zero;
 	}
 
 
@@ -374,6 +428,64 @@ public partial class TileMap : Node2D
 			}
 		}
 
+	}
+
+	public List<Vector2I> DijkstraPath(Vector2I startPoint, Vector2I goalPoint)
+	{
+		int[,] costMap = new int[width, height];
+		for (int x = 0; x < width; x++)
+			for (int y = 0; y < height; y++)
+				costMap[x, y] = int.MaxValue;
+
+		Dictionary<Vector2I, Vector2I> cameFrom = new();
+		PriorityQueue<Vector2I, int> frontier = new(); // Requires .NET 6+
+
+		frontier.Enqueue(startPoint, 0);
+		costMap[startPoint.X, startPoint.Y] = 0;
+
+		while (frontier.Count > 0)
+		{
+			var current = frontier.Dequeue();
+
+			if (current == goalPoint)
+			{
+				// Reconstruct path
+				List<Vector2I> path = new();
+				Vector2I node = goalPoint;
+				while (node != startPoint)
+				{
+					path.Add(node);
+					node = cameFrom[node];
+				}
+				path.Add(startPoint);
+				path.Reverse();
+				return path;
+			}
+
+			foreach (var dir in new Vector2I[] {
+			new(1, 0), new(-1, 0), new(0, 1), new(0, -1)
+		})
+			{
+				Vector2I next = current + dir;
+				if (!isInBounds(next.X, next.Y)) continue;
+
+				// Base cost: walls are expensive, normal tiles are cheap
+				int baseCost = (_map[next.X, next.Y] == TileType.WallNoCollision) ? 50 : 1;
+
+				// Extra cost for being near walls
+				int proximityCost = CalculateWallProximityCost(next);
+				int newCost = costMap[current.X, current.Y] + baseCost + proximityCost;
+
+				if (newCost < costMap[next.X, next.Y])
+				{
+					costMap[next.X, next.Y] = newCost;
+					frontier.Enqueue(next, newCost);
+					cameFrom[next] = current;
+				}
+			}
+		}
+
+		return null; // No path found
 	}
 
 	//Generation
@@ -636,7 +748,32 @@ public partial class TileMap : Node2D
 	}
 
 
+	private int CalculateWallProximityCost(Vector2I pos)
+	{
+		int penalty = 0;
 
+		for (int dx = -3; dx <= 3; dx++)
+		{
+			for (int dy = -3; dy <= 3; dy++)
+			{
+				if (dx == 0 && dy == 0) continue;
+
+				int nx = pos.X + dx;
+				int ny = pos.Y + dy;
+				if (!isInBounds(nx, ny)) continue;
+
+				if (_map[nx, ny] == TileType.WallNoCollision)
+				{
+					int dist = Math.Abs(dx) + Math.Abs(dy); // Manhattan distance
+					if (dist == 1) penalty += 25;
+					else if (dist == 2) penalty += 10;
+					else if (dist == 3) penalty += 5;
+				}
+			}
+		}
+
+		return penalty;
+	}
 
 }
 

@@ -29,6 +29,7 @@ chunkSize = Vector2i(64, 64)
 [node name="CameraAnchor" parent="." node_paths=PackedStringArray("target") instance=ExtResource("4_45a43")]
 cameraSpeed = 4.0
 GameZoom = 1.4
+stressOut = 6.0
 target = NodePath("../Player")
 
 [node name="Player" parent="." instance=ExtResource("4_1epya")]

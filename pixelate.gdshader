@@ -2,7 +2,10 @@ shader_type canvas_item;
 
 //uniform float pixel_size : hint_range(4.0, 16.0) = 4.0;
 uniform float pixel_size = 2.0;
+uniform vec3 col_start : source_color = vec3(0.0);
+uniform vec3 col_end : source_color = vec3(0.0);
 uniform int mix_sampling : hint_range(0, 2) = 0;
+
 
 varying float theta;
 varying vec2 block_size;
@@ -40,7 +43,8 @@ void fragment() {
 	mat2 rotation = mat2(vec2(cos(theta), sin(theta)), vec2(-sin(theta), cos(theta)));
 	mat2 inverse_rotation = mat2(vec2(cos(theta), -sin(theta)), vec2(sin(theta), cos(theta)));
 
-	vec2 uv = inverse_rotation * (floor(rotation * ((UV - 0.5) / block_size)) + 0.5) * block_size + 0.5;
+	float skip_uv = 0.25f;
+	vec2 uv = inverse_rotation * (floor(rotation * ((UV - skip_uv) / block_size)) + skip_uv) * block_size + skip_uv;
 	vec4 color = texture(TEXTURE, uv);
 
 	if (mix_sampling > 0) {
@@ -57,12 +61,14 @@ void fragment() {
 		color = min_color;
 	}
 
+
 	float cut_x = max(abs(rotation[0][0] + rotation[0][1]), abs(inverse_rotation[0][0] + inverse_rotation[0][1])) * block_size.x * 0.5;
 	float cut_y = max(abs(rotation[1][0] + rotation[1][1]), abs(inverse_rotation[1][0] + inverse_rotation[1][1])) * block_size.y * 0.5;
 	if (uv.x < cut_x || uv.x > 1.0 - cut_x || uv.y < cut_y || uv.y > 1.0 - cut_y)
 		color.a = 0.0;
-	else
-		color.a = step(0.5, color.a);
 
+
+	color.rgb = col_start;
 	COLOR = color;
+
 }

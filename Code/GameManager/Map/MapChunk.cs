@@ -16,6 +16,8 @@ public partial class MapChunk : Node2D
     private TileMapLayer backgroundLayer;
     private TileMapLayer decorLayer;
 
+    private TileMapLayer djikstraLayer;
+
     private Sprite2D fogOfWar;
     private List<Node2D> chunkObjects;
     private List<Enemy> chunkEnemies;
@@ -34,6 +36,7 @@ public partial class MapChunk : Node2D
         coreLayer = FindChild("CoreLayer") as TileMapLayer;
         decorLayer = FindChild("DecorLayer") as TileMapLayer;
         backgroundLayer = FindChild("BackgroundLayer") as TileMapLayer;
+        djikstraLayer = FindChild("DjikstraMap") as TileMapLayer;
         fogOfWar = FindChild("SpriteFog2D") as Sprite2D;
         width = _width;
         height = _height;
@@ -57,20 +60,32 @@ public partial class MapChunk : Node2D
                     if (random == 3) coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 3) + _map[x, y].vecDirection);
                     else if (random == 2) coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 3) + _map[x, y].vecDirection);
                     else coreLayer.SetCell(new Vector2I(x, y), 0, _map[x, y].vecDirection);
-                    
+
                     backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 1));
                 }
                 else if (_map[x, y].type == TileType.WallNoCollision)
                     coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 0));
-                else if (_map[x, y].type == TileType.Empty)
+                else if (_map[x, y].type == TileType.Empty) //backgound
                     backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 1));
+
+
+
+                if (_map[x, y].djikstraValue == 1)
+                {
+                    djikstraLayer.SetCell(new Vector2I(x, y), 2, new Vector2I(0, 0));
+                }
+                else if (_map[x, y].djikstraValue == 2)
+                {
+                    djikstraLayer.SetCell(new Vector2I(x, y), 2, new Vector2I(1, 0));
+                }
+                
             }
         }
 
 
 
 
-
+        if (objects == null) return;
         foreach (MapObject obj in objects)
         {
             //GD.Print(obj.localPosition);

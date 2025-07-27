@@ -21,7 +21,6 @@ script = ExtResource("1_aalme")
 name = "Gasser Revolver"
 damage = 20
 FireRate = 0.8
-power = 6.0
 ReloadTime = 1.0
 ammo = 8
 ammoType = 1

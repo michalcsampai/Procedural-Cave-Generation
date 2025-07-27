@@ -37,6 +37,8 @@ public class TileTypeClass
     public Vector2I vecDirection;
     public TileType type;
 
+    public int djikstraValue = 0;
+
     public int decal;
 
 }

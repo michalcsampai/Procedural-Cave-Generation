@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://d4f1l2xwsadhh"]
+[gd_scene load_steps=26 format=3 uid="uid://d4f1l2xwsadhh"]
 
 [ext_resource type="Script" uid="uid://c00nr3fq7oy1v" path="res://Code/Player/PlayerControler.cs" id="1_nhan0"]
 [ext_resource type="Texture2D" uid="uid://bb8yug2oco18c" path="res://Sprites/ernesto/ernesto_body.png" id="3_tfkcq"]
@@ -462,6 +462,10 @@ states/Walk/position = Vector2(575, 95)
 [sub_resource type="CircleShape2D" id="CircleShape2D_8erm5"]
 radius = 33.5261
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_f1ek2"]
+cull_mode = 1
+polygon = PackedVector2Array(-7, 0, -7, -64, 10, -64, 10, 0)
+
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 slide_on_ceiling = false
@@ -541,3 +545,9 @@ pickupSpeed = 40.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ItemArea"]
 shape = SubResource("CircleShape2D_8erm5")
 debug_color = Color(0.98155, 0, 0.370078, 0.42)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+visible = false
+occluder = SubResource("OccluderPolygon2D_f1ek2")
+sdf_collision = false
+occluder_light_mask = 5
