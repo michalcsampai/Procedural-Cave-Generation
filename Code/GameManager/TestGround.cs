@@ -48,7 +48,7 @@ public partial class TestGround : Node2D
 			if(closestRope != null)
 			{
 				//uiManager.showUseLabel = true;
-				if(player.use)
+				if(player.use == 1)
 				{
 					player.SetActiveRope(closestRope);
 				}

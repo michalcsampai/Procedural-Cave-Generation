@@ -56,17 +56,32 @@ public partial class MapChunk : Node2D
             {
                 if (_map[x, y].type == TileType.WallCollision)
                 {
+                    if (_map[x, y].vecDirection == TileDirection.AloneDown || _map[x, y].vecDirection == TileDirection.AloneUp ||
+                        _map[x, y].vecDirection == TileDirection.AloneLeft || _map[x, y].vecDirection == TileDirection.AloneRight)
+                    {
+                        coreLayer.SetCell(new Vector2I(x, y), 0, _map[x, y].vecDirection);
+                        backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 0));    
+                        continue;
+                    }
                     int random = rng.RandiRange(0, 3);
+                    int randomDecal = rng.RandiRange(0, 3);
+
                     if (random == 3) coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 3) + _map[x, y].vecDirection);
                     else if (random == 2) coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 3) + _map[x, y].vecDirection);
                     else coreLayer.SetCell(new Vector2I(x, y), 0, _map[x, y].vecDirection);
 
-                    backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 1));
+                    backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 0));
+
+                    //Set Decal
+                    if (_map[x, y].vecDirection == TileDirection.Up  && random > 2)
+                    {
+                        decorLayer.SetCell(new Vector2I(x, y - 1), 0, new Vector2I(randomDecal, 0));
+                    }
                 }
                 else if (_map[x, y].type == TileType.WallNoCollision)
-                    coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 0));
+                    coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(1, 1));
                 else if (_map[x, y].type == TileType.Empty) //backgound
-                    backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 1));
+                    backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 0));
 
 
 

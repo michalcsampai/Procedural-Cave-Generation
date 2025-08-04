@@ -1,7 +1,5 @@
 using Godot;
 using System;
-using System.Collections;
-using System.Reflection.Metadata;
 
 
 public partial class PlayerControler : CharacterBody2D, IDamageable
@@ -17,7 +15,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	[Export]
 	public int revealDistance;
 	public int currentHealth;
-	public bool InSpecialMove;
+	private bool InSpecialMove;
 
 
 	public bool Active = true;
@@ -42,7 +40,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 	private ItemArea itemArea;
 
-	public bool use;
+	public int use;
 	public Vector2 mousePos;
 	private Vector2 externalVelocity;
 	private Rope2D activeRope;
@@ -120,7 +118,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			{
 				velocity.Y = JumpVelocity * inputDirection.Y;
 				velocity.Y += externalVelocity.Y;
-				if (inputDirection.X != 0) tryStepUp(inputDirection.X);
+
 			}
 			else
 			{
@@ -138,6 +136,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 				velocity.X = Mathf.MoveToward(Velocity.X, 0, 25f);
 				velocity.X += externalVelocity.X;
 			}
+			if (inputDirection.X != 0) _stepUp.trySpecialMove(GlobalPosition, inputDirection.X, GetWorld2D().DirectSpaceState,() =>{SetSpecialMove();}, 10);
 
 		}
 
@@ -190,21 +189,21 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 			if (activeRope == null)
 			{
-				use = _inputSystem.Use();
+				use = _inputSystem.Use(delta);
 			}
 			else
 			{
-				if (_inputSystem.Use())
+				if (_inputSystem.Use(delta) == 2)
 				{
 					activeRope = null;
-					use = false;
+					use = 0;
 					Reparent(_world);
 				}
 				if (_inputSystem.Jump())
 				{
 					Velocity = new Vector2(Speed * inputDirection.X, JumpVelocity * inputDirection.Y);
 					activeRope = null;
-					use = false;
+					use = 0;
 					GD.Print("Jump");
 					Reparent(_world);
 				}
@@ -237,10 +236,10 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 		}
 	}
 
-	
+
 	public void SetExternalAcceleration(float power, Vector2 position)
 	{
-		externalVelocity = position.DirectionTo(GlobalPosition) * power;
+		externalVelocity = position.DirectionTo(GlobalPosition) * power*2;
 	}
 
 
@@ -267,7 +266,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 		if (activeRope != null) return false;
 		activeRope = newRope;
 		Reparent(activeRope);
-		use = false;
+		use = 0;
 		return true;
 	}
 
@@ -275,35 +274,6 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	{
 		isAlive = false;
 		Velocity = Vector2.Zero;
-	}
-	private void tryStepUp(int _orien)
-	{
-
-
-		Vector2 startRayPos1 = new Vector2(GlobalPosition.X, GlobalPosition.Y - 8);
-		Vector2 endRayPos1 = new Vector2(GlobalPosition.X + (10 * _orien), GlobalPosition.Y - 8);
-
-		Vector2 startRayPos2 = new Vector2(GlobalPosition.X, GlobalPosition.Y - 24);
-		Vector2 endRayPos2 = new Vector2(GlobalPosition.X + (10 * _orien), GlobalPosition.Y - 32);
-
-		PhysicsDirectSpaceState2D world = GetWorld2D().DirectSpaceState;
-		var upRaycast = PhysicsRayQueryParameters2D.Create(startRayPos1, endRayPos1);
-		var midRaycast = PhysicsRayQueryParameters2D.Create(startRayPos2, endRayPos2);
-
-		upRaycast.CollisionMask = 1;
-		midRaycast.CollisionMask = 1;
-		var resUp = world.IntersectRay(upRaycast);
-
-		var resMid = world.IntersectRay(midRaycast);
-
-
-		if (resUp.Count > 0 && resMid.Count == 0)
-		{
-
-			InSpecialMove = true;
-			_stepUp.SetSpecialMove(GlobalPosition, _orien);
-		}
-
 	}
 
 	private void rotationByMouse()
@@ -377,7 +347,10 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 	}
 
-
+	private void SetSpecialMove()
+	{
+		InSpecialMove = true;
+	}
 
 
 }

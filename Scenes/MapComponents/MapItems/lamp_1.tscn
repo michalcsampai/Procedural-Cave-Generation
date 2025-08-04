@@ -2,14 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://b5lgf51o0535i" path="res://Sprites/Items/lamp/lamp2.png" id="1_ngn48"]
 [ext_resource type="Texture2D" uid="uid://bhlbp1s5ynh3s" path="res://Sprites/Items/lamp/lamp2_Light.png" id="2_u8xd4"]
-[ext_resource type="Texture2D" uid="uid://btcd3ewm6egjs" path="res://Sprites/particles/particles1.png" id="3_u8xd4"]
+[ext_resource type="Texture2D" uid="uid://d2cfx4n3s32wf" path="res://Sprites/particles/particles3.png" id="3_u8xd4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lman5"]
 size = Vector2(12, 27)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ssj3n"]
 particles_animation = true
-particles_anim_h_frames = 2
+particles_anim_h_frames = 5
 particles_anim_v_frames = 2
 particles_anim_loop = false
 
@@ -35,9 +35,12 @@ direction = Vector3(0, -1, 0)
 spread = 15.0
 initial_velocity_max = 6.0
 gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 0.8
 scale_curve = SubResource("CurveTexture_cjh3r")
 color_ramp = SubResource("GradientTexture1D_aphvq")
-anim_offset_max = 1.0
+anim_speed_min = 1.0
+anim_speed_max = 3.0
 
 [node name="Lamp1" type="RigidBody2D"]
 

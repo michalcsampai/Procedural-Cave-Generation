@@ -115,38 +115,8 @@ public partial class TileMap : Node2D
 		GD.Print("Smoothing ended after " + smoothingIterations + " iterations.");
 
 
-
-		
-
-
-
-		//Second Iteration, find min max for prefabs, and start for djikstra mapping
-
-		int caveMaxX = 0;
-		int caveMinX = width;
-		int caveMaxY = 0;
-		int caveMinY = height;
-
-
-		for (int x = 0; x < width; x++)
-		{
-			for (int y = 0; y < height; y++)
-			{
-				TileInfoMap[x, y] = new TileTypeClass();
-				TileInfoMap[x, y].type = _map[x, y];
-				if (TileInfoMap[x, y].type != 0) continue;
-
-				if (x > caveMaxX) caveMaxX = x;
-				if (x < caveMinX) caveMinX = x;
-
-				if (y > caveMaxY) caveMaxY = y;
-				if (y < caveMinY) caveMinY = y;
-			}
-		}
-
-
 		/*
-		*	Third Iteration: Make Player Start Position
+		*	Second Iteration: Make Player Start Position and start for djikstra mapping
 		* 	End and boss fight position
 		*	use djikstra path to make sure they are avigable
 		*/
@@ -154,7 +124,7 @@ public partial class TileMap : Node2D
 		int minY = height;
 		Vector2I startPos = Vector2I.Zero;
 		Vector2I endPos = Vector2I.Zero;
-		Vector2I bossPos = Vector2I.Zero;
+		Vector2I bossPos = new Vector2I((int)(0.8f * width), (int)(0.8f * height));
 
 		//start: most hight-right;
 		for (int x = (int)(width * 0.75f); x < width; x++)
@@ -186,8 +156,6 @@ public partial class TileMap : Node2D
 				}
 			}
 		}
-
-		bossPos = new Vector2I((int)(0.8f * width), (int)(0.8f * height));
 
 
 
@@ -230,13 +198,17 @@ public partial class TileMap : Node2D
 
 		//TileInfoMap[bossPos.X, bossPos.Y].djikstraValue = 1;
 		//Set Tunel
+
+		//Start Tunel	
+		List<Vector2I> takenVec = new List<Vector2I>();
 		for (int x = startPos.X; x < startPos.X + startTunelLenght; x++)
 			for (int y = startPos.Y; y < startPos.Y + 6; y++)
-				_map[x, y] = 0;
+			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y)); }
 
+		//End Tunel
 		for (int x = endPos.X - startTunelLenght; x < endPos.X; x++)
 			for (int y = endPos.Y; y < endPos.Y + 6; y++)
-				_map[x, y] = 0;		
+			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y));}		
 
 
 		Vector2 playerStartPosition = new Vector2(startPos.X + startTunelLenght - 5, startPos.Y + 3);
@@ -244,9 +216,30 @@ public partial class TileMap : Node2D
 
 		//Setting the objects
 
+		int caveMaxX = 0;
+		int caveMinX = width;
+		int caveMaxY = 0;
+		int caveMinY = height;
+
+
+		for (int x = 0; x < width; x++)
+		{
+			for (int y = 0; y < height; y++)
+			{
+				TileInfoMap[x, y] = new TileTypeClass();
+				TileInfoMap[x, y].type = _map[x, y];
+				if (TileInfoMap[x, y].type != 0) continue;
+
+				if (x > caveMaxX) caveMaxX = x;
+				if (x < caveMinX) caveMinX = x;
+
+				if (y > caveMaxY) caveMaxY = y;
+				if (y < caveMinY) caveMinY = y;
+			}
+		}
 
 		mapObjectList = new List<MapObject>();
-		FitPrefabs(caveMaxX, caveMinX, caveMaxY, caveMinY);
+		FitPrefabs(caveMaxX, caveMinX, caveMaxY, caveMinY, takenVec);
 		GD.Print("Placed: ", mapObjectList.Count(), " objects.");
 
 
@@ -265,7 +258,12 @@ public partial class TileMap : Node2D
 					{
 						_map[x, y] = TileType.WallCollision;
 
-						if (nb[0, 1] == 0 && nb[1, 0] == 0) dir = TileDirection.UpLeft;
+						if (nb[0, 1] == 0 && nb[1, 0] == 0 && nb[2, 1] == 0) dir = TileDirection.AloneUp;
+						else if (nb[0, 1] == 0 && nb[1, 2] == 0 && nb[2, 1] == 0) dir = TileDirection.AloneDown;
+						else if (nb[0, 1] == 0 && nb[1, 2] == 0 && nb[1, 0] == 0) dir = TileDirection.AloneLeft;
+						else if (nb[2, 1] == 0 && nb[1, 2] == 0 && nb[1, 0] == 0) dir = TileDirection.AloneRight;
+
+						else if (nb[0, 1] == 0 && nb[1, 0] == 0) dir = TileDirection.UpLeft;
 						else if (nb[0, 1] == 0 && nb[1, 2] == 0) dir = TileDirection.UpRight;
 						else if (nb[2, 1] == 0 && nb[1, 0] == 0) dir = TileDirection.DownLeft;
 						else if (nb[2, 1] == 0 && nb[1, 2] == 0) dir = TileDirection.DownRight;
@@ -273,9 +271,10 @@ public partial class TileMap : Node2D
 						else if (nb[2, 1] == 0) dir = TileDirection.Right;
 						else if (nb[1, 0] == 0) dir = TileDirection.Up;
 						else if (nb[1, 2] == 0) dir = TileDirection.Down;
-					}
 
+					}
 				}
+				
 				TileInfoMap[x, y].vecDirection = dir;
 				TileInfoMap[x, y].type = _map[x, y];
 			}
@@ -561,9 +560,16 @@ public partial class TileMap : Node2D
 
 
 	//TODO try to fit it
-	public void FitPrefabs(int maxX, int minX, int maxY, int minY)
+	public void FitPrefabs(int maxX, int minX, int maxY, int minY, List<Vector2I> takenStart)
 	{
 		bool[,] tileTaken = new bool[width, height];
+
+		foreach (Vector2I tak in takenStart)
+		{
+			tileTaken[tak.X, tak.Y] = true;
+		}
+		
+
 		for (int x = minX; x < maxX; x++)
 		{
 
@@ -598,7 +604,9 @@ public partial class TileMap : Node2D
 									tileTaken[tx, ty] = true;
 							}
 						}
+						break;
 					}
+
 				}
 			}
 		}

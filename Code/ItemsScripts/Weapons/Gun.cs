@@ -43,12 +43,12 @@ public partial class Gun : RigidBody2D , IItem
 	public PackedScene gunParticles = GD.Load<PackedScene>("res://Scenes/Prefabs/gun_shot.tscn");
 	private AudioStreamPlayer2D audio;
 	private AnimationPlayer  _animPlayer;
-	private Node world;
+	public Node world;
 
 	private float _reloadTimer;
 	private float _fireTimer;
 	private bool readyToFire;
-	private bool _empty;
+	public bool _empty;
 	private int _ammoCount;
 	public bool isReloading;
 
@@ -81,6 +81,7 @@ public partial class Gun : RigidBody2D , IItem
 	
 	public void StartReload(int ammoCount) 
 	{
+		if (ammoCount == 0) return;
 		_animPlayer.Play("Reload");
 		isReloading = true;
 		_ammoCount = ammoCount;
@@ -127,7 +128,7 @@ public partial class Gun : RigidBody2D , IItem
 		return false;
 	}
 
-	public void Shoot()
+	public virtual void Shoot()
 	{
 		//if not ready to fire return
 		if (!readyToFire) return;

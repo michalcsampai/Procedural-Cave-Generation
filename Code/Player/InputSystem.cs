@@ -3,8 +3,8 @@ using Godot;
 
 public class InputSystem
 {
-
-
+    private double useHoldTimer;
+    private double holdTime = 0.5f;
 
     public InputSystem()
     {
@@ -17,7 +17,7 @@ public class InputSystem
 
         Vector2I inputDir = new Vector2I(0, 0);
 
-        if (Input.IsActionPressed ("move_up") || Input.IsActionPressed("jump"))
+        if (Input.IsActionPressed("move_up") || Input.IsActionPressed("jump"))
         {
             inputDir.Y = -1;
         }
@@ -45,7 +45,7 @@ public class InputSystem
         {
             return 0;
         }
-        if(Input.IsActionJustPressed("mouse_secondary"))
+        if (Input.IsActionJustPressed("mouse_secondary"))
         {
             return 1;
         }
@@ -65,7 +65,7 @@ public class InputSystem
         {
             return 1;
         }
-        if (Input.IsActionJustPressed("select_weapon1"))
+        if (Input.IsActionJustPressed("select_weapon3"))
         {
             return 2;
         }
@@ -76,24 +76,41 @@ public class InputSystem
 
     public bool Reload()
     {
-        if(Input.IsActionJustPressed("reload")) return true;
+        if (Input.IsActionJustPressed("reload")) return true;
         return false;
     }
 
     public bool ThrowRope()
     {
-        if(Input.IsActionJustPressed("throw_rope")) return true;
+        if (Input.IsActionJustPressed("throw_rope")) return true;
         return false;
     }
     public bool ThrowWeapon()
     {
-        if(Input.IsActionJustPressed("throw_weapon")) return true;
+        if (Input.IsActionJustPressed("throw_weapon")) return true;
         return false;
     }
-    public bool Use()
+    public int Use(double delta)
     {
-        if (Input.IsActionJustPressed("use")) return true;
-        return false;
+        if (Input.IsActionJustReleased("use") && useHoldTimer < holdTime)
+        {
+            return 2;
+        }
+        else if (useHoldTimer > holdTime)
+        {
+            useHoldTimer = 0.0f;
+            return 1;
+        }
+
+        if (Input.IsActionPressed("use"))
+        {
+            useHoldTimer += delta;
+        }
+        else
+        {
+            useHoldTimer = 0.0f;
+        }
+        return 0;
     }
 
     public bool TakeWeapon()

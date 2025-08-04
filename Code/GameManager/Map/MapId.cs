@@ -23,8 +23,13 @@ public static class TileDirection
     public static Vector2I Down = new Vector2I(1,2);
     public static Vector2I DownLeft = new Vector2I(2,0);
     public static Vector2I DownRight = new Vector2I(2,2);
-    
 
+
+
+    public static Vector2I AloneLeft = new Vector2I(3,1);
+    public static Vector2I AloneRight = new Vector2I(5,1);
+    public static Vector2I AloneUp = new Vector2I(4,0);
+    public static Vector2I AloneDown = new Vector2I(4,2);
     
     public static Vector2I None = new Vector2I(1, 1);
 }

@@ -69,9 +69,7 @@ public partial class Enemy : CharacterBody2D
         else
         {
             velocity.X = inputDirection.X * Speed;
-            if (inputDirection.X != 0) tryStepUp(inputDirection.X);
-
-
+            if (inputDirection.X != 0) _stepUp.trySpecialMove(GlobalPosition, inputDirection.X, GetWorld2D().DirectSpaceState, ()=>{SetSpecialMove();}, 25);
         }
 
         externalAcceleration = externalAcceleration.Lerp(Vector2.Zero, 0.2f);
@@ -131,31 +129,9 @@ public partial class Enemy : CharacterBody2D
         }
 
     }
-
-    private void tryStepUp(int _orien)
-    {
-
-        Vector2 startRayPos1 = new Vector2(GlobalPosition.X, GlobalPosition.Y - 8);
-        Vector2 endRayPos1 = new Vector2(GlobalPosition.X + (25 * _orien), GlobalPosition.Y - 8);
-
-        Vector2 startRayPos2 = new Vector2(GlobalPosition.X, GlobalPosition.Y - 24);
-        Vector2 endRayPos2 = new Vector2(GlobalPosition.X + (25 * _orien), GlobalPosition.Y - 32);
-
-        PhysicsDirectSpaceState2D world = GetWorld2D().DirectSpaceState;
-        var upRaycast = PhysicsRayQueryParameters2D.Create(startRayPos1, endRayPos1);
-        upRaycast.CollisionMask = 1;
-        var midRaycast = PhysicsRayQueryParameters2D.Create(startRayPos2, endRayPos2);
-        midRaycast.CollisionMask = 1;
-
-        var resUp = world.IntersectRay(upRaycast);
-        var resMid = world.IntersectRay(midRaycast);
-
-        //GD.Print(resUp.Count  + " " + resMid.Count  );
-        if (resUp.Count > 0 && resMid.Count == 0)
-        {
-            InSpecialMove = true;
-            _stepUp.SetSpecialMove(GlobalPosition, _orien);
-        }
-
-    }
+    
+    private void SetSpecialMove()
+	{
+		InSpecialMove = true;
+	}
 }

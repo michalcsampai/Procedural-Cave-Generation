@@ -10,7 +10,7 @@ public class RopeNode
 		get => position;
 		set
 		{
-			if(!anchored) position = value;
+			if (!anchored) position = value;
 		}
 	}
 
@@ -63,13 +63,13 @@ public class RopeNode
 	public void RopePhysics(Vector2 acceleration, float dampening, float timeStep)
 	{
 		//VerletIntegration
-		Vector2 exVector = direction*externalAcceleration;
-		if(isAnchor) acceleration.Y *= 1.3f;
+		Vector2 exVector = direction * externalAcceleration;
+		if (isAnchor) acceleration.Y *= 1.3f;
 
 		//create temp pos
 		Vector2 tempPos = Position;
 
-		Vector2 newPos = Position + (dampening * (Position - oldPosition) + (acceleration+ exVector) * (timeStep * timeStep));
+		Vector2 newPos = Position + (dampening * (Position - oldPosition) + (acceleration + exVector) * (timeStep * timeStep));
 
 		if (!Collided(this, newPos))
 		{
@@ -84,11 +84,11 @@ public class RopeNode
 			if (!isAnchor)
 			{
 				//\Todo
-				Position -= dampening * (Position - oldPosition) + acceleration*2 * (timeStep * timeStep);
+				Position -= dampening * (Position - oldPosition) + acceleration * 4 * (timeStep * timeStep);
 				externalAcceleration = 0;
 				RelaxationLoop(true);
 			}
-			else 
+			else
 			{
 				anchored = true;
 			}
@@ -169,7 +169,7 @@ public class RopeNode
 	}
 
 
-	public void SetExternalAcceleration(Vector2 _direction,float _power)
+	public void SetExternalAcceleration(Vector2 _direction, float _power)
 	{
 		externalAcceleration = _power;
 		direction = _direction;
@@ -189,5 +189,7 @@ public class RopeNode
 	{
 		return isAnchor && anchored;
 	}
+
+	public void SetAnchor(bool s) { anchored = s; }
 
 }

@@ -17,4 +17,9 @@ public abstract class SpecialMove
         active = true;
         startPos = StartPos;
     }
+
+    public virtual bool trySpecialMove(Vector2 GlobalPos, int _orien,PhysicsDirectSpaceState2D world, Action callback, int dist)
+    {
+        return false;
+    }
 }

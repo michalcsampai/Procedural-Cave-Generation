@@ -9,6 +9,8 @@ public partial class UI_Manager : CanvasLayer
 	private RichTextLabel AmmoSlot1;
 	private RichTextLabel AmmoSlot2;
 	private RichTextLabel AmmoSlot3;
+
+	private AnimationPlayer animationPlayer;
 	private Label UseLabel;
 	private Label TakeLabel;
 	private Label fpsLabel;
@@ -23,6 +25,8 @@ public partial class UI_Manager : CanvasLayer
 		UseLabel = FindChild("UseLabel") as Label;
 		TakeLabel = FindChild("TakeWeaponLabel") as Label;
 		fpsLabel = FindChild("FPSLabel") as Label;
+		animationPlayer = FindChild("AnimationPlayer") as AnimationPlayer;
+		animationPlayer.Play("fade_out");
 
 	}
 

@@ -19,8 +19,8 @@ void fragment() {
 	vec2 texture_1Correct = vec2(1.0,1.0)/vec2(textureSize(texture_1, 0));
 	vec2 texture_2Correct = vec2(1.0,1.0)/vec2(textureSize(texture_2, 0));
 	vec2 texture_3Correct = vec2(1.0,1.0)/vec2(textureSize(texture_3, 0));
-	
-	
+
+
 	if(COLOR.r == 1.0)
 	{
 		if(texture(noise, worldUV*noiseCorrect).a > 0.45+border_width) COLOR.rgb = texture(texture_1, worldUV*texture_1Correct).rgb;
@@ -32,5 +32,5 @@ void fragment() {
 		COLOR.rgb = texture(texture_3, worldUV*texture_3Correct).rgb;
 	}
 
-	
+
 }

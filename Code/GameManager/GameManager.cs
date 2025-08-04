@@ -68,7 +68,9 @@ public partial class GameManager : Node2D
 		}
 
 		//Gun gun = ItemManager.GetItemByName("gasserRevolver").Instantiate() as Gun;
+		//Gun gun = ItemManager.GetItemByName("doubleShotgun").Instantiate() as Gun;
 		Gun gun = ItemManager.GetItemByName("ruby").Instantiate() as Gun;
+
 		AddChild(gun);
 		player.TakeWeapon(gun);
 
@@ -83,10 +85,11 @@ public partial class GameManager : Node2D
 		if (useRandomSeed) tileMap.seed = rng.RandiRange(1, 10000);
 		Vector2 playerStartPos = tileMap.GenerateMap();
 		tileMap.GenerateChunks();
-		
 
 
-		//to real lenght
+
+		//To real lenght
+		//================
 		enemySpawnLenght = enemySpawnLenght * 16;
 
 		player.GlobalPosition = playerStartPos;
@@ -131,12 +134,17 @@ public partial class GameManager : Node2D
 			tileMap.ChunkSystem(player.GlobalPosition);
 			tileMap.RevealArea(player.GlobalPosition, player.revealDistance);
 			closestRope = ropeManager.CheckProximity(player.GlobalPosition, player.distanceToGrapple);
-			if(closestRope != null)
+			if (closestRope != null)
 			{
 				uiManager.ShowUseLabel(true);
-				if(player.use)
+				if (player.use == 2)
 				{
 					player.SetActiveRope(closestRope);
+				}
+				else if (player.use == 1)
+				{
+					player.TakeRope(closestRope);
+					closestRope.ClearNodes();
 				}
 				
 			}

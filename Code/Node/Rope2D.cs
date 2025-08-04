@@ -24,6 +24,8 @@ public partial class Rope2D : Node2D
 	public bool isAnchored;
 
 	private Vector2 target;
+	[Export]
+	private Area2D area;
 
 	private bool create;
 
@@ -45,7 +47,7 @@ public partial class Rope2D : Node2D
 
 	public override void _Draw()
 	{
-
+		if(active)DrawCircle(area.Position, 15, Colors.Aquamarine);
 		for (int i = 0; i < activeNodes; i++)
 		{
 			//Draw Node
@@ -53,7 +55,7 @@ public partial class Rope2D : Node2D
 			//Draw Line
 			if (i != 0) DrawLine(nodes[i].Position, nodes[i - 1].Position, Colors.Red, 10.0f);
 		}
-		if(showDebug)DrawRect(new Rect2(Vector2.Zero, new Vector2(10, 10)), Colors.Green, true);
+		if (showDebug) DrawRect(new Rect2(Vector2.Zero, new Vector2(10, 10)), Colors.Green, true);
 	}
 
 
@@ -61,14 +63,22 @@ public partial class Rope2D : Node2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-
 		for (int i = 0; i < activeNodes; i++)
 		{
+
 			//Collision Handling
 			Vector2 gravityVector = new Vector2(1, gravity);
-			
-			if (nodes[i].isAnchor) 
+
+			if (nodes[i].isAnchor)
 			{
+				area.Position = nodes[i].Position;
+				if (area.GetOverlappingBodies().Count > 0 && active)
+				{
+					
+					nodes[i].SetAnchor(false);
+					isAnchored = false;
+				}
+
 				nodes[i].RopePhysics(gravityVector, dampening, (float)delta);
 				isAnchored = nodes[i].IsAnchored();
 			}
@@ -80,7 +90,7 @@ public partial class Rope2D : Node2D
 
 	public override void _Process(double delta)
 	{
-	
+
 		CreateFromPoint();
 		QueueRedraw();
 
@@ -88,12 +98,12 @@ public partial class Rope2D : Node2D
 
 	public List<Vector2> GetRopeNodesPosition()
 	{
-		if(!active)return null;
+		if (!active) return null;
 
-		List<Vector2> list= new List<Vector2>();
+		List<Vector2> list = new List<Vector2>();
 		for (int i = 0; i < activeNodes; i++)
 		{
-        	list.Add(ToGlobal(nodes[i].Position));
+			list.Add(ToGlobal(nodes[i].Position));
 		}
 		return list;
 	}
@@ -104,7 +114,7 @@ public partial class Rope2D : Node2D
 		for (int i = 0; i < activeNodes; i++)
 		{
 			float _distance = pos.DistanceTo(nodes[i].Position);
-			if(_distance < distance)
+			if (_distance < distance)
 			{
 				distance = _distance;
 				nodeToReturn = nodes[i];
@@ -115,7 +125,7 @@ public partial class Rope2D : Node2D
 
 	public RopeNode GetRopeNode(int index)
 	{
-		if(index >=0 && index < activeNodes)
+		if (index >= 0 && index < activeNodes)
 		{
 			return nodes[index];
 		}
@@ -123,16 +133,16 @@ public partial class Rope2D : Node2D
 	}
 	public void AddExternalForce(int index, Vector2 _target, float power)
 	{
-		if(index == 0) return;
-		
+		if (index == 0) return;
+
 		int nodeCount = 4;
-		for(int i = -nodeCount; i < nodeCount+1; i++)
+		for (int i = -nodeCount; i < nodeCount + 1; i++)
 		{
-			GD.Print(index + i, " power ", MathF.Pow(MathF.E,-MathF.Abs(i)));
-			if(index+i > 0 && index+i < lenght) nodes[index].SetExternalAcceleration(_target, power *  MathF.Pow(MathF.E,MathF.Abs(i*1/2)));
+			GD.Print(index + i, " power ", MathF.Pow(MathF.E, -MathF.Abs(i)));
+			if (index + i > 0 && index + i < lenght) nodes[index].SetExternalAcceleration(_target, power * MathF.Pow(MathF.E, MathF.Abs(i * 1 / 2)));
 		}
-		
-		
+
+
 	}
 
 	public void InstantiateNodes(Vector2 _target, float power)
@@ -155,7 +165,7 @@ public partial class Rope2D : Node2D
 	{
 		active = true;
 
-		nodes[0] = new RopeNode(Vector2.Zero, segmentLenght, this,0);
+		nodes[0] = new RopeNode(Vector2.Zero, segmentLenght, this, 0);
 		activeNodes++;
 
 
@@ -164,7 +174,7 @@ public partial class Rope2D : Node2D
 		{
 
 			Vector2 x = orientation * segmentLenght * i;
-			nodes[i] = new RopeNode(Vector2.Zero + x, nodes[i - 1], segmentLenght, this,1);
+			nodes[i] = new RopeNode(Vector2.Zero + x, nodes[i - 1], segmentLenght, this, 1);
 			activeNodes++;
 		}
 	}
@@ -176,14 +186,14 @@ public partial class Rope2D : Node2D
 
 		if (activeNodes == 0)
 		{
-			nodes[0] = new RopeNode(Vector2.Zero, segmentLenght, this,0);
+			nodes[0] = new RopeNode(Vector2.Zero, segmentLenght, this, 0);
 			nodes[0].SetExternalAcceleration(target, externalPower);
 			activeNodes++;
 		}
 		else if (nodes[activeNodes - 1].Position.DistanceTo(Vector2.Zero) >= segmentLenght && activeNodes != lenght)
 		{
-			nodes[activeNodes] = new RopeNode(Vector2.Zero, nodes[activeNodes - 1], segmentLenght, this,activeNodes);
-			nodes[activeNodes].SetExternalAcceleration(target, externalPower/activeNodes);
+			nodes[activeNodes] = new RopeNode(Vector2.Zero, nodes[activeNodes - 1], segmentLenght, this, activeNodes);
+			nodes[activeNodes].SetExternalAcceleration(target, externalPower / activeNodes);
 			activeNodes++;
 		}
 

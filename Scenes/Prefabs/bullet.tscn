@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dnns7wwflx66s"]
 
-[ext_resource type="Script" uid="uid://v5ukt0h7noah" path="res://Code/Weapons/Bullet.cs" id="1_pjye5"]
+[ext_resource type="Script" uid="uid://v5ukt0h7noah" path="res://Code/ItemsScripts/Weapons/Bullet.cs" id="1_pjye5"]
 [ext_resource type="Texture2D" uid="uid://q5cq4wjay1pc" path="res://Sprites/bullet.png" id="2_ngw3h"]
 [ext_resource type="Script" uid="uid://d0mngfxltvnxp" path="res://Code/Node/Trail.cs" id="3_nbdb7"]
 

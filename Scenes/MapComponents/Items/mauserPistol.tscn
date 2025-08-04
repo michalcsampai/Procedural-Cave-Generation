@@ -26,11 +26,11 @@ script = ExtResource("1_asdxq")
 name = "C96"
 damage = 12
 FireRate = 0.4
-power = 5.0
+power = 3.0
 ReloadTime = 2.5
 ammo = 10
 ammoType = 1
-offset = Vector2(19.5, -0.5)
+offset = Vector2(24, -0.5)
 
 [node name="gunSprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_vtcuw")

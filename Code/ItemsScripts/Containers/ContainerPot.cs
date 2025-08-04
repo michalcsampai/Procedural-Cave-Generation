@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Linq;
 
 
 
@@ -45,21 +46,7 @@ public partial class ContainerPot : Container, IDamageable
         animationPlayer.Play("destroy");
         isOpen = true;
         CollisionLayer = 0;
-        for (int i = 0; i < contentValue; i++)
-        {
-            
-            PackedScene packedScene = ItemManager.GetItemByName("pistol_ammo");
-            var instance = packedScene.Instantiate();
-            IItem item = (IItem)instance;
-            AddChild(item as Node2D);
-
-            (item as Node2D).Position = size;
-            float energy = 200 + rng.RandiRange(-80, 80);
-
-            Vector2 direction = new Vector2(rng.RandfRange(-0.85f, 0.85f), -1);
-
-            item.GiveEnergy(energy, direction);
-        }
+        GetItems();
     }
 
 }

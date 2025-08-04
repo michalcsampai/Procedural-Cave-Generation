@@ -3,6 +3,7 @@ shader_type canvas_item;
 uniform sampler2D noise : repeat_enable, filter_nearest;
 uniform sampler2D texture_1 : repeat_enable, filter_nearest;
 uniform sampler2D texture_2 : repeat_enable, filter_nearest;
+uniform vec3 border_col : source_color = vec3(0.0);
 varying vec2 worldUV;
 
 void vertex() {
@@ -16,11 +17,10 @@ void fragment() {
 
 	if(COLOR.g == 1.0)
 	{
-		if(texture(noise, worldUV*noiseCorrect).a > 0.35f)COLOR.rgb = texture(texture_1, worldUV*texture_1Correct).rgb;
-		else if(texture(noise, worldUV*noiseCorrect).a < 0.4f)COLOR.rgb = texture(texture_1, worldUV*texture_1Correct).rgb;
+		if(texture(noise, worldUV*noiseCorrect).a > 0.55f)COLOR.rgb = texture(texture_1, worldUV*texture_1Correct).rgb;
 		else
 		{
-			COLOR.rgb = vec3(0.0);
+					 COLOR.rgb = border_col;
 		}
 	}
 }

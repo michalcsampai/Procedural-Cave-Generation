@@ -10,8 +10,14 @@ size = Vector2(30, 17)
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_b363l")
-containerContents = PackedStringArray("mauserPistol", "gasserRevolver", "ruby")
-contentValue = 5
+containerContents = Dictionary[String, int]({
+"doubleShotgun": 7,
+"gasserRevolver": 6,
+"mauserPistol": 5,
+"pistol_ammo": 1,
+"shotgun_ammo": 3
+})
+contentValue = 20
 size = Vector2i(16, -18)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dl21fh4idrimq"]
+[gd_scene load_steps=13 format=3 uid="uid://dl21fh4idrimq"]
 
 [ext_resource type="Script" uid="uid://n4017wmj1v1i" path="res://Code/GameManager/GameManager.cs" id="1_5pt4g"]
 [ext_resource type="Script" uid="uid://2jk15yd82b1x" path="res://Code/GameManager/Map/TileMap.cs" id="2_jmtrw"]
@@ -12,6 +12,58 @@ bg_color = Color(0.6, 0.6, 0.6, 0.4)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwsbd"]
 bg_color = Color(0.814409, 0, 0.0447669, 1)
+
+[sub_resource type="Animation" id="Animation_o06y3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k7acu"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5ukr8"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5v1tr"]
+_data = {
+&"RESET": SubResource("Animation_o06y3"),
+&"fade_in": SubResource("Animation_k7acu"),
+&"fade_out": SubResource("Animation_5ukr8")
+}
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_5pt4g")
@@ -113,3 +165,17 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "122
 "
+
+[node name="ColorRect" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI"]
+libraries = {
+&"": SubResource("AnimationLibrary_5v1tr")
+}

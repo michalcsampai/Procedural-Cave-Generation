@@ -11,6 +11,8 @@ public class InventorySlot
 {
     Gun item;
     bool active;
+
+    bool full;
     Node2D hand;
     public InventorySlot(Node2D _hand)
     {
@@ -45,9 +47,10 @@ public class InventorySlot
 
     public void SetSlot(Gun _newItem)
     {
+        if (IsFull()) return;
         item = _newItem;
         item.RotationDegrees = 180;
-		item.Scale = new Vector2(1,-1);
+        item.Scale = new Vector2(1, -1);
         SetActivity(true);
         item.GetParent().RemoveChild(item);
         hand.AddChild(item);
@@ -55,6 +58,7 @@ public class InventorySlot
         item.Freeze = true;
         item.ZIndex = -1;
         item.active = true;
+        full = true;
 
     }
 
@@ -67,8 +71,9 @@ public class InventorySlot
         item.Visible = true;
         item.Freeze = false;
         item.active = false;
+        full = false;
         item = null;
-        
+
     }
 
     public void UseItem()
@@ -83,6 +88,11 @@ public class InventorySlot
     public bool IsActive()
     {
         return active;
+    }
+
+    public bool IsFull()
+    {
+        return full;
     }
 
 
@@ -122,6 +132,7 @@ public class InventorySystem
         maxRopes = 5;
         player = _player;
         pistolAmmo = 18;
+        shotgunAmmo = 6;
     }
 
     public Gun GetItemData(int index)
@@ -169,10 +180,16 @@ public class InventorySystem
         switch (input)
         {
             case 0:
-                rightInvSlot.SetActivity();
+                if (rightInvSlot.SetActivity())
+                {
+                    doubleHandInvSlot.SetActivity(false);
+                }
                 break;
             case 1:
-                leftInvSlot.SetActivity();
+                if(leftInvSlot.SetActivity())
+                {
+                    doubleHandInvSlot.SetActivity(false);
+                }
                 break;
             case 2:
                 if (doubleHandInvSlot.SetActivity())
@@ -188,25 +205,32 @@ public class InventorySystem
 
     public void SetWeapon(Gun newGun)
     {
-        if (newGun.isDoubleHanded && !doubleHandInvSlot.IsActive())
+        if (newGun.isDoubleHanded && !doubleHandInvSlot.IsFull())
         {
             doubleHandInvSlot.SetSlot(newGun);
             newGun.ModifyInv += SetAmmoCount;
+            
+            rightInvSlot.SetActivity(false);
+            leftInvSlot.SetActivity(false);
             return;
         }
 
 
-        if (!rightInvSlot.IsActive())
+        if (!rightInvSlot.IsFull())
         {
             rightInvSlot.SetSlot(newGun);
             newGun.ModifyInv += SetAmmoCount;
+
+            doubleHandInvSlot.SetActivity(false);
             return;
         }
 
-        if (!leftInvSlot.IsActive())
+        if (!leftInvSlot.IsFull())
         {
             leftInvSlot.SetSlot(newGun);
             newGun.ModifyInv += SetAmmoCount;
+
+            doubleHandInvSlot.SetActivity(false);
             return;
         }
 
@@ -269,7 +293,7 @@ public class InventorySystem
     {
         if (gunsToReload.Count != 0 && busy == false)
         {
-            GD.Print(gunsToReload.Count);
+            //GD.Print(gunsToReload.Count);
             Gun gunToR = gunsToReload.Dequeue();
             gunToR.StartReload(GetAmmoCount(gunToR.ammoType));
             busy = true;
