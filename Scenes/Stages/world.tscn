@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://dl21fh4idrimq"]
+
+[ext_resource type="Script" uid="uid://n4017wmj1v1i" path="res://Code/GameManager/GameManager.cs" id="1_f6de1"]
+[ext_resource type="Script" uid="uid://2jk15yd82b1x" path="res://Code/GameManager/Map/TileMap.cs" id="2_bhjyu"]
+[ext_resource type="PackedScene" uid="uid://d1wy7dhmwkmax" path="res://Scenes/camera_anchor.tscn" id="3_8l0bu"]
+[ext_resource type="PackedScene" uid="uid://d4f1l2xwsadhh" path="res://Scenes/player.tscn" id="4_8shg0"]
+[ext_resource type="PackedScene" uid="uid://duvrf6q400h2b" path="res://Scenes/triggerPos.tscn" id="5_s3mlf"]
+[ext_resource type="PackedScene" uid="uid://cp166m5h7fxsa" path="res://Scenes/world_UI.tscn" id="6_b4qsx"]
+
+[node name="world" type="Node2D"]
+script = ExtResource("1_f6de1")
+maxEnemies = 5
+enemySpawnLenght = 64
+useRandomSeed = true
+
+[node name="UI" parent="." instance=ExtResource("6_b4qsx")]
+
+[node name="TileMap" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("2_bhjyu")
+seed = 1111111
+thresholdMin = 0.1
+chunkSize = Vector2i(64, 64)
+
+[node name="CameraAnchor" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3_8l0bu")]
+cameraSpeed = 4.0
+GameZoom = 1.4
+stressOut = 6.0
+target = NodePath("../Player")
+
+[node name="Player" parent="." instance=ExtResource("4_8shg0")]
+position = Vector2(60, -64)
+Speed = 250.0
+
+[node name="StartPos" parent="." instance=ExtResource("5_s3mlf")]
+
+[node name="EndPos" parent="." instance=ExtResource("5_s3mlf")]
+position = Vector2(-29, 3)
+
+[node name="DeathTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
