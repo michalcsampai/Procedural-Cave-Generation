@@ -41,9 +41,10 @@ public class TileTypeClass
     public bool seen = false;
     public Vector2I vecDirection;
     public TileType type;
+    public int biome = 0;
 
     public int djikstraValue = 0;
 
-    public int decal;
+    public float noiseValue;
 
 }

@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://ciu5678klrt5v"]
+[gd_scene load_steps=25 format=4 uid="uid://ciu5678klrt5v"]
 
 [ext_resource type="Script" uid="uid://bscyumyn6oj0w" path="res://Code/GameManager/TestGround.cs" id="1_x3ylw"]
 [ext_resource type="PackedScene" uid="uid://d1wy7dhmwkmax" path="res://Scenes/camera_anchor.tscn" id="2_6pemd"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://c2fb7n504ik0w" path="res://Scenes/MapComponents/MapItems/box_1.tscn" id="8_k533b"]
 [ext_resource type="PackedScene" uid="uid://dkwtpxn1rm6pt" path="res://Scenes/MapComponents/MapItems/lamp_1.tscn" id="9_hpdgp"]
 [ext_resource type="Texture2D" uid="uid://j1kwdm2ao88j" path="res://Sprites/map/stalagDown_1.png" id="14_7re0v"]
+[ext_resource type="Texture2D" uid="uid://dtakxneulg8gt" path="res://Sprites/map/table_1.png" id="15_82g4f"]
 
 [sub_resource type="Gradient" id="Gradient_qapo3"]
 colors = PackedColorArray(0.255659, 0.255659, 0.255659, 0, 0, 0, 0, 1)
@@ -166,3 +167,7 @@ position = Vector2(136, -24)
 [node name="StalagDown1" type="Sprite2D" parent="."]
 position = Vector2(413, -68)
 texture = ExtResource("14_7re0v")
+
+[node name="Table1" type="Sprite2D" parent="."]
+position = Vector2(-110, -56)
+texture = ExtResource("15_82g4f")

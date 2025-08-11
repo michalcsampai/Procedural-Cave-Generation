@@ -42,6 +42,7 @@ public partial class TileMap : Node2D
 
 
 	private FastNoiseLite fastNoiseLite = new FastNoiseLite();
+	private FastNoiseLite biomeFastNoiseLite = new FastNoiseLite();
 	private RandomNumberGenerator rgb = new RandomNumberGenerator();
 
 	private TileType[,] _map;
@@ -54,6 +55,8 @@ public partial class TileMap : Node2D
 	private MapChunk activeChunk;
 
 	private PackedScene chunkScene = GD.Load<PackedScene>("res://Scenes/mapChunk.tscn");
+
+	
 
 
 
@@ -73,6 +76,9 @@ public partial class TileMap : Node2D
 		fastNoiseLite.NoiseType = FastNoiseLite.NoiseTypeEnum.Simplex;
 		fastNoiseLite.Frequency = frequency;
 
+		biomeFastNoiseLite.Seed = seed;
+		biomeFastNoiseLite.NoiseType = FastNoiseLite.NoiseTypeEnum.Perlin;
+		biomeFastNoiseLite.Frequency = frequency;
 
 		GD.Print("Generating world with paramenters: " + "seed: " + seed + "min Threshold: " + thresholdMax + " ,max thresold: " + thresholdMax + "width: " + width);
 		//First Iteration: Generate 3 gradient Radiuses of noise
@@ -82,13 +88,25 @@ public partial class TileMap : Node2D
 			for (int y = 0; y < height; y++)
 			{
 				float absNoise = fastNoiseLite.GetNoise2D(x, y);
+
+
 				float testNoise = MapGenerator.RidgedMultifractalNoise(absNoise, 80, 1.1f, 0.65f, 1, frequency);
 
 				testNoise = 1 - testNoise;
 
+				
+				TileInfoMap[x, y] = new TileTypeClass();
+				TileInfoMap[x, y].noiseValue = testNoise;
+
+
+				float biomeNoise = biomeFastNoiseLite.GetNoise2D(x, y);
+
+				if (biomeNoise > 0.1)
+				{
+					TileInfoMap[x, y].djikstraValue = 1;
+					TileInfoMap[x, y].biome = 1;
+				}
 				absNoise = testNoise;
-
-
 				//Create  gradients in 3 point on y axis
 				float[] threshold = new float[3];
 				//threshold[0] = CalculateRadialGradient(new Vector2(x, y), new Vector2(width / 9 * 2, height / 2), CaveRadius);
@@ -197,21 +215,22 @@ public partial class TileMap : Node2D
 
 
 		//TileInfoMap[bossPos.X, bossPos.Y].djikstraValue = 1;
-		//Set Tunel
+		//Set Tunel				TileInfoMap[x, y] = new TileTypeClass();
 
 		//Start Tunel	
+		int tunelHeight = 6;
 		List<Vector2I> takenVec = new List<Vector2I>();
 		for (int x = startPos.X; x < startPos.X + startTunelLenght; x++)
-			for (int y = startPos.Y; y < startPos.Y + 6; y++)
+			for (int y = startPos.Y; y < startPos.Y + tunelHeight; y++)
 			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y)); }
 
 		//End Tunel
 		for (int x = endPos.X - startTunelLenght; x < endPos.X; x++)
-			for (int y = endPos.Y; y < endPos.Y + 6; y++)
+			for (int y = endPos.Y; y < endPos.Y + tunelHeight; y++)
 			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y));}		
 
 
-		Vector2 playerStartPosition = new Vector2(startPos.X + startTunelLenght - 5, startPos.Y + 3);
+		Vector2 playerStartPosition = new Vector2(startPos.X + startTunelLenght - 5, startPos.Y+tunelHeight-1);
 
 
 		//Setting the objects
@@ -226,7 +245,6 @@ public partial class TileMap : Node2D
 		{
 			for (int y = 0; y < height; y++)
 			{
-				TileInfoMap[x, y] = new TileTypeClass();
 				TileInfoMap[x, y].type = _map[x, y];
 				if (TileInfoMap[x, y].type != 0) continue;
 
@@ -251,6 +269,7 @@ public partial class TileMap : Node2D
 				Vector2I dir = TileDirection.None;
 				if (_map[x, y] == TileType.WallNoCollision) // innerCave
 				{
+					//if (TileInfoMap[x, y].noiseValue < 0.5) TileInfoMap[x, y].djikstraValue = 1 ;
 					int[,] nb = GetNeighbouringTiles(x, y);
 
 					if (nb[0, 1] == 0 || nb[1, 0] == 0 || nb[2, 1] == 0 || nb[1, 2] == 0 || nb[0, 2] == 0
@@ -579,8 +598,7 @@ public partial class TileMap : Node2D
 				{
 					if (!CanPlaceHere(prefab.prefabTiles, tileTaken, x, y)) continue;
 					TileTypeClass[,] submap = GetSubSetMap(x, y, prefab.width, prefab.height);
-
-					if (submap != null && MapGenerator.PrefabFit(prefab.prefabTiles, submap) > prefab.neededCorealtion)
+					if (submap != null && MapGenerator.PrefabFit(prefab.prefabTiles,prefab.biome, submap) > prefab.neededCorealtion)
 					{
 						foreach (MapObject obj in prefab.prefabObjects)
 						{

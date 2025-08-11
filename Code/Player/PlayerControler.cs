@@ -18,7 +18,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	private bool InSpecialMove;
 
 
-	public bool Active = true;
+	public bool active = false;
 	public bool isAlive = true;
 	private Node2D _leftHand;
 	private Node2D _rightHand;
@@ -65,14 +65,13 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 		itemArea.AddAmmo += _invSystem.AddAmmoCount;
 
-
-		_world = GetParent().GetTree().Root.GetChild(0);
+		_world = GetParent().GetTree().Root.GetChild(2);
 
 
 	}
 	public override void _PhysicsProcess(double delta)
 	{
-		if (!Active || InSpecialMove) return;
+		if (!active || InSpecialMove) return;
 
 		Vector2 velocity = Velocity;
 
@@ -146,7 +145,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 	public override void _Process(double delta)
 	{
-		if (isAlive)
+		if (isAlive && active)
 		{
 			if (currentHealth <= 0)
 			{
@@ -162,10 +161,6 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			_invSystem.UseWeapon(_inputSystem.MouseInput());
 			_invSystem.ReloadInQueue();
 			if (_inputSystem.Reload()) _invSystem.Reload();
-
-
-
-
 
 
 			//Quick Fix
@@ -204,12 +199,10 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 					Velocity = new Vector2(Speed * inputDirection.X, JumpVelocity * inputDirection.Y);
 					activeRope = null;
 					use = 0;
-					GD.Print("Jump");
+					//GD.Print("Jump");
 					Reparent(_world);
 				}
 			}
-
-
 
 			if (_inputSystem.TakeWeapon() && itemArea.closestUsable != null)
 			{
@@ -219,8 +212,6 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			{
 				TakeWeapon(itemArea.closestGun);
 			}
-
-
 
 			//Special Moves like stepup
 			Vector2 specialMovementVector;
@@ -235,7 +226,6 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			}
 		}
 	}
-
 
 	public void SetExternalAcceleration(float power, Vector2 position)
 	{
@@ -274,6 +264,8 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	{
 		isAlive = false;
 		Velocity = Vector2.Zero;
+		inputDirection = Vector2I.Zero;
+		SignalBus.Instance.EmitSignal(SignalBus.SignalName.PlayerDeath);
 	}
 
 	private void rotationByMouse()
@@ -354,5 +346,3 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 
 }
-
-

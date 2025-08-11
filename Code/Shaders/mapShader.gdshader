@@ -24,12 +24,8 @@ void fragment() {
 	if(COLOR.r == 1.0)
 	{
 		if(texture(noise, worldUV*noiseCorrect).a > 0.45+border_width) COLOR.rgb = texture(texture_1, worldUV*texture_1Correct).rgb;
-		else if(texture(noise, worldUV*noiseCorrect).a < 0.45f) COLOR.rgb = texture(texture_2, worldUV*texture_2Correct).rgb;
+		else if(texture(noise, worldUV*noiseCorrect).a < 0.45-border_width) COLOR.rgb = texture(texture_2, worldUV*texture_2Correct).rgb;
 		else COLOR.rgb = border_col;
-	}
-	if(COLOR.g == 1.0)
-	{
-		COLOR.rgb = texture(texture_3, worldUV*texture_3Correct).rgb;
 	}
 
 

@@ -17,7 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-SignalBus="*res://Code/GameManager/SignalBus.cs"
+SignalBus="*res://Code/GameManager/Singletons/SignalBus.cs"
+LoadingScreen="*res://Scenes/Stages/loading_screen.tscn"
 
 [dotnet]
 

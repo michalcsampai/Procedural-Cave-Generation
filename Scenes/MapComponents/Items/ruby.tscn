@@ -44,6 +44,7 @@ position = Vector2(-11, -7)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="gunSprite"]
 stream = ExtResource("3_hp3om")
+pitch_scale = 8.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-4.5, -2.5)

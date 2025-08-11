@@ -31,19 +31,22 @@ public class MapPrefab
     public int width;
     public float neededCorealtion = 0.99f;
 
+    public int biome = 1;
+
     public TileType[,] prefabTiles;
     public MapObject[] prefabObjects;
 
-    public MapPrefab(TileType[,] _map, MapObject[] _prefabObjects, int i)
+    public MapPrefab(TileType[,] _map, MapObject[] _prefabObjects, int i, int _biome)
     {
         id = i;
         prefabTiles = Rotate90Clockwise(_map);
         prefabObjects = _prefabObjects;
         width = prefabTiles.GetLength(0);
         height = prefabTiles.GetLength(1);
+        biome = _biome;
     }
 
-    public MapPrefab(TileType[,] _map, MapObject[] _prefabObjects, int i, float correlation)
+    public MapPrefab(TileType[,] _map, MapObject[] _prefabObjects, int i, float correlation, int _biome)
     {
         id = i;
         prefabTiles = _map;
@@ -51,6 +54,7 @@ public class MapPrefab
         width = prefabTiles.GetLength(0);
         height = prefabTiles.GetLength(1);
         neededCorealtion = correlation;
+        biome = _biome;
     }
 
     private TileType[,] Rotate90Clockwise(TileType[,] original)
@@ -89,7 +93,7 @@ public static class MapPrefabs
             new MapObject(new Vector2I(2, 3), 0, "pot"),
             new MapObject(new Vector2I(4, 3), 0, "pot")
         },
-    0
+    0,-1
     );
 
     public static readonly MapPrefab potCampRight = new MapPrefab(
@@ -105,7 +109,7 @@ public static class MapPrefabs
             new MapObject(new Vector2I(1, 3), 0,"box_1"),
             //new MapObject(new Vector2I(3, 3), 0,"pot")
     },
-0
+0,-1
 );
 
 
@@ -122,7 +126,7 @@ public static class MapPrefabs
     {
             new MapObject(new Vector2I(1, 2), 1,"stalagnate_up")
     },
-    1
+    1,0
     );
 
     public static readonly MapPrefab stalagDown = new MapPrefab(
@@ -138,7 +142,7 @@ public static class MapPrefabs
     {
             new MapObject(new Vector2I(1, 3), 2,"stalagnate_down"),
     },
-2
+2,0
 );
 
 
@@ -157,9 +161,25 @@ public static class MapPrefabs
     {
             new MapObject(new Vector2I(1, 4), 2,"skeleton"),
     },
-3
+3, -1
 );
-    public static readonly MapPrefab startPos = new MapPrefab(CreateStartPos(),new MapObject[] {},4, 0.99f);
+    public static readonly MapPrefab table = new MapPrefab(
+    new TileType[,]
+    {
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          TileType.Empty,          },
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          TileType.Empty,          },
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          TileType.Empty,          },
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          TileType.Empty,          },
+            { TileType.WallNoCollision,TileType.WallNoCollision, TileType.WallNoCollision, TileType.WallNoCollision,TileType.WallNoCollision,},
+            { TileType.WallNoCollision,TileType.WallNoCollision, TileType.WallNoCollision, TileType.WallNoCollision,TileType.WallNoCollision }
+    },
+    new MapObject[]
+    {
+            new MapObject(new Vector2I(0, 4), 2,"pot"),
+            new MapObject(new Vector2I(1, 4), 2,"table_1"),
+    },
+3,1
+);
 
 
     public static readonly List<MapPrefab> allPrefabs = new List<MapPrefab>
@@ -167,28 +187,13 @@ public static class MapPrefabs
         //startPos,
         potCampLeft,
         potCampRight,
+        table,
         stalagUp,
         stalagDown,
         skeletonPlace
 
     };
 
-    private static TileType[,] CreateStartPos()
-    {
-        TileType[,] map = new TileType[49, 5];
-        
-        for (int x = 0; x < 49; x++)
-		{
 
-            for (int y = 0; y < 5; y++)
-            {
-                if(x == 48)map[x, y] = TileType.WallNoCollision;
-                else map[x, y] = TileType.Empty;
-            }   
-		}
-
-
-        return map;
-    }
 
 }

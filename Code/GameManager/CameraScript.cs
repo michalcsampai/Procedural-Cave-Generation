@@ -28,7 +28,7 @@ public partial class CameraScript : Node2D
     [Export]
     public Node2D target;
     public GameStatus status;
-
+    public bool active;
     private Vector2 targetPosition;
     private Camera2D cameraNode;
 
@@ -43,23 +43,21 @@ public partial class CameraScript : Node2D
 
     public override void _Ready()
     {
+        active = false;
         cameraNode = (Camera2D)this.GetChild(0);
         rng = new RandomNumberGenerator();
-
-
-
-
 
     }
 
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
     {
-        State(delta);
+        if(active) State(delta);
     }
 
     void State(double time)
     {
+        
         stress = Mathf.Lerp(stress, 0, stressOut*(float)time);
         switch (status)
         {
@@ -119,7 +117,7 @@ public partial class CameraScript : Node2D
 
     {
         GlobalPosition = _position;
-        cameraNode.GlobalPosition = _position;
+        //cameraNode.Position = Vector2.Zero;
     }
 
 

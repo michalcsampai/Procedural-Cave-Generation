@@ -11,9 +11,12 @@ public partial class UI_Manager : CanvasLayer
 	private RichTextLabel AmmoSlot3;
 
 	private AnimationPlayer animationPlayer;
-	private Label UseLabel;
-	private Label TakeLabel;
+	private RichTextLabel UseLabel;
+	private RichTextLabel TakeLabel;
 	private Label fpsLabel;
+
+	[Signal]
+	public delegate void AnimationSignalEventHandler();
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -22,11 +25,12 @@ public partial class UI_Manager : CanvasLayer
 		AmmoSlot2 = FindChild("AmmoCountSlot2") as RichTextLabel;
 		AmmoSlot3 = FindChild("AmmoCountSlot3") as RichTextLabel;
 
-		UseLabel = FindChild("UseLabel") as Label;
-		TakeLabel = FindChild("TakeWeaponLabel") as Label;
+		UseLabel = FindChild("UseLabel") as RichTextLabel;
+		TakeLabel = FindChild("TakeWeaponLabel") as RichTextLabel;
 		fpsLabel = FindChild("FPSLabel") as Label;
 		animationPlayer = FindChild("AnimationPlayer") as AnimationPlayer;
-		animationPlayer.Play("fade_out");
+		UseLabel.Visible = false;
+		TakeLabel.Visible = false;
 
 	}
 
@@ -88,15 +92,27 @@ public partial class UI_Manager : CanvasLayer
 	{
 		UseLabel.Visible = active;
 	}
-	public void ShowTakeLabel(string text,string action)
+	public void ShowTakeLabel(string text, string action)
 	{
+		if (TakeLabel == null) return;
 		TakeLabel.Visible = true;
 		TakeLabel.Text = action + " " + text;
 	}
 	public void HideTakeLabel()
 	{
+		if (TakeLabel == null) return;
 		TakeLabel.Visible = false;
 	}
 
+
+	public void PlayAnimation(string s)
+	{
+		animationPlayer.Play(s);
+	}
+
+	public void UI_EventWrapper()
+	{
+		EmitSignal(SignalName.AnimationSignal);
+	}
 
 }

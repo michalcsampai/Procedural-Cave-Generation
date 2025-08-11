@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cr6p8atuwa1wk" path="res://Sprites/Items/box1.png" id="1_pxptr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pxptr"]
-size = Vector2(30, 17)
+size = Vector2(36, 24)
 
 [node name="box1" type="StaticBody2D"]
 collision_layer = 16
@@ -22,8 +22,8 @@ size = Vector2i(16, -18)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_pxptr")
-offset = Vector2(16, -16)
+offset = Vector2(16, -32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(16, -8.5)
+position = Vector2(16, -12)
 shape = SubResource("RectangleShape2D_pxptr")

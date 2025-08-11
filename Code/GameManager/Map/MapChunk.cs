@@ -59,29 +59,29 @@ public partial class MapChunk : Node2D
                     if (_map[x, y].vecDirection == TileDirection.AloneDown || _map[x, y].vecDirection == TileDirection.AloneUp ||
                         _map[x, y].vecDirection == TileDirection.AloneLeft || _map[x, y].vecDirection == TileDirection.AloneRight)
                     {
-                        coreLayer.SetCell(new Vector2I(x, y), 0, _map[x, y].vecDirection);
-                        backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 0));    
+                        coreLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, _map[x, y].vecDirection);
+                        backgroundLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, new Vector2I(0, 0));
                         continue;
                     }
                     int random = rng.RandiRange(0, 3);
-                    int randomDecal = rng.RandiRange(0, 3);
+                    int randomDecal = rng.RandiRange(0, 5);
 
-                    if (random == 3) coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 3) + _map[x, y].vecDirection);
-                    else if (random == 2) coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(3, 3) + _map[x, y].vecDirection);
-                    else coreLayer.SetCell(new Vector2I(x, y), 0, _map[x, y].vecDirection);
+                    if (random == 3) coreLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, new Vector2I(0, 3) + _map[x, y].vecDirection);
+                    else if (random == 2) coreLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, new Vector2I(3, 3) + _map[x, y].vecDirection);
+                    else coreLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, _map[x, y].vecDirection);
 
-                    backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 0));
+                    backgroundLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, new Vector2I(0, 0));
 
                     //Set Decal
-                    if (_map[x, y].vecDirection == TileDirection.Up  && random > 2)
+                    if (_map[x, y].vecDirection == TileDirection.Up && random > 2)
                     {
-                        decorLayer.SetCell(new Vector2I(x, y - 1), 0, new Vector2I(randomDecal, 0));
+                        decorLayer.SetCell(new Vector2I(x, y - 1), _map[x, y].biome, new Vector2I(randomDecal, 0));
                     }
                 }
                 else if (_map[x, y].type == TileType.WallNoCollision)
-                    coreLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(1, 1));
+                    coreLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, new Vector2I(1, 1));
                 else if (_map[x, y].type == TileType.Empty) //backgound
-                    backgroundLayer.SetCell(new Vector2I(x, y), 0, new Vector2I(0, 0));
+                    backgroundLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, new Vector2I(0, 0));
 
 
 
@@ -93,13 +93,13 @@ public partial class MapChunk : Node2D
                 {
                     djikstraLayer.SetCell(new Vector2I(x, y), 2, new Vector2I(1, 0));
                 }
-                
+
             }
         }
 
 
 
-
+        //Create Pnjects
         if (objects == null) return;
         foreach (MapObject obj in objects)
         {
@@ -211,6 +211,7 @@ public partial class MapChunk : Node2D
         ImageTexture fogMask = ImageTexture.CreateFromImage(image);
         ((ShaderMaterial)fogOfWar.Material).SetShaderParameter("fog_mask", fogMask);
     }
+
 
 
 }

@@ -20,6 +20,11 @@ public partial class ItemArea : Area2D
     [Signal]
     public delegate void AddAmmoEventHandler(int indexType, int ammoAmount);
 
+    public override void _Ready()
+    {
+        active = true;
+    }
+
     public override void _Process(double delta)
     {
         if (active) FindItems();
@@ -72,7 +77,7 @@ public partial class ItemArea : Area2D
         if (closestUsable != null)
             SignalBus.Instance.EmitSignal(SignalBus.SignalName.GunIn, "Box", "open");
         else if (closestGun != null)
-            SignalBus.Instance.EmitSignal(SignalBus.SignalName.GunIn, closestGun.Name, "Take");
+            SignalBus.Instance.EmitSignal(SignalBus.SignalName.GunIn, closestGun.itemName, "Take");
         else
             SignalBus.Instance.EmitSignal(SignalBus.SignalName.GunOut);
 

@@ -2,6 +2,7 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 
 
 
@@ -39,7 +40,9 @@ public partial class GameManager : Node2D
 
 	private UI_Manager uiManager;
 	private RopeManager ropeManager;
-	private Rope2D closestRope; 
+	private Rope2D closestRope;
+	private Timer deathTimer;
+	private bool active;
 
 	public override void _Ready()
 	{
@@ -50,13 +53,17 @@ public partial class GameManager : Node2D
 		startPos = FindChild("StartPos") as TriggerPosition;
 		endPos = FindChild("EndPos") as TriggerPosition;
 		uiManager = FindChild("UI") as UI_Manager;
+		deathTimer = FindChild("DeathTimer") as Timer;
 
 		//[Signals]
 		SignalBus.Instance.GunIn += uiManager.ShowTakeLabel;
 		SignalBus.Instance.GunOut += uiManager.HideTakeLabel;
 		SignalBus.Instance.InduceStress += camera.InduceStress;
+		SignalBus.Instance.PlayerDeath += EndGame_F;
+		deathTimer.Timeout += SceneChangeWrapper;
+		uiManager.AnimationSignal += StartGame;
 
-		
+
 		Array<Node> rope = new Array<Node>();
 
 		for (int i = 0; i < 4; i++)
@@ -72,7 +79,6 @@ public partial class GameManager : Node2D
 		Gun gun = ItemManager.GetItemByName("ruby").Instantiate() as Gun;
 
 		AddChild(gun);
-		player.TakeWeapon(gun);
 
 
 
@@ -93,9 +99,9 @@ public partial class GameManager : Node2D
 		enemySpawnLenght = enemySpawnLenght * 16;
 
 		player.GlobalPosition = playerStartPos;
-		
-		
-		
+
+
+
 
 		Vector2 areaSize = new Vector2(1600, 175);
 
@@ -105,20 +111,10 @@ public partial class GameManager : Node2D
 
 		camera.status = status;
 		enemyList = new List<Enemy>();
-		switch (status)
-		{
-			case GameStatus.OnePlayer:
-				player.Active = true;
-				break;
-			case GameStatus.Spectator:
-				player.Active = false;
-
-				break;
-			default:
-				break;
-		}
 		camera.TeleportCamera(player.GlobalPosition);
 		GD.Print(status);
+		uiManager.PlayAnimation("fade_out");
+		player.TakeWeapon(gun);
 
 
 
@@ -132,6 +128,7 @@ public partial class GameManager : Node2D
 		{
 
 			tileMap.ChunkSystem(player.GlobalPosition);
+			if (!active) return;
 			tileMap.RevealArea(player.GlobalPosition, player.revealDistance);
 			closestRope = ropeManager.CheckProximity(player.GlobalPosition, player.distanceToGrapple);
 			if (closestRope != null)
@@ -153,11 +150,10 @@ public partial class GameManager : Node2D
 				uiManager.ShowUseLabel(false);
 			}
 
-			if (!startPos.IsPlayerIn())
+			if (endPos.IsPlayerIn())
 			{
-				//EnemySpawner();
-
-
+				EndGame_S();
+				
 			}
 		}
 
@@ -187,10 +183,47 @@ public partial class GameManager : Node2D
 
 
 
+	private void EndGame_S()
+	{
+		uiManager.PlayAnimation("fade_in");
+		deathTimer.Start();
+		active = false;
 
+	}
+	public void EndGame_F()
+	{
+		uiManager.PlayAnimation("fade_in");
+		deathTimer.Start();
+	}
 
+	public void StartGame()
+	{
+		switch (status)
+		{
+			case GameStatus.OnePlayer:
+				player.active = true;
+				break;
+			case GameStatus.Spectator:
+				player.active = false;
 
+				break;
+			default:
+				break;
+		}
+		camera.active = true;	
+		active = true;
+	}
 
+	private void SceneChangeWrapper()
+	{
+		SignalBus.Instance.GunIn -= uiManager.ShowTakeLabel;
+		SignalBus.Instance.GunOut -= uiManager.HideTakeLabel;
+		SignalBus.Instance.InduceStress -= camera.InduceStress;
+		SignalBus.Instance.PlayerDeath -= EndGame_F;
+		uiManager.AnimationSignal -= StartGame;
+
+		StageManager.Instance.LoadStage("res://Scenes/Stages/transition_screen.tscn");
+	}
 	public Vector2 GetPlayerPosition()
 	{
 		return player.GlobalPosition;
@@ -200,12 +233,12 @@ public partial class GameManager : Node2D
 	{
 		return player;
 	}
+
+
+
 	public override void _Draw()
 	{
 	}
-
-
-
 
 
 }

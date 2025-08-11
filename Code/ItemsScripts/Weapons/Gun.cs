@@ -5,7 +5,7 @@ using System;
 public partial class Gun : RigidBody2D , IItem
 {
 	[Export]
-	public string name;
+	public string itemName;
 	[Export]
 	public int damage;
 	[Export]

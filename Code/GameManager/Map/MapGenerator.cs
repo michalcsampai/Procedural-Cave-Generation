@@ -62,7 +62,7 @@ public static class MapGenerator
 
 
     //Returns a value between 0 and 1 representing corelation between the prefab and the known map 
-    public static float PrefabFit(TileType[,] prefab, TileTypeClass[,] mapSegment)
+    public static float PrefabFit(TileType[,] prefab,int prefabBiome, TileTypeClass[,] mapSegment)
     {
         float percentOfCorrelation = 0.0f;
         float correlationFraction = 1f / prefab.Length;
@@ -71,7 +71,8 @@ public static class MapGenerator
             for (int y = 0; y < prefab.GetLength(1); y++)
             {
                 
-                if (prefab[x, y] == mapSegment[x, y].type || prefab[x, y] == TileType.Unknown)
+                if ((prefab[x, y] == mapSegment[x, y].type || prefab[x, y] == TileType.Unknown) &&
+                    (prefabBiome == -1 || prefabBiome == mapSegment[x, y].biome))
                 {
                     percentOfCorrelation += correlationFraction;
                 }
