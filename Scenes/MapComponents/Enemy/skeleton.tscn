@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://di04in4ncy0dv"]
+[gd_scene load_steps=38 format=3 uid="uid://di04in4ncy0dv"]
 
 [ext_resource type="Script" uid="uid://djn0ifkfejw0m" path="res://Code/Enemy/CompositeEnemy.cs" id="1_ryj27"]
 [ext_resource type="Texture2D" uid="uid://c4qj7b0oqb3m0" path="res://Sprites/skeleton/skeleton_head.png" id="1_xqebj"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b5u2574cntyfj" path="res://Sprites/skeleton/skeleton_lowerLegRight.png" id="6_uhm6u"]
 [ext_resource type="Texture2D" uid="uid://idiqshgk3hcg" path="res://Sprites/skeleton/skeleton_upperArm.png" id="7_b53a5"]
 [ext_resource type="Texture2D" uid="uid://4t0gwcfnh343" path="res://Sprites/skeleton/skeleton_LowerArm.png" id="8_lpx40"]
+[ext_resource type="Texture2D" uid="uid://d2cfx4n3s32wf" path="res://Sprites/particles/particles3.png" id="11_632eh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u5fry"]
 radius = 2.0
@@ -41,6 +42,30 @@ bounce = 0.3
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ye7vw"]
 radius = 9.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qnnjl"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_0037o"]
+offsets = PackedFloat32Array(0.00851064, 1)
+colors = PackedColorArray(0.62749, 0.000147088, 0.574727, 1, 1, 0, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8yv34"]
+gradient = SubResource("Gradient_0037o")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mmhvs"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 15.0
+spread = 180.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 0, 0)
+color_initial_ramp = SubResource("GradientTexture1D_8yv34")
+anim_speed_min = 1.0
+anim_speed_max = 2.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bdjki"]
 size = Vector2(37.5, 58.25)
@@ -120,6 +145,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [0.0, 0.261799, -0.349066, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimationAnchor/mainBody/upperArmLeftBody:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3, -7.5)]
 }
 
 [sub_resource type="Animation" id="Animation_eihey"]
@@ -273,6 +310,66 @@ tracks/10/keys = {
 "update": 0,
 "values": [1.37881]
 }
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("AnimationAnchor/hip:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, -34)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("AnimationAnchor/mainBody/headBody:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-4, -7.5)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("AnimationAnchor/mainBody/upperArmLeftBody:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-0.319467, 6.39515), Vector2(3, -7.5)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("AnimationAnchor/mainBody/upperArmLeftBody/LowerArmleftBody:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10, 11)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("AnimationAnchor/mainBody/upperArmLeftBody/LowerArmleftBody:rotation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_k7iu1"]
 resource_name = "Walk"
@@ -415,6 +512,7 @@ texture = ExtResource("3_v4qwc")
 offset = Vector2(3, 7)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationAnchor/hip/upperLegLeftBody"]
+visible = false
 position = Vector2(3, 6)
 rotation = -0.471239
 shape = SubResource("CapsuleShape2D_u5fry")
@@ -431,6 +529,7 @@ texture = ExtResource("4_3ccre")
 offset = Vector2(4, 5.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationAnchor/hip/upperLegLeftBody/LowerLegleftBody"]
+visible = false
 position = Vector2(5, 7)
 rotation = 2.58134
 shape = SubResource("CapsuleShape2D_n6jgj")
@@ -447,6 +546,7 @@ texture = ExtResource("5_ib1ry")
 offset = Vector2(-4, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationAnchor/hip/upperLegRightBody"]
+visible = false
 position = Vector2(-4, 6)
 rotation = 0.637591
 shape = SubResource("CapsuleShape2D_fxrso")
@@ -463,6 +563,7 @@ texture = ExtResource("6_uhm6u")
 offset = Vector2(-4, 5.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationAnchor/hip/upperLegRightBody/LowerLegRightBody"]
+visible = false
 position = Vector2(-3.03996, 5.97985)
 rotation = 0.416231
 shape = SubResource("CapsuleShape2D_xcg80")
@@ -476,6 +577,7 @@ script = ExtResource("6_bjsk2")
 isCore = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationAnchor/mainBody"]
+visible = false
 position = Vector2(1, 0)
 rotation = -0.411183
 shape = SubResource("CapsuleShape2D_6ky8i")
@@ -485,7 +587,7 @@ z_index = -1
 texture = ExtResource("2_uur7c")
 
 [node name="upperArmLeftBody" type="RigidBody2D" parent="AnimationAnchor/mainBody"]
-position = Vector2(2, -8)
+position = Vector2(-0.319467, 6.39515)
 collision_layer = 0
 script = ExtResource("6_bjsk2")
 
@@ -547,7 +649,7 @@ rotation = 3.50148
 shape = SubResource("CapsuleShape2D_pe31h")
 
 [node name="headBody" type="RigidBody2D" parent="AnimationAnchor/mainBody"]
-position = Vector2(-3, -8.65782)
+position = Vector2(-4, -7.5)
 collision_layer = 4
 collision_mask = 9
 physics_material_override = SubResource("PhysicsMaterial_84a8e")
@@ -561,9 +663,19 @@ position = Vector2(-3, -6)
 shape = SubResource("CircleShape2D_ye7vw")
 
 [node name="HeadSprite" type="Sprite2D" parent="AnimationAnchor/mainBody/headBody"]
+light_mask = 4
 texture = ExtResource("1_xqebj")
 offset = Vector2(-3, -5)
 hframes = 3
+
+[node name="LifeParticles" type="GPUParticles2D" parent="AnimationAnchor/mainBody"]
+visible = false
+z_index = -5
+material = SubResource("CanvasItemMaterial_qnnjl")
+position = Vector2(2, 1.5)
+texture = ExtResource("11_632eh")
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_mmhvs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
@@ -588,6 +700,7 @@ color = Color(1, 0.298039, 0.0470588, 1)
 polygon = PackedVector2Array(-21, 0, 19, 0, 18, -58, -21, -58)
 
 [node name="CheckEnemyArea" type="Area2D" parent="."]
+visible = false
 collision_layer = 0
 collision_mask = 2
 

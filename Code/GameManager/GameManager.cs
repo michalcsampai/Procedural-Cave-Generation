@@ -42,6 +42,8 @@ public partial class GameManager : Node2D
 	private RopeManager ropeManager;
 	private Rope2D closestRope;
 	private Timer deathTimer;
+
+	private CanvasModulate canvasModulate;
 	private bool active;
 
 	public override void _Ready()
@@ -54,6 +56,7 @@ public partial class GameManager : Node2D
 		endPos = FindChild("EndPos") as TriggerPosition;
 		uiManager = FindChild("UI") as UI_Manager;
 		deathTimer = FindChild("DeathTimer") as Timer;
+		canvasModulate = FindChild("CanvasModulate") as CanvasModulate;
 
 		//[Signals]
 		SignalBus.Instance.GunIn += uiManager.ShowTakeLabel;
@@ -111,6 +114,7 @@ public partial class GameManager : Node2D
 
 		camera.status = status;
 		enemyList = new List<Enemy>();
+		if (status == GameStatus.Spectator) canvasModulate.Visible = false;
 		camera.TeleportCamera(player.GlobalPosition);
 		GD.Print(status);
 		uiManager.PlayAnimation("fade_out");

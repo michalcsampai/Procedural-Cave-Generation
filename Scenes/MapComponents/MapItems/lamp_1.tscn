@@ -1,11 +1,13 @@
-[gd_scene load_steps=11 format=3 uid="uid://dkwtpxn1rm6pt"]
+[gd_scene load_steps=16 format=3 uid="uid://dkwtpxn1rm6pt"]
 
+[ext_resource type="Script" uid="uid://3l53pvccem1p" path="res://Code/ItemsScripts/MapElements/LampLight.cs" id="1_aphvq"]
 [ext_resource type="Texture2D" uid="uid://b5lgf51o0535i" path="res://Sprites/Items/lamp/lamp2.png" id="1_ngn48"]
 [ext_resource type="Texture2D" uid="uid://bhlbp1s5ynh3s" path="res://Sprites/Items/lamp/lamp2_Light.png" id="2_u8xd4"]
 [ext_resource type="Texture2D" uid="uid://d2cfx4n3s32wf" path="res://Sprites/particles/particles3.png" id="3_u8xd4"]
+[ext_resource type="Texture2D" uid="uid://d2pfqrdct3q86" path="res://Sprites/particles/lightTexture.png" id="4_ssj3n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lman5"]
-size = Vector2(12, 27)
+size = Vector2(16, 27)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ssj3n"]
 particles_animation = true
@@ -13,12 +15,12 @@ particles_anim_h_frames = 5
 particles_anim_v_frames = 2
 particles_anim_loop = false
 
-[sub_resource type="Gradient" id="Gradient_ssj3n"]
-offsets = PackedFloat32Array(0.008, 0.336, 0.848, 1)
-colors = PackedColorArray(0.905882, 0.501961, 0.0588235, 1, 0.878431, 0.627451, 0.027451, 0.784314, 0.976471, 0.94902, 0.141176, 0.196078, 1, 1, 0.164706, 0)
+[sub_resource type="Gradient" id="Gradient_cjh3r"]
+offsets = PackedFloat32Array(0.0170213, 1)
+colors = PackedColorArray(1, 0.427451, 0.0588235, 1, 0.878431, 0.45098, 0.027451, 0.784314)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_aphvq"]
-gradient = SubResource("Gradient_ssj3n")
+gradient = SubResource("Gradient_cjh3r")
 
 [sub_resource type="Curve" id="Curve_aphvq"]
 _data = [Vector2(0.0198675, 0), 0.0, 0.0, 0, 0, Vector2(0.251656, 0.764045), 0.0, 0.0, 0, 0, Vector2(0.953642, 0), 0.0, 0.0, 0, 0]
@@ -42,27 +44,66 @@ color_ramp = SubResource("GradientTexture1D_aphvq")
 anim_speed_min = 1.0
 anim_speed_max = 3.0
 
-[node name="Lamp1" type="RigidBody2D"]
+[sub_resource type="Gradient" id="Gradient_ssj3n"]
+offsets = PackedFloat32Array(0.008, 1)
+colors = PackedColorArray(1, 0.85098, 0.0588235, 0.784314, 0.878431, 0.627451, 0.027451, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1xen6"]
+gradient = SubResource("Gradient_ssj3n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4hud3"]
+particle_flag_disable_z = true
+angle_min = 1.07288e-05
+angle_max = 1.07288e-05
+direction = Vector3(0, -1, 0)
+initial_velocity_max = 6.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.1
+scale_max = 1.1
+scale_curve = SubResource("CurveTexture_cjh3r")
+color_ramp = SubResource("GradientTexture1D_1xen6")
+anim_speed_min = 1.0
+anim_speed_max = 3.0
+
+[node name="Lamp1" type="StaticBody2D"]
+collision_layer = 16
 
 [node name="BaseSprite" type="Sprite2D" parent="."]
 texture = ExtResource("1_ngn48")
-offset = Vector2(0, -16)
+offset = Vector2(8, -16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
-position = Vector2(0, -13.5)
+position = Vector2(8, -13.5)
 shape = SubResource("RectangleShape2D_lman5")
 
 [node name="LightSprite" type="Sprite2D" parent="."]
 visible = false
 texture = ExtResource("2_u8xd4")
-offset = Vector2(0, -16)
+offset = Vector2(8, -16)
 
 [node name="light" type="GPUParticles2D" parent="."]
 z_index = -1
 material = SubResource("CanvasItemMaterial_ssj3n")
-position = Vector2(0, -6)
+position = Vector2(8, -6)
 amount = 12
 texture = ExtResource("3_u8xd4")
 lifetime = 2.0
 process_material = SubResource("ParticleProcessMaterial_cjh3r")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(8, -6)
+color = Color(1, 0.768627, 0.498039, 1)
+energy = 0.8
+range_item_cull_mask = 5
+shadow_enabled = true
+texture = ExtResource("4_ssj3n")
+script = ExtResource("1_aphvq")
+
+[node name="light2" type="GPUParticles2D" parent="."]
+z_index = -2
+material = SubResource("CanvasItemMaterial_ssj3n")
+position = Vector2(8, -6)
+amount = 12
+texture = ExtResource("3_u8xd4")
+lifetime = 2.5
+process_material = SubResource("ParticleProcessMaterial_4hud3")

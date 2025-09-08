@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2g7fhr71eq72"]
+
+[ext_resource type="Script" uid="uid://mtjh3cl3j6q2" path="res://Code/Node/Flash.cs" id="1_ygqum"]
+[ext_resource type="Texture2D" uid="uid://d2pfqrdct3q86" path="res://Sprites/particles/lightTexture.png" id="2_dgj3h"]
+
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("timer", "light2D")]
+script = ExtResource("1_ygqum")
+timer = NodePath("Timer")
+light2D = NodePath("PointLight2D")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+range_item_cull_mask = 5
+texture = ExtResource("2_dgj3h")
+texture_scale = 2.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true

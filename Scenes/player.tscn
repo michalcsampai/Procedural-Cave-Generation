@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://d4f1l2xwsadhh"]
+[gd_scene load_steps=30 format=3 uid="uid://d4f1l2xwsadhh"]
 
 [ext_resource type="Script" uid="uid://c00nr3fq7oy1v" path="res://Code/Player/PlayerControler.cs" id="1_nhan0"]
 [ext_resource type="Texture2D" uid="uid://bb8yug2oco18c" path="res://Sprites/ernesto/ernesto_body.png" id="3_tfkcq"]
@@ -9,9 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://myfrkbdaw2oo" path="res://Sprites/ernesto/hat.png" id="7_c745j"]
 [ext_resource type="Texture2D" uid="uid://c4n7v8x48pwbk" path="res://Sprites/ernesto/ernesto_RightHand.png" id="8_1iwvo"]
 [ext_resource type="Script" uid="uid://bwtpdca2o5edg" path="res://Code/Player/ItemArea.cs" id="9_f1ek2"]
+[ext_resource type="Texture2D" uid="uid://d2pfqrdct3q86" path="res://Sprites/particles/lightTexture.png" id="10_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://ddwoiqrwbrudb" path="res://Sprites/Items/lamp2.png" id="11_gymyn"]
+[ext_resource type="Script" uid="uid://3l53pvccem1p" path="res://Code/ItemsScripts/MapElements/LampLight.cs" id="12_pu2lt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yd3jl"]
-size = Vector2(15, 62)
+size = Vector2(15, 70)
 
 [sub_resource type="Animation" id="Animation_gg75a"]
 resource_name = "IdleLeft"
@@ -26,7 +29,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -28), Vector2(0, -26), Vector2(0, -28)]
+"values": [Vector2(0, -35), Vector2(0, -33), Vector2(0, -35)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -78,7 +81,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -28), Vector2(0, -26), Vector2(0, -28)]
+"values": [Vector2(0, -35), Vector2(0, -33), Vector2(0, -35)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -129,7 +132,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -28)]
+"values": [Vector2(0, -36)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -241,7 +244,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(4, 9)]
+"values": [Vector2(2, 9)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -253,7 +256,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, -28), Vector2(0, -26)]
+"values": [Vector2(0, -35), Vector2(0, -33)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -341,7 +344,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(4, 9)]
+"values": [Vector2(2, 9)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -353,7 +356,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(-0.0333333, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, -30), Vector2(0, -28)]
+"values": [Vector2(0, -35), Vector2(0, -32)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -466,6 +469,9 @@ radius = 33.5261
 cull_mode = 1
 polygon = PackedVector2Array(-7, 0, -7, -64, 10, -64, 10, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu2lt"]
+size = Vector2(8, 15)
+
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 slide_on_ceiling = false
@@ -476,7 +482,8 @@ revealDistance = 32
 metadata/_edit_vertical_guides_ = [-98.0]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -31.5)
+visible = false
+position = Vector2(0, -36.5)
 shape = SubResource("RectangleShape2D_yd3jl")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -492,7 +499,7 @@ parameters/Idle/blend_position = 0
 parameters/Walk/blend_position = -0.003003
 
 [node name="Hip" type="Node2D" parent="."]
-position = Vector2(0, -28.5)
+position = Vector2(0, -31.5)
 
 [node name="LegLeft" type="Sprite2D" parent="Hip"]
 z_index = -1
@@ -507,7 +514,7 @@ texture = ExtResource("6_qxlt2")
 offset = Vector2(2, 8)
 
 [node name="Body" type="Sprite2D" parent="."]
-position = Vector2(0, -28)
+position = Vector2(0, -36)
 texture = ExtResource("3_tfkcq")
 
 [node name="Head" type="Sprite2D" parent="Body"]
@@ -551,3 +558,32 @@ visible = false
 occluder = SubResource("OccluderPolygon2D_f1ek2")
 sdf_collision = false
 occluder_light_mask = 5
+
+[node name="PinJoint2D" type="PinJoint2D" parent="."]
+visible = false
+position = Vector2(-1, -29)
+node_a = NodePath("..")
+node_b = NodePath("RigidBody2D")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="PinJoint2D"]
+collision_layer = 16
+mass = 4.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PinJoint2D/RigidBody2D"]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_pu2lt")
+
+[node name="Sprite2D" type="Sprite2D" parent="PinJoint2D/RigidBody2D"]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_gymyn")
+offset = Vector2(0, 8)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, -29)
+color = Color(1, 0.769109, 0.497543, 1)
+range_item_cull_mask = 5
+texture = ExtResource("10_tx1dd")
+texture_scale = 2.5
+script = ExtResource("12_pu2lt")
+textureScaleMean = 2.5
+textureScaleAdd = 0.3

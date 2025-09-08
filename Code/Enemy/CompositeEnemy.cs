@@ -21,6 +21,7 @@ public partial class CompositeEnemy : Enemy
         base._Ready();
 
         Inicialization();
+        centerPos = new Vector2(0, -38);
     }
 
     public override void _Process(double delta)
@@ -36,7 +37,9 @@ public partial class CompositeEnemy : Enemy
     }
     public void SetExternalAcceleration(float power, Vector2 direction)
     {
-        externalAcceleration = direction.DirectionTo(GlobalPosition) * power;
+        Vector2 exAtt = direction.DirectionTo(ToGlobal(centerPos)) * power;
+		externalAcceleration = new Vector2(exAtt.X, exAtt.Y / 10);
+
     }
     public override void Animate(string _animation)
     {
@@ -97,6 +100,7 @@ public partial class CompositeEnemy : Enemy
             {
                 damageTarget.GetHit(Vector2.Zero, 0, AttackDamage);
                 damageTarget.SetExternalAcceleration(AttackPower, GlobalPosition);
+                SetExternalAcceleration(AttackPower,GlobalPosition);
             }
         }
     }

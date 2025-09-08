@@ -1,5 +1,5 @@
 using Godot;
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -42,6 +42,7 @@ public partial class Enemy : CharacterBody2D
     public RandomNumberGenerator rng;
     public Area2D enemyIn;
     public AnimationPlayer _animPlayer;
+    public Vector2 centerPos;
 
     public override void _Ready()
     {
@@ -69,10 +70,10 @@ public partial class Enemy : CharacterBody2D
         else
         {
             velocity.X = inputDirection.X * Speed;
-            if (inputDirection.X != 0) _stepUp.trySpecialMove(GlobalPosition, inputDirection.X, GetWorld2D().DirectSpaceState, ()=>{SetSpecialMove();}, 25);
+            _stepUp.trySpecialMove(GlobalPosition, (int)Math.Round(velocity.Normalized().X), GetWorld2D().DirectSpaceState, ()=>{SetSpecialMove();}, 25);
         }
 
-        externalAcceleration = externalAcceleration.Lerp(Vector2.Zero, 0.2f);
+        externalAcceleration = externalAcceleration.Lerp(Vector2.Zero, 0.5f);
         velocity += externalAcceleration;
         Velocity = velocity;
         MoveAndSlide();

@@ -128,17 +128,17 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="BoxContainer" type="BoxContainer" parent="MarginContainer"]
+[node name="BoxContainer" type="VBoxContainer" parent="MarginContainer"]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-vertical = true
+theme_override_constants/separation = 10
 
 [node name="HealthBar" type="ProgressBar" parent="MarginContainer/BoxContainer"]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
-size_flags_vertical = 1
+size_flags_vertical = 3
 size_flags_stretch_ratio = 0.0
 theme_override_styles/background = SubResource("StyleBoxFlat_htw8j")
 theme_override_styles/fill = SubResource("StyleBoxFlat_mwsbd")
@@ -146,20 +146,48 @@ step = 1.0
 value = 54.0
 show_percentage = false
 
-[node name="AmmoCountSlot1" type="RichTextLabel" parent="MarginContainer/BoxContainer"]
-custom_minimum_size = Vector2(25, 25)
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/BoxContainer"]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-text = "Mauser 156/454"
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="PistolCountSlot" type="RichTextLabel" parent="MarginContainer/BoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(75, 25)
+layout_mode = 2
+text = "156/454"
+
+[node name="RifleCountSlot" type="RichTextLabel" parent="MarginContainer/BoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(75, 25)
+layout_mode = 2
+text = "156/454"
+horizontal_alignment = 1
+
+[node name="ShotCountSlot" type="RichTextLabel" parent="MarginContainer/BoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(75, 25)
+layout_mode = 2
+text = "156/454"
+horizontal_alignment = 2
+
+[node name="AmmoCountSlot1" type="RichTextLabel" parent="MarginContainer/BoxContainer"]
+custom_minimum_size = Vector2(75, 50)
+layout_mode = 2
+text = "Ruby
+156/454"
 
 [node name="AmmoCountSlot2" type="RichTextLabel" parent="MarginContainer/BoxContainer"]
-custom_minimum_size = Vector2(25, 25)
+custom_minimum_size = Vector2(75, 50)
 layout_mode = 2
-text = "Mauser 156/454"
+text = "Ruby
+156/454"
 
 [node name="AmmoCountSlot3" type="RichTextLabel" parent="MarginContainer/BoxContainer"]
-custom_minimum_size = Vector2(25, 25)
+custom_minimum_size = Vector2(75, 50)
 layout_mode = 2
-text = "Mauser 156/454"
+text = "Ruby
+156/454"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2

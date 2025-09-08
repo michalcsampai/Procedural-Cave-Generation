@@ -23,10 +23,10 @@ _data = {
 [node name="c96PistolGun" type="RigidBody2D"]
 collision_layer = 16
 script = ExtResource("1_asdxq")
-name = "C96"
+itemName = "Mauser Pistol"
 damage = 12
 FireRate = 0.4
-power = 3.0
+power = 1.5
 ReloadTime = 2.5
 ammo = 10
 ammoType = 1

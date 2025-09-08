@@ -162,7 +162,7 @@ position = Vector2(-32, -29)
 position = Vector2(-185, -24)
 
 [node name="Lamp1" parent="." instance=ExtResource("9_hpdgp")]
-position = Vector2(136, -24)
+position = Vector2(698, -50)
 
 [node name="StalagDown1" type="Sprite2D" parent="."]
 position = Vector2(413, -68)

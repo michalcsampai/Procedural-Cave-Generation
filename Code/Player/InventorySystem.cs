@@ -166,7 +166,7 @@ public class InventorySystem
         if (index == 1) pistolAmmo = value;
         if (index == 2) rifleAmmo = value;
         if (index == 3) shotgunAmmo =value;
-         busy = false;
+        busy = false;
     }
     public void AddAmmoCount(int index, int value)
     {

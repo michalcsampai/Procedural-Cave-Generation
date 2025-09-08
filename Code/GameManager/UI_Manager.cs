@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Linq;
 
 public partial class UI_Manager : CanvasLayer
 {
@@ -9,6 +10,9 @@ public partial class UI_Manager : CanvasLayer
 	private RichTextLabel AmmoSlot1;
 	private RichTextLabel AmmoSlot2;
 	private RichTextLabel AmmoSlot3;
+	private RichTextLabel PistolSlot;
+	private RichTextLabel RifleSlot;
+	private RichTextLabel ShotSlot;
 
 	private AnimationPlayer animationPlayer;
 	private RichTextLabel UseLabel;
@@ -24,6 +28,10 @@ public partial class UI_Manager : CanvasLayer
 		AmmoSlot1 = FindChild("AmmoCountSlot1") as RichTextLabel;
 		AmmoSlot2 = FindChild("AmmoCountSlot2") as RichTextLabel;
 		AmmoSlot3 = FindChild("AmmoCountSlot3") as RichTextLabel;
+
+		PistolSlot = FindChild("PistolCountSlot") as RichTextLabel;
+		RifleSlot = FindChild("RifleCountSlot") as RichTextLabel;
+		ShotSlot = FindChild("ShotCountSlot") as RichTextLabel;
 
 		UseLabel = FindChild("UseLabel") as RichTextLabel;
 		TakeLabel = FindChild("TakeWeaponLabel") as RichTextLabel;
@@ -51,11 +59,16 @@ public partial class UI_Manager : CanvasLayer
 
 	public void SetAmmoText()
 	{
-		if (gameManager.GetPlayerData()._invSystem.rightInvSlot.IsActive())
+		InventorySystem playerInv = gameManager.GetPlayerData()._invSystem;
+		PistolSlot.Text = playerInv.GetAmmoCount(1).ToString();
+		RifleSlot.Text = playerInv.GetAmmoCount(2).ToString();
+		ShotSlot.Text = playerInv.GetAmmoCount(3).ToString();
+
+
+		if (playerInv.rightInvSlot.IsActive())
 		{
 			AmmoSlot1.Visible = true;
-			AmmoSlot1.Text = gameManager.GetPlayerData()._invSystem.GetItemData(1)._currAmmo.ToString() + "/" +
-								gameManager.GetPlayerData()._invSystem.GetAmmoCount(gameManager.GetPlayerData()._invSystem.GetItemData(1).ammoType);
+			AmmoSlot1.Text = playerInv.GetItemData(1).itemName + "\n"  + CreateAmmoSequence(playerInv.GetItemData(1)._currAmmo); 
 		}
 		else
 		{
@@ -63,22 +76,20 @@ public partial class UI_Manager : CanvasLayer
 		}
 
 
-		if (gameManager.GetPlayerData()._invSystem.leftInvSlot.IsActive())
+		if (playerInv.leftInvSlot.IsActive())
 		{
 			AmmoSlot2.Visible = true;
-			AmmoSlot2.Text = gameManager.GetPlayerData()._invSystem.GetItemData(2)._currAmmo.ToString() + "/" +
-								gameManager.GetPlayerData()._invSystem.GetAmmoCount(gameManager.GetPlayerData()._invSystem.GetItemData(2).ammoType);
+			AmmoSlot2.Text = playerInv.GetItemData(2).itemName + "\n"  + CreateAmmoSequence(playerInv.GetItemData(2)._currAmmo);
 		}
 		else
 		{
 			AmmoSlot2.Visible = false;
 		}
 
-		if (gameManager.GetPlayerData()._invSystem.doubleHandInvSlot.IsActive())
+		if (playerInv.doubleHandInvSlot.IsActive())
 		{
 			AmmoSlot3.Visible = true;
-			AmmoSlot3.Text = gameManager.GetPlayerData()._invSystem.GetItemData(3)._currAmmo.ToString() + "/" +
-								gameManager.GetPlayerData()._invSystem.GetAmmoCount(gameManager.GetPlayerData()._invSystem.GetItemData(3).ammoType);
+			AmmoSlot3.Text = playerInv.GetItemData(3).itemName + "\n"  +CreateAmmoSequence(playerInv.GetItemData(3)._currAmmo);
 		}
 		else
 		{
@@ -115,4 +126,14 @@ public partial class UI_Manager : CanvasLayer
 		EmitSignal(SignalName.AnimationSignal);
 	}
 
+
+	private string CreateAmmoSequence(int no)
+	{
+		string res = "";
+		for (int i = 0; i < no; i++)
+		{
+			res +="I";
+		}
+		return res;
+	}
 }

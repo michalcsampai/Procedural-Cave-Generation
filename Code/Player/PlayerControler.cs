@@ -46,6 +46,8 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	private Rope2D activeRope;
 	private RandomNumberGenerator _rng;
 
+	private Vector2 centerPos;
+
 
 	public override void _Ready()
 	{
@@ -66,6 +68,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 		itemArea.AddAmmo += _invSystem.AddAmmoCount;
 
 		_world = GetParent().GetTree().Root.GetChild(2);
+		centerPos = new Vector2(0, -38);
 
 
 	}
@@ -116,7 +119,6 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			if (IsOnFloor())
 			{
 				velocity.Y = JumpVelocity * inputDirection.Y;
-				velocity.Y += externalVelocity.Y;
 
 			}
 			else
@@ -127,16 +129,14 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 			if (inputDirection != Vector2.Zero)
 			{
 				velocity.X = inputDirection.X * Speed;
-				velocity.X += externalVelocity.X;
 
 			}
 			else
 			{
 				velocity.X = Mathf.MoveToward(Velocity.X, 0, 25f);
-				velocity.X += externalVelocity.X;
 			}
-			if (inputDirection.X != 0) _stepUp.trySpecialMove(GlobalPosition, inputDirection.X, GetWorld2D().DirectSpaceState,() =>{SetSpecialMove();}, 10);
-
+			_stepUp.trySpecialMove(GlobalPosition, (int)Math.Round(velocity.Normalized().X), GetWorld2D().DirectSpaceState,() =>{SetSpecialMove();}, 10);
+			velocity += externalVelocity;
 		}
 
 		Velocity = velocity;
@@ -229,7 +229,8 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 	public void SetExternalAcceleration(float power, Vector2 position)
 	{
-		externalVelocity = position.DirectionTo(GlobalPosition) * power*2;
+		Vector2 exAtt = position.DirectionTo(ToGlobal(centerPos)) * power;
+		externalVelocity = new Vector2(exAtt.X, exAtt.Y / 10);
 	}
 
 

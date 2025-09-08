@@ -26,17 +26,26 @@ public override void Shoot()
         //audio.Play();
         _currAmmo--;
         var gunShot = gunParticles.Instantiate();
+        var flashIns = flashParticles.Instantiate();
+
         ParticleController gunShotParticles = (ParticleController)gunShot;
+        Node2D flashNode = flashIns as Node2D;
         world.AddChild(gunShotParticles);
+        world.AddChild(flashNode);
 
         gunShotParticles.Rotation = firePointPosition.GlobalRotation;
+        gunShotParticles.Position = firePointPosition.GlobalPosition;
+
+        flashNode.Rotation = firePointPosition.GlobalRotation;
+        flashNode.Position = firePointPosition.GlobalPosition;
+
         gunShotParticles.EmitAndDestroy();
 
         for (int i = 0; i < numberOfPelets; i++)
         {
-            float r =rng.RandfRange(-spread, spread);
+            float r = rng.RandfRange(-spread, spread);
             var instace = bullet.Instantiate();
-            gunShotParticles.Position = firePointPosition.GlobalPosition;
+
 
             Bullet ball = (Bullet)instace;
 

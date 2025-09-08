@@ -79,7 +79,7 @@ public partial class bodyPart : RigidBody2D, IDamageable
 
 	public void Destroy()
 	{
-		Node world = GetParent().GetTree().Root.GetChild(0);
+		Node world = GetParent().GetTree().Root.GetChild(2);
 		Reparent(world, true);
 		Freeze = false;
 		isAttached = false;

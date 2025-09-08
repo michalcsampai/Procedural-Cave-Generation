@@ -43,6 +43,8 @@ public class TileTypeClass
     public TileType type;
     public int biome = 0;
 
+    public int decor;
+
     public int djikstraValue = 0;
 
     public float noiseValue;

@@ -41,6 +41,7 @@ public partial class Gun : RigidBody2D , IItem
 
 	public PackedScene bullet = GD.Load<PackedScene>("res://Scenes/Prefabs/bullet.tscn");
 	public PackedScene gunParticles = GD.Load<PackedScene>("res://Scenes/Prefabs/gun_shot.tscn");
+	public PackedScene flashParticles = GD.Load<PackedScene>("res://Scenes/Prefabs/flash.tscn");
 	private AudioStreamPlayer2D audio;
 	private AnimationPlayer  _animPlayer;
 	public Node world;
@@ -70,7 +71,7 @@ public partial class Gun : RigidBody2D , IItem
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		updateReload((float)delta);
+		UpdateReload((float)delta);
 		UpdateRateOfFire((float)delta);
 
 	}
@@ -87,7 +88,7 @@ public partial class Gun : RigidBody2D , IItem
 		_ammoCount = ammoCount;
 		
 	}
-	private void updateReload(float delta)
+	private void UpdateReload(float delta)
 	{
 		if (isReloading && _reloadTimer < ReloadTime)
 		{
@@ -144,23 +145,28 @@ public partial class Gun : RigidBody2D , IItem
 
 		//audio.Play();
 		_currAmmo--;
-		var instace = bullet.Instantiate();
-		var gunShot = gunParticles.Instantiate();
+		var bulletIns = bullet.Instantiate();
+		var gunShotIns = gunParticles.Instantiate();
+		var flashIns = flashParticles.Instantiate();
 
-		ParticleController gunShotParticles = (ParticleController)gunShot;
-		Bullet ball = (Bullet)instace;
+		ParticleController gunShotParticlesNode = (ParticleController)gunShotIns;
+		Bullet ballNode = (Bullet)bulletIns;
+		Node2D flashNode = flashIns as Node2D;
 
-		world.AddChild(instace);
-		world.AddChild(gunShotParticles);
-		ball.Position = firePointPosition.GlobalPosition;
-		ball.Rotation = firePointPosition.GlobalRotation;
+		world.AddChild(bulletIns);
+		world.AddChild(gunShotParticlesNode);
+		world.AddChild(flashNode);
+		ballNode.Position = firePointPosition.GlobalPosition;
+		ballNode.Rotation = firePointPosition.GlobalRotation;
 
-		gunShotParticles.Position = firePointPosition.GlobalPosition;
-		gunShotParticles.Rotation = firePointPosition.GlobalRotation;
+		gunShotParticlesNode.Position = firePointPosition.GlobalPosition;
+		gunShotParticlesNode.Rotation = firePointPosition.GlobalRotation;
+		flashNode.Position = firePointPosition.GlobalPosition;
+		flashNode.Rotation = firePointPosition.GlobalRotation;
 
 		readyToFire = false;
-		ball.Inicialization(damage);
-		gunShotParticles.EmitAndDestroy();
+		ballNode.Inicialization(damage);
+		gunShotParticlesNode.EmitAndDestroy();
 		EmitSignal(SignalName.ShootEvent, power * 100, GlobalPosition);
 		SignalBus.Instance.EmitSignal(SignalBus.SignalName.InduceStress, power);
 	}

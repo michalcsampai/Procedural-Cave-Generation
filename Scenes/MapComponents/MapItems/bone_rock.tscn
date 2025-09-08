@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3ec4pvrlpi2u"]
+
+[ext_resource type="Texture2D" uid="uid://duybfdvxqsbj7" path="res://Sprites/map/bones.png" id="1_m5gem"]
+[ext_resource type="Script" uid="uid://ba75eatbcf3rw" path="res://Code/Node/SpriteRandomizer.cs" id="2_kaq0e"]
+
+[node name="table_1" type="Sprite2D"]
+z_index = -1
+texture = ExtResource("1_m5gem")
+offset = Vector2(32, -32)
+script = ExtResource("2_kaq0e")
+texturePool = Array[Texture2D]([ExtResource("1_m5gem"), ExtResource("1_m5gem"), ExtResource("1_m5gem")])

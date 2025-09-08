@@ -93,7 +93,7 @@ public static class MapPrefabs
             new MapObject(new Vector2I(2, 3), 0, "pot"),
             new MapObject(new Vector2I(4, 3), 0, "pot")
         },
-    0,-1
+    0, -1
     );
 
     public static readonly MapPrefab potCampRight = new MapPrefab(
@@ -107,9 +107,8 @@ public static class MapPrefabs
     new MapObject[]
     {
             new MapObject(new Vector2I(1, 3), 0,"box_1"),
-            //new MapObject(new Vector2I(3, 3), 0,"pot")
     },
-0,-1
+1, -1
 );
 
 
@@ -126,7 +125,7 @@ public static class MapPrefabs
     {
             new MapObject(new Vector2I(1, 2), 1,"stalagnate_up")
     },
-    1,0
+    2, 0
     );
 
     public static readonly MapPrefab stalagDown = new MapPrefab(
@@ -140,9 +139,9 @@ public static class MapPrefabs
     },
     new MapObject[]
     {
-            new MapObject(new Vector2I(1, 3), 2,"stalagnate_down"),
+            new MapObject(new Vector2I(1, 3), 2,"stalagnate_down")
     },
-2,0
+3, 0
 );
 
 
@@ -159,9 +158,9 @@ public static class MapPrefabs
     },
     new MapObject[]
     {
-            new MapObject(new Vector2I(1, 4), 2,"skeleton"),
+            new MapObject(new Vector2I(1, 4), 2,"skeleton")
     },
-3, -1
+4, -1
 );
     public static readonly MapPrefab table = new MapPrefab(
     new TileType[,]
@@ -178,7 +177,44 @@ public static class MapPrefabs
             new MapObject(new Vector2I(0, 4), 2,"pot"),
             new MapObject(new Vector2I(1, 4), 2,"table_1"),
     },
-3,1
+5, 1
+);
+
+    public static readonly MapPrefab boneRock = new MapPrefab(
+    new TileType[,]
+    {
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          TileType.Empty,          },
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          TileType.Empty,          },
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          TileType.Empty,          },
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          TileType.Empty,          },
+            { TileType.WallNoCollision,TileType.WallNoCollision, TileType.WallNoCollision, TileType.WallNoCollision,TileType.WallNoCollision,},
+            { TileType.WallNoCollision,TileType.WallNoCollision, TileType.WallNoCollision, TileType.WallNoCollision,TileType.WallNoCollision }
+    },
+    new MapObject[]
+    {
+            new MapObject(new Vector2I(0, 4), 2,"pot"),
+            new MapObject(new Vector2I(1, 4), 2,"bone_rock"),
+            new MapObject(new Vector2I(4, 4), 2,"pot")
+    },
+6, 0
+);
+
+    public static readonly MapPrefab lamp = new MapPrefab(
+    new TileType[,]
+    {
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          },
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          },
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          },
+            { TileType.Empty,          TileType.Empty,           TileType.Empty,           TileType.Empty,          },
+            { TileType.WallNoCollision,TileType.WallNoCollision, TileType.WallNoCollision, TileType.WallNoCollision,},
+            { TileType.WallNoCollision,TileType.WallNoCollision, TileType.WallNoCollision, TileType.WallNoCollision }
+    },
+    new MapObject[]
+    {
+            new MapObject(new Vector2I(1, 4), 2,"pot"),
+            new MapObject(new Vector2I(2, 4), 2,"lamp_1")
+    },
+7, 1
 );
 
 
@@ -187,7 +223,8 @@ public static class MapPrefabs
         //startPos,
         potCampLeft,
         potCampRight,
-        table,
+        lamp,
+        boneRock,
         stalagUp,
         stalagDown,
         skeletonPlace

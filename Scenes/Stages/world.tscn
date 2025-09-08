@@ -24,7 +24,6 @@ chunkSize = Vector2i(64, 64)
 
 [node name="CameraAnchor" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3_8l0bu")]
 cameraSpeed = 4.0
-GameZoom = 1.4
 stressOut = 6.0
 target = NodePath("../Player")
 
@@ -40,3 +39,6 @@ position = Vector2(-29, 3)
 [node name="DeathTimer" type="Timer" parent="."]
 wait_time = 3.0
 one_shot = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.325441, 0.325441, 0.325441, 1)

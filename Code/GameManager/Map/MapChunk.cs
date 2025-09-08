@@ -81,8 +81,9 @@ public partial class MapChunk : Node2D
                 else if (_map[x, y].type == TileType.WallNoCollision)
                     coreLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, new Vector2I(1, 1));
                 else if (_map[x, y].type == TileType.Empty) //backgound
-                    backgroundLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, new Vector2I(0, 0));
-
+                {
+                    backgroundLayer.SetCell(new Vector2I(x, y), _map[x, y].biome, new Vector2I(0, _map[x, y].decor));
+                }
 
 
                 if (_map[x, y].djikstraValue == 1)
@@ -104,10 +105,17 @@ public partial class MapChunk : Node2D
         foreach (MapObject obj in objects)
         {
             //GD.Print(obj.localPosition);
-            if (!isInChunk(obj.localPosition * tileSize)) continue;
-
+            if (!isInChunk(obj.localPosition * tileSize))
+            {
+                //GD.Print("Obj ErrorPos:" + obj.name);
+                continue;
+            }
             PackedScene ps = ItemManager.GetItemByName(obj.name);
-
+            if (ps == null)
+            {
+                GD.Print("Obj ErrorName:" + obj.name);
+                continue;
+            }
             var instace = ps.Instantiate();
 
             Node2D item = (Node2D)instace;
