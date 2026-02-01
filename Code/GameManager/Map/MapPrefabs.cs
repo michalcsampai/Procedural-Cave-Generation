@@ -226,8 +226,8 @@ public static class MapPrefabs
         lamp,
         boneRock,
         stalagUp,
-        stalagDown,
-        skeletonPlace
+        stalagDown
+        //,skeletonPlace
 
     };
 

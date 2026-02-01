@@ -41,6 +41,8 @@ public partial class TileMap : Node2D
 	[Export]
 	public int startTunelLenght = 50;
 
+	
+
 
 	private FastNoiseLite fastNoiseLite = new FastNoiseLite();
 	private FastNoiseLite biomeFastNoiseLite = new FastNoiseLite();
@@ -104,7 +106,7 @@ public partial class TileMap : Node2D
 
 				if (biomeNoise > 0.1)
 				{
-					TileInfoMap[x, y].djikstraValue = 1;
+					//TileInfoMap[x, y].djikstraValue = 1;
 					TileInfoMap[x, y].biome = 1;
 				}
 				absNoise = testNoise;
@@ -143,7 +145,7 @@ public partial class TileMap : Node2D
 		int minY = height;
 		Vector2I startPos = Vector2I.Zero;
 		Vector2I endPos = Vector2I.Zero;
-		Vector2I bossPos = new Vector2I((int)(0.8f * width), (int)(0.8f * height));
+		Vector2I bossPos = new Vector2I((int)(0.85f * width), (int)(0.85f * height));
 
 		//start: most hight-right;
 		for (int x = (int)(width * 0.75f); x < width; x++)
@@ -183,11 +185,11 @@ public partial class TileMap : Node2D
 		List<Vector2I> pathA = dP.DijkstraPathSolver(startPos, endPos, _map);
 		List<Vector2I> pathB = dP.DijkstraPathSolver(endPos, bossPos, _map);
 		List<Vector2I> path = pathA.Concat(pathB).Skip(1).ToList();
-		//TileInfoMap[startPos.X, startPos.Y].djikstraValue = 2;
+		TileInfoMap[startPos.X, startPos.Y].djikstraValue = 2;
 
 		foreach (Vector2I p in path)
 		{
-			//TileInfoMap[p.X, p.Y].djikstraValue = 2;
+			TileInfoMap[p.X, p.Y].djikstraValue = 2;
 
 			for (int x = -3; x <3; x++)
 			{
@@ -225,12 +227,20 @@ public partial class TileMap : Node2D
 			for (int y = startPos.Y; y < startPos.Y + tunelHeight; y++)
 			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y)); }
 
-		//End Tunels
-		
-
+		//End Tunel/s
 		for (int x = endPos.X - startTunelLenght; x < endPos.X; x++)
 			for (int y = endPos.Y; y < endPos.Y + tunelHeight; y++)
 			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y)); }		
+
+		//Boss Room
+		int bossRoomHeight = 24;
+		int bossRoomWidth = 64;
+
+		for (int x = bossPos.X; x < bossPos.X + bossRoomWidth; x++)
+			for (int y = bossPos.Y; y > bossPos.Y - bossRoomHeight; y--)
+			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y));}//TileInfoMap[x, y].djikstraValue = 2; }	
+
+
 
 
 		Vector2 playerStartPosition = new Vector2(startPos.X + startTunelLenght - 5, startPos.Y+tunelHeight-1);

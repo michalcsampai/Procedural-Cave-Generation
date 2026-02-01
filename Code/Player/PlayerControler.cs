@@ -32,6 +32,9 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 	public AnimationTree animCon;
 	public AnimationNodeStateMachinePlayback animState;
 
+	[Export]
+	private GpuParticles2D walkPart;
+
 
 	private StepUp _stepUp;
 	private InputSystem _inputSystem;
@@ -111,18 +114,17 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 				Position = activeRope.GetRopeNode(closestIndex).Position;
 			}
 
-
 		}
-		else    //is not
+		else    //is not on rope
 		{
 			// Add the gravity and // Handle Jump
 			if (IsOnFloor())
 			{
 				velocity.Y = JumpVelocity * inputDirection.Y;
-
 			}
 			else
 			{
+
 				velocity.Y += gravity * (float)delta;
 			}
 
@@ -213,6 +215,11 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 				TakeWeapon(itemArea.closestGun);
 			}
 
+
+			//walk particles
+			if(IsOnFloor() && inputDirection != Vector2.Zero) walkPart.Emitting = true;
+			else walkPart.Emitting = false;
+			
 			//Special Moves like stepup
 			Vector2 specialMovementVector;
 			specialMovementVector = _stepUp.UpdatePosition((float)delta);

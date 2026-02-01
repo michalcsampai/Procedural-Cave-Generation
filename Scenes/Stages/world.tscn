@@ -12,6 +12,7 @@ script = ExtResource("1_f6de1")
 maxEnemies = 5
 enemySpawnLenght = 64
 useRandomSeed = true
+debugDraw = true
 
 [node name="UI" parent="." instance=ExtResource("6_b4qsx")]
 

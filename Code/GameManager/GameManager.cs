@@ -1,8 +1,6 @@
 using Godot;
 using Godot.Collections;
-using System;
 using System.Collections.Generic;
-using System.ComponentModel.Design;
 
 
 
@@ -26,6 +24,8 @@ public partial class GameManager : Node2D
 	public int enemySpawnLenght;
 	[Export]
 	public bool useRandomSeed;
+	[Export]
+	public bool debugDraw;
 	public PlayerControler player;
 	public CameraScript camera;
 	public TileMap tileMap;
@@ -242,6 +242,16 @@ public partial class GameManager : Node2D
 
 	public override void _Draw()
 	{
+		
+		if(debugDraw)
+		{
+			for (int x = 0; x < tileMap.width*tileMap.tileSize; x+=tileMap.chunkSize.X*tileMap.tileSize)
+				DrawLine(new Vector2(x,0), new Vector2(x,tileMap.height*tileMap.tileSize), Colors.Red, 10.0f);
+					
+			for (int y = 0; y < tileMap.height*tileMap.tileSize; y+=tileMap.chunkSize.Y*tileMap.tileSize)
+				DrawLine(new Vector2(0,y), new Vector2(tileMap.width*tileMap.tileSize,y), Colors.Red, 10.0f);
+		
+		}
 	}
 
 

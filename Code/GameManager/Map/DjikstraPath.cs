@@ -51,7 +51,7 @@ public class DijkstraPath
         })
             {
                 Vector2I next = current + dir;
-                //if (!isInBounds(next.X, next.Y)) continue;
+                if (!isInBounds(next.X, next.Y)) continue;
 
                 // Base cost: walls are expensive, normal tiles are cheap
                 int baseCost = (_map[next.X, next.Y] == TileType.WallNoCollision) ? 50 : 1;
@@ -85,7 +85,7 @@ public class DijkstraPath
 
                 int nx = pos.X + dx;
                 int ny = pos.Y + dy;
-                //if (!isInBounds(nx, ny)) continue;
+                if (!isInBounds(nx,ny)) continue;
 
                 if (_map[nx, ny] == TileType.WallNoCollision)
                 {
@@ -99,4 +99,13 @@ public class DijkstraPath
 
         return penalty;
     }
+
+    	public bool isInBounds(int x, int y)
+	{
+		if (x < 0 || x > width - 1 || y < 0 || y > height - 1)
+		{
+			return false;
+		}
+		else return true;
+	}
 }
