@@ -107,7 +107,7 @@ public partial class TileMap : Node2D
 				if (biomeNoise > 0.1)
 				{
 					//TileInfoMap[x, y].djikstraValue = 1;
-					TileInfoMap[x, y].biome = 1;
+					//TileInfoMap[x, y].biome = 1;
 				}
 				absNoise = testNoise;
 				//Create  gradients in 3 point on y axis
@@ -221,29 +221,12 @@ public partial class TileMap : Node2D
 		//Set Tunel				TileInfoMap[x, y] = new TileTypeClass();
 
 		//Start Tunel	
-		int tunelHeight = 7;
-		List<Vector2I> takenVec = new List<Vector2I>();
-		for (int x = startPos.X; x < startPos.X + startTunelLenght; x++)
-			for (int y = startPos.Y; y < startPos.Y + tunelHeight; y++)
-			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y)); }
-
-		//End Tunel/s
-		for (int x = endPos.X - startTunelLenght; x < endPos.X; x++)
-			for (int y = endPos.Y; y < endPos.Y + tunelHeight; y++)
-			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y)); }		
-
-		//Boss Room
-		int bossRoomHeight = 24;
-		int bossRoomWidth = 64;
-
-		for (int x = bossPos.X; x < bossPos.X + bossRoomWidth; x++)
-			for (int y = bossPos.Y; y > bossPos.Y - bossRoomHeight; y--)
-			{ _map[x, y] = 0; takenVec.Add(new Vector2I(x, y));}//TileInfoMap[x, y].djikstraValue = 2; }	
+		_map = MapGenerator.CreateRoom(startPos,7,startTunelLenght,_map);
 
 
 
 
-		Vector2 playerStartPosition = new Vector2(startPos.X + startTunelLenght - 5, startPos.Y+tunelHeight-1);
+		Vector2 playerStartPosition = new Vector2(startPos.X + startTunelLenght/2, startPos.Y+7);
 
 
 		//Setting the objects
@@ -270,7 +253,7 @@ public partial class TileMap : Node2D
 		}
 
 		mapObjectList = new List<MapObject>();
-		FitPrefabs(caveMaxX, caveMinX, caveMaxY, caveMinY, takenVec);
+		//FitPrefabs(caveMaxX, caveMinX, caveMaxY, caveMinY, takenVec);
 		GD.Print("Placed: ", mapObjectList.Count(), " objects.");
 
 		//Creating classes
@@ -314,7 +297,7 @@ public partial class TileMap : Node2D
 		}
 
 		return playerStartPosition * tileSize;
-		//return Vector2.Zero;
+
 	}
 
 

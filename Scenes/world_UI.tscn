@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cp166m5h7fxsa"]
+[gd_scene format=3 uid="uid://cp166m5h7fxsa"]
 
 [ext_resource type="Script" uid="uid://cb5ak6kuvv7ci" path="res://Code/GameManager/UI_Manager.cs" id="1_17d51"]
 
@@ -112,10 +112,10 @@ _data = {
 &"fade_out": SubResource("Animation_5ukr8")
 }
 
-[node name="UI" type="CanvasLayer"]
+[node name="UI" type="CanvasLayer" unique_id=1545029900]
 script = ExtResource("1_17d51")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=506051725]
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(250, 250)
 anchors_preset = 15
@@ -128,14 +128,14 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="BoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="BoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=28570557]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_constants/separation = 10
 
-[node name="HealthBar" type="ProgressBar" parent="MarginContainer/BoxContainer"]
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/BoxContainer" unique_id=1065526236]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 size_flags_vertical = 3
@@ -146,7 +146,7 @@ step = 1.0
 value = 54.0
 show_percentage = false
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/BoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/BoxContainer" unique_id=1666208075]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -154,48 +154,51 @@ size_flags_vertical = 3
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="PistolCountSlot" type="RichTextLabel" parent="MarginContainer/BoxContainer/HBoxContainer"]
+[node name="PistolCountSlot" type="RichTextLabel" parent="MarginContainer/BoxContainer/HBoxContainer" unique_id=930110514]
 custom_minimum_size = Vector2(75, 25)
 layout_mode = 2
 text = "156/454"
 
-[node name="RifleCountSlot" type="RichTextLabel" parent="MarginContainer/BoxContainer/HBoxContainer"]
+[node name="RifleCountSlot" type="RichTextLabel" parent="MarginContainer/BoxContainer/HBoxContainer" unique_id=1319822831]
 custom_minimum_size = Vector2(75, 25)
 layout_mode = 2
 text = "156/454"
 horizontal_alignment = 1
 
-[node name="ShotCountSlot" type="RichTextLabel" parent="MarginContainer/BoxContainer/HBoxContainer"]
+[node name="ShotCountSlot" type="RichTextLabel" parent="MarginContainer/BoxContainer/HBoxContainer" unique_id=688128360]
 custom_minimum_size = Vector2(75, 25)
 layout_mode = 2
 text = "156/454"
 horizontal_alignment = 2
 
-[node name="AmmoCountSlot1" type="RichTextLabel" parent="MarginContainer/BoxContainer"]
+[node name="AmmoCountSlot1" type="RichTextLabel" parent="MarginContainer/BoxContainer" unique_id=827854962]
+visible = false
 custom_minimum_size = Vector2(75, 50)
 layout_mode = 2
 text = "Ruby
 156/454"
 
-[node name="AmmoCountSlot2" type="RichTextLabel" parent="MarginContainer/BoxContainer"]
+[node name="AmmoCountSlot2" type="RichTextLabel" parent="MarginContainer/BoxContainer" unique_id=647987823]
+visible = false
 custom_minimum_size = Vector2(75, 50)
 layout_mode = 2
 text = "Ruby
 156/454"
 
-[node name="AmmoCountSlot3" type="RichTextLabel" parent="MarginContainer/BoxContainer"]
+[node name="AmmoCountSlot3" type="RichTextLabel" parent="MarginContainer/BoxContainer" unique_id=1424861719]
+visible = false
 custom_minimum_size = Vector2(75, 50)
 layout_mode = 2
 text = "Ruby
 156/454"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1057909050]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 15
 alignment = 2
 
-[node name="UseLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
+[node name="UseLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=216687072]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_vertical = 2
@@ -203,7 +206,7 @@ text = "Use Rope"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TakeWeaponLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
+[node name="TakeWeaponLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1053477449]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_vertical = 10
@@ -211,14 +214,14 @@ text = "Take Placehoder"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FPSLabel" type="Label" parent="MarginContainer"]
+[node name="FPSLabel" type="Label" parent="MarginContainer" unique_id=1780117779]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "122
 "
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1766217056]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -227,7 +230,5 @@ grow_vertical = 2
 size_flags_horizontal = 4
 color = Color(0, 0, 0, 1)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_5v1tr")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1478368495]
+libraries/ = SubResource("AnimationLibrary_5v1tr")

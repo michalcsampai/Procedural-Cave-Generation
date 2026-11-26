@@ -4,18 +4,18 @@ using Godot.Collections;
 using System.Collections.Generic;
 
 
-public partial class TestGround : Node2D
+public partial class TestGround : BaseGameScene
 {
 	[Export]
 	public float grappleLenght;
 	private RopeManager ropeManager;
-	private PlayerControler player;
 
 	public PackedScene ropePrefab = GD.Load<PackedScene>("res://Scenes/Rope2D.tscn");
 
 	public override void _Ready()
 	{
-		player = FindChild("Player") as PlayerControler;
+		base._Ready();
+		base.ActivateScene();;
 
 		foreach(Enemy _en in FindChildren("Enemy*"))
 		{

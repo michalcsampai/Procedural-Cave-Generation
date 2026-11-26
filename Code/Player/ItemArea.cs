@@ -1,8 +1,7 @@
 using Godot;
 using System;
 
-public partial class ItemArea : Area2D
-{
+public partial class ItemArea : Area2D {
     [Export]
     public float pickupDistance = 10;
 
@@ -14,7 +13,7 @@ public partial class ItemArea : Area2D
     private bool active = true;
 
     public Gun closestGun;
-    public IUsable closestUsable;
+    public IInteractible closestUsable;
 
 
     [Signal]
@@ -44,12 +43,10 @@ public partial class ItemArea : Area2D
         closestGun = null;
         closestUsable = null;
 
-        foreach (Node2D item in GetOverlappingBodies())
-        {
-            if (item is BulletItem bullet && bullet.autoPickable)   //If ammo
-            {
+        foreach (Node2D item in GetOverlappingBodies()) { //if bullets
+            if (item is BulletItem bullet && bullet.autoPickable) {
                 float distance = bullet.GlobalPosition.DistanceTo(GlobalPosition);
-                if (distance > pickupDistance) 
+                if (distance > pickupDistance)
                 {
                     bullet.GiveForce(pickupSpeed * distance, bullet.GlobalPosition.DirectionTo(GlobalPosition));
                 }
@@ -59,23 +56,23 @@ public partial class ItemArea : Area2D
                     EmitSignal(SignalName.AddAmmo, bullet.AmmoType, 1);
                 }
             }
-            else if (item is Gun gun)   //if gun
-            {
+            else if (item is Gun gun) {//if gun
                 if ((closestGun == null || GlobalPosition.DistanceTo(gun.GlobalPosition) < GlobalPosition.DistanceTo(closestGun.GlobalPosition)) && !gun.active)
                 {
                     closestGun = gun;
                 }
             }
-            else if (item is IUsable usable)    // If usable
-            {
-                if (closestUsable == null && usable.isActive())
+            else if (item is IInteractible usable) { //if container
+                if (closestUsable == null && usable.IsActive())
                 {
                     closestUsable = usable;
                 }
             }
         }
         if (closestUsable != null)
-            SignalBus.Instance.EmitSignal(SignalBus.SignalName.GunIn, "Box", "open");
+            SignalBus.Instance.EmitSignal(SignalBus.SignalName.GunIn,
+                                            closestUsable.GetInteractionName(),
+                                            closestUsable.GetAction());
         else if (closestGun != null)
             SignalBus.Instance.EmitSignal(SignalBus.SignalName.GunIn, closestGun.itemName, "Take");
         else

@@ -1,13 +1,13 @@
-[gd_scene load_steps=33 format=3 uid="uid://d4f1l2xwsadhh"]
+[gd_scene format=3 uid="uid://d4f1l2xwsadhh"]
 
 [ext_resource type="Script" uid="uid://c00nr3fq7oy1v" path="res://Code/Player/PlayerControler.cs" id="1_nhan0"]
-[ext_resource type="Texture2D" uid="uid://bb8yug2oco18c" path="res://Sprites/ernesto/ernesto_body.png" id="3_tfkcq"]
-[ext_resource type="Texture2D" uid="uid://bipb68h1sftjq" path="res://Sprites/ernesto/ernesto_head.png" id="4_o6v4c"]
-[ext_resource type="Texture2D" uid="uid://b7s38yisxumdx" path="res://Sprites/ernesto/ernesto_LeftLeg.png" id="5_3sv4c"]
-[ext_resource type="Texture2D" uid="uid://blbmnbviecvfq" path="res://Sprites/ernesto/ernesto_LeftHandPistol.png" id="5_pyd7u"]
-[ext_resource type="Texture2D" uid="uid://x3oyqy8q5teb" path="res://Sprites/ernesto/ernesto_RightLeg.png" id="6_qxlt2"]
-[ext_resource type="Texture2D" uid="uid://myfrkbdaw2oo" path="res://Sprites/ernesto/hat.png" id="7_c745j"]
-[ext_resource type="Texture2D" uid="uid://c4n7v8x48pwbk" path="res://Sprites/ernesto/ernesto_RightHand.png" id="8_1iwvo"]
+[ext_resource type="Texture2D" uid="uid://bb8yug2oco18c" path="res://Sprites/ernesto/sprites/ernesto_body.png" id="3_tfkcq"]
+[ext_resource type="Texture2D" uid="uid://bipb68h1sftjq" path="res://Sprites/ernesto/sprites/ernesto_head.png" id="4_o6v4c"]
+[ext_resource type="Texture2D" uid="uid://b7s38yisxumdx" path="res://Sprites/ernesto/sprites/ernesto_LeftLeg.png" id="5_3sv4c"]
+[ext_resource type="Texture2D" uid="uid://blbmnbviecvfq" path="res://Sprites/ernesto/sprites/ernesto_LeftHandPistol.png" id="5_pyd7u"]
+[ext_resource type="Texture2D" uid="uid://x3oyqy8q5teb" path="res://Sprites/ernesto/sprites/ernesto_RightLeg.png" id="6_qxlt2"]
+[ext_resource type="Texture2D" uid="uid://myfrkbdaw2oo" path="res://Sprites/ernesto/sprites/hat.png" id="7_c745j"]
+[ext_resource type="Texture2D" uid="uid://c4n7v8x48pwbk" path="res://Sprites/ernesto/sprites/ernesto_RightHand.png" id="8_1iwvo"]
 [ext_resource type="Script" uid="uid://bwtpdca2o5edg" path="res://Code/Player/ItemArea.cs" id="9_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://d2pfqrdct3q86" path="res://Sprites/particles/lightTexture.png" id="10_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://ddwoiqrwbrudb" path="res://Sprites/Items/lamp2.png" id="11_gymyn"]
@@ -490,8 +490,9 @@ color = Color(0.564706, 0.564706, 0.564706, 0.788235)
 anim_speed_min = 1.0
 anim_speed_max = 1.0
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("walkPart")]
+[node name="Player" type="CharacterBody2D" unique_id=1095035015 node_paths=PackedStringArray("walkPart")]
 collision_layer = 2
+collision_mask = 33
 slide_on_ceiling = false
 script = ExtResource("1_nhan0")
 MaxHealth = 100
@@ -500,66 +501,64 @@ revealDistance = 32
 walkPart = NodePath("GPUParticles2D")
 metadata/_edit_vertical_guides_ = [-98.0]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=25822847]
 visible = false
 position = Vector2(0, -36.5)
 shape = SubResource("RectangleShape2D_yd3jl")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_tiw5x")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1855590859]
+libraries/ = SubResource("AnimationLibrary_tiw5x")
 
-[node name="AnimationTree" type="AnimationTree" parent="."]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=659716877]
 active = false
 tree_root = SubResource("AnimationNodeStateMachine_ag4we")
 anim_player = NodePath("../AnimationPlayer")
-parameters/Idle/blend_position = 0
+parameters/Idle/blend_position = 0.0
 parameters/Walk/blend_position = -0.003003
 
-[node name="Hip" type="Node2D" parent="."]
+[node name="Hip" type="Node2D" parent="." unique_id=797266101]
 position = Vector2(0, -31.5)
 
-[node name="LegLeft" type="Sprite2D" parent="Hip"]
+[node name="LegLeft" type="Sprite2D" parent="Hip" unique_id=2119562159]
 z_index = -1
 position = Vector2(-1, 9)
 texture = ExtResource("5_3sv4c")
 offset = Vector2(0, 8)
 
-[node name="LegRight" type="Sprite2D" parent="Hip"]
+[node name="LegRight" type="Sprite2D" parent="Hip" unique_id=731378555]
 z_index = -2
 position = Vector2(4, 9)
 texture = ExtResource("6_qxlt2")
 offset = Vector2(2, 8)
 
-[node name="Body" type="Sprite2D" parent="."]
+[node name="Body" type="Sprite2D" parent="." unique_id=1736166855]
 position = Vector2(0, -36)
 texture = ExtResource("3_tfkcq")
 
-[node name="Head" type="Sprite2D" parent="Body"]
+[node name="Head" type="Sprite2D" parent="Body" unique_id=2079117066]
 position = Vector2(0, -13)
 texture = ExtResource("4_o6v4c")
 offset = Vector2(0, -8)
 
-[node name="Hat" type="Sprite2D" parent="Body/Head"]
+[node name="Hat" type="Sprite2D" parent="Body/Head" unique_id=265879904]
 position = Vector2(-1, -14)
 rotation = -0.174533
 texture = ExtResource("7_c745j")
 offset = Vector2(0, -5)
 
-[node name="HandRight" type="Sprite2D" parent="Body"]
+[node name="HandRight" type="Sprite2D" parent="Body" unique_id=88452149]
 z_index = 1
 position = Vector2(-5, -10)
 texture = ExtResource("5_pyd7u")
 offset = Vector2(13, 0)
 
-[node name="HandLeft" type="Sprite2D" parent="Body"]
+[node name="HandLeft" type="Sprite2D" parent="Body" unique_id=120755442]
 z_index = -4
 position = Vector2(5, -10)
 texture = ExtResource("8_1iwvo")
 offset = Vector2(11, 0)
 
-[node name="ItemArea" type="Area2D" parent="."]
+[node name="ItemArea" type="Area2D" parent="." unique_id=29999758]
 visible = false
 position = Vector2(0, -20)
 collision_layer = 0
@@ -568,36 +567,37 @@ script = ExtResource("9_f1ek2")
 pickupDistance = 15.0
 pickupSpeed = 45.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ItemArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ItemArea" unique_id=334099911]
 shape = SubResource("CircleShape2D_8erm5")
 debug_color = Color(0.98155, 0, 0.370078, 0.42)
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1889205321]
 visible = false
 occluder = SubResource("OccluderPolygon2D_f1ek2")
 sdf_collision = false
 occluder_light_mask = 5
 
-[node name="PinJoint2D" type="PinJoint2D" parent="."]
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1509306894]
 visible = false
 position = Vector2(-1, -29)
 node_a = NodePath("..")
 node_b = NodePath("RigidBody2D")
 
-[node name="RigidBody2D" type="RigidBody2D" parent="PinJoint2D"]
+[node name="RigidBody2D" type="RigidBody2D" parent="PinJoint2D" unique_id=2101301174]
 collision_layer = 16
 mass = 4.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PinJoint2D/RigidBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PinJoint2D/RigidBody2D" unique_id=1701281008]
 position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_pu2lt")
 
-[node name="Sprite2D" type="Sprite2D" parent="PinJoint2D/RigidBody2D"]
+[node name="Sprite2D" type="Sprite2D" parent="PinJoint2D/RigidBody2D" unique_id=1773717853]
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("11_gymyn")
 offset = Vector2(0, 8)
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=346678635]
+visible = false
 position = Vector2(0, -29)
 color = Color(1, 0.769109, 0.497543, 1)
 range_item_cull_mask = 5
@@ -607,7 +607,7 @@ script = ExtResource("12_pu2lt")
 textureScaleMean = 2.5
 textureScaleAdd = 0.3
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2073498872]
 material = SubResource("CanvasItemMaterial_7dp3o")
 position = Vector2(-3, 0)
 amount = 16

@@ -4,14 +4,12 @@ using System.Collections.Generic;
 
 
 
-public enum GameStatus
-{
+public enum GameStatus {
 	OnePlayer,
 	Coop,
 	Spectator
 };
-public partial class GameManager : Node2D
-{
+public partial class GameManager : Node2D {
 
 
 	[Export]
@@ -27,6 +25,8 @@ public partial class GameManager : Node2D
 	[Export]
 	public bool debugDraw;
 	public PlayerControler player;
+
+	public Node2D startPoint;
 	public CameraScript camera;
 	public TileMap tileMap;
 	public PackedScene ratEnemyPrefab;
@@ -36,7 +36,6 @@ public partial class GameManager : Node2D
 	public RandomNumberGenerator rng;
 	private List<Enemy> enemyList;
 	private TriggerPosition startPos;
-	private TriggerPosition endPos;
 
 	private UI_Manager uiManager;
 	private RopeManager ropeManager;
@@ -46,31 +45,30 @@ public partial class GameManager : Node2D
 	private CanvasModulate canvasModulate;
 	private bool active;
 
-	public override void _Ready()
+	public override void _Ready() 
 	{
 		rng = new RandomNumberGenerator();
 		tileMap = FindChild("TileMap") as TileMap;
 		player = FindChild("Player") as PlayerControler;
 		camera = FindChild("CameraAnchor") as CameraScript;
 		startPos = FindChild("StartPos") as TriggerPosition;
-		endPos = FindChild("EndPos") as TriggerPosition;
 		uiManager = FindChild("UI") as UI_Manager;
 		deathTimer = FindChild("DeathTimer") as Timer;
 		canvasModulate = FindChild("CanvasModulate") as CanvasModulate;
+		startPoint = FindChild("StartPoint") as Node2D;
 
 		//[Signals]
 		SignalBus.Instance.GunIn += uiManager.ShowTakeLabel;
 		SignalBus.Instance.GunOut += uiManager.HideTakeLabel;
 		SignalBus.Instance.InduceStress += camera.InduceStress;
-		SignalBus.Instance.PlayerDeath += EndGame_F;
+		SignalBus.Instance.PlayerDeath += EndGame_Failure;
 		deathTimer.Timeout += SceneChangeWrapper;
 		uiManager.AnimationSignal += StartGame;
 
 
 		Array<Node> rope = new Array<Node>();
 
-		for (int i = 0; i < 4; i++)
-		{
+		for (int i = 0; i < 4; i++) {
 			Node demoRope = ropePrefab.Instantiate();
 			this.AddChild(demoRope);
 			rope.Add(demoRope);
@@ -88,7 +86,7 @@ public partial class GameManager : Node2D
 
 		ropeManager = new RopeManager(rope);
 
-		uiManager.Inicialize(this);
+		uiManager.Inicialize(player);
 
 		//generate map
 		if (useRandomSeed) tileMap.seed = rng.RandiRange(1, 10000);
@@ -102,6 +100,7 @@ public partial class GameManager : Node2D
 		enemySpawnLenght = enemySpawnLenght * 16;
 
 		player.GlobalPosition = playerStartPos;
+		startPoint.GlobalPosition = playerStartPos - new Vector2(-16*5, 0);
 
 
 
@@ -109,7 +108,6 @@ public partial class GameManager : Node2D
 		Vector2 areaSize = new Vector2(1600, 175);
 
 		startPos.Initialize(player.GlobalPosition, areaSize);
-		endPos.Initialize(new Vector2I(tileMap.width / 4 * 1 * 16, tileMap.height / 2 * 16), areaSize);
 
 
 		camera.status = status;
@@ -153,12 +151,6 @@ public partial class GameManager : Node2D
 			{
 				uiManager.ShowUseLabel(false);
 			}
-
-			if (endPos.IsPlayerIn())
-			{
-				EndGame_S();
-				
-			}
 		}
 
 		QueueRedraw();
@@ -187,14 +179,14 @@ public partial class GameManager : Node2D
 
 
 
-	private void EndGame_S()
+	private void EndGame_Suc()
 	{
 		uiManager.PlayAnimation("fade_in");
 		deathTimer.Start();
 		active = false;
 
 	}
-	public void EndGame_F()
+	public void EndGame_Failure()
 	{
 		uiManager.PlayAnimation("fade_in");
 		deathTimer.Start();
@@ -223,7 +215,7 @@ public partial class GameManager : Node2D
 		SignalBus.Instance.GunIn -= uiManager.ShowTakeLabel;
 		SignalBus.Instance.GunOut -= uiManager.HideTakeLabel;
 		SignalBus.Instance.InduceStress -= camera.InduceStress;
-		SignalBus.Instance.PlayerDeath -= EndGame_F;
+		SignalBus.Instance.PlayerDeath -= EndGame_Failure;
 		uiManager.AnimationSignal -= StartGame;
 
 		StageManager.Instance.LoadStage("res://Scenes/Stages/transition_screen.tscn");
@@ -242,7 +234,6 @@ public partial class GameManager : Node2D
 
 	public override void _Draw()
 	{
-		
 		if(debugDraw)
 		{
 			for (int x = 0; x < tileMap.width*tileMap.tileSize; x+=tileMap.chunkSize.X*tileMap.tileSize)

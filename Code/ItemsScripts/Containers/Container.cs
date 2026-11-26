@@ -9,7 +9,10 @@ using System.Linq;
 
 public abstract partial class Container : StaticBody2D
 {
-
+    [Export]
+    public string containerName;
+    [Export]
+    public string containerAction;
     [Export]
     public Dictionary<string, int> containerContents;
 

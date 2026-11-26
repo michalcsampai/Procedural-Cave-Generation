@@ -4,7 +4,7 @@ using System.Linq;
 
 public partial class UI_Manager : CanvasLayer
 {
-	private GameManager gameManager;
+	private PlayerControler playerControler;
 	private ProgressBar healthBar;
 
 	private RichTextLabel AmmoSlot1;
@@ -45,21 +45,21 @@ public partial class UI_Manager : CanvasLayer
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		healthBar.MaxValue = gameManager.GetPlayerData().MaxHealth;
-		healthBar.Value = gameManager.GetPlayerData().currentHealth;
+		healthBar.Value = playerControler.currentHealth;
 		fpsLabel.Text = Engine.GetFramesPerSecond().ToString();
 		SetAmmoText();
 	}
 
 
-	public void Inicialize(GameManager manager)
+	public void Inicialize(PlayerControler player)
 	{
-		gameManager = manager;
+		playerControler = player;	
+		healthBar.MaxValue = playerControler.MaxHealth;
 	}
 
 	public void SetAmmoText()
 	{
-		InventorySystem playerInv = gameManager.GetPlayerData()._invSystem;
+		InventorySystem playerInv = playerControler._invSystem;
 		PistolSlot.Text = playerInv.GetAmmoCount(1).ToString();
 		RifleSlot.Text = playerInv.GetAmmoCount(2).ToString();
 		ShotSlot.Text = playerInv.GetAmmoCount(3).ToString();

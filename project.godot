@@ -19,6 +19,10 @@ run/main_scene="uid://dl21fh4idrimq"
 config/features=PackedStringArray("4.6", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://c40yktecx8jbq"
+
 [autoload]
 
 SignalBus="*res://Code/GameManager/Singletons/SignalBus.cs"
@@ -112,7 +116,8 @@ take_weapon={
 2d_physics/layer_2="Player"
 2d_physics/layer_3="Enemies"
 2d_physics/layer_4="Bullets"
-2d_physics/layer_5="Items"
+2d_physics/layer_5="Interactibles"
+2d_physics/layer_6="StartPoint"
 
 [physics]
 

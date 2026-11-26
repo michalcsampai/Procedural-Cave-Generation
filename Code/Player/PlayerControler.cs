@@ -72,6 +72,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 		_world = GetParent().GetTree().Root.GetChild(2);
 		centerPos = new Vector2(0, -38);
+		//GD.Print("Player active: " + active);
 
 
 	}
@@ -208,7 +209,7 @@ public partial class PlayerControler : CharacterBody2D, IDamageable
 
 			if (_inputSystem.TakeWeapon() && itemArea.closestUsable != null)
 			{
-				itemArea.closestUsable.Open();
+				itemArea.closestUsable.Interact();
 			}
 			else if (_inputSystem.TakeWeapon() && itemArea.closestGun != null)
 			{
